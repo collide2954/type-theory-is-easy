@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="title desc">
+  <title id="title">Anatomy of an Apollo function signature</title>
+  <desc id="desc">An annotated diagram of Apollo's modus_tollens signature highlighting erased 0-multiplicity type parameters, linear 1-multiplicity runtime arguments, and the Void return type.</desc>
+  <defs>
+    <marker id="dot-o" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6">
+      <circle cx="4" cy="4" r="3" fill="#b87d1e"/>
+    </marker>
+    <marker id="dot-b" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6">
+      <circle cx="4" cy="4" r="3" fill="#36668a"/>
+    </marker>
+    <marker id="dot-r" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6">
+      <circle cx="4" cy="4" r="3" fill="#c25533"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="262" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <text x="360" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="bold" fill="#24201b">Reading your first Apollo signature</text>
+
+  <!-- Code card on left -->
+  <rect x="28" y="54" width="332" height="190" rx="9" fill="#fffdf8" stroke="#24201b" stroke-width="1.6"/>
+
+  <text x="46" y="82" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">fn modus_tollens(</text>
+
+  <!-- Highlight 0 A / 0 B -->
+  <rect x="54" y="92" width="142" height="44" rx="5" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="64" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#8a5b0d">0 A: Type 0,</text>
+  <text x="64" y="128" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#8a5b0d">0 B: Type 0,</text>
+
+  <!-- Highlight 1 f / 1 not_b / 1 a -->
+  <rect x="54" y="142" width="268" height="62" rx="5" fill="#eef5fa" stroke="#36668a" stroke-width="1.3"/>
+  <text x="64" y="160" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#264b68">1 f: (1 _: A) -&gt; B,</text>
+  <text x="64" y="178" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#264b68">1 not_b: (1 _: B) -&gt; Void,</text>
+  <text x="64" y="196" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#264b68">1 a: A,</text>
+
+  <!-- Return type highlight -->
+  <text x="46" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">)</text>
+  <rect x="60" y="210" width="76" height="24" rx="5" fill="#fbeae3" stroke="#c25533" stroke-width="1.2"/>
+  <text x="68" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#9c3f21">-&gt; Void</text>
+  <text x="142" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#24201b">{ not_b(f(a)) }</text>
+
+  <!-- Callout 1: 0 multiplicity -->
+  <path d="M 198 114 L 404 90" fill="none" stroke="#b87d1e" stroke-width="1.5" marker-start="url(#dot-o)"/>
+  <rect x="404" y="58" width="286" height="58" rx="8" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.3"/>
+  <text x="418" y="80" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#8a5b0d">0 = Erased type parameters</text>
+  <text x="418" y="99" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">Like &lt;A, B&gt; in Rust: vanished at runtime.</text>
+
+  <!-- Callout 2: 1 multiplicity -->
+  <path d="M 324 173 L 404 162" fill="none" stroke="#36668a" stroke-width="1.5" marker-start="url(#dot-b)"/>
+  <rect x="404" y="130" width="286" height="58" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.3"/>
+  <text x="418" y="152" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#264b68">1 = Linear runtime arguments</text>
+  <text x="418" y="171" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">Each one is moved and consumed once.</text>
+
+  <!-- Callout 3: Return type -->
+  <path d="M 138 222 C 250 250, 355 244, 404 224" fill="none" stroke="#c25533" stroke-width="1.5" marker-start="url(#dot-r)"/>
+  <rect x="404" y="200" width="286" height="44" rx="8" fill="#fbeae3" stroke="#c25533" stroke-width="1.3"/>
+  <text x="418" y="220" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9c3f21">Same body, kernel-verified</text>
+  <text x="418" y="236" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">Zero panics, zero loops, guaranteed total.</text>
+</svg>

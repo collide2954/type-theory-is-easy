@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
+  <title id="title">Double negation works one way, not both</title>
+  <desc id="desc">Top lane shows double_neg feeding a value of A into a function A to Void to produce Void. Bottom lane shows why the reverse direction fails: knowing A cannot be refuted gives you no concrete A to hand back.</desc>
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="252" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Top lane: A -> ((A -> Void) -> Void) -->
+  <rect x="24" y="22" width="672" height="102" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.5"/>
+  <text x="42" y="44" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f7856">✓  A  implies  ¬¬A   (easy: just call the function)</text>
+
+  <rect x="42" y="58" width="110" height="44" rx="7" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
+  <text x="97" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#24201b">a : A</text>
+
+  <path d="M 156 80 L 242 80" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-s)"/>
+
+  <rect x="250" y="54" width="218" height="52" rx="8" fill="#fffdf8" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="359" y="76" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#24201b">not_a(a)</text>
+  <text x="359" y="95" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">FnOnce(A) -&gt; Void</text>
+
+  <path d="M 472 80 L 558 80" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-s)"/>
+
+  <rect x="566" y="58" width="110" height="44" rx="7" fill="#fbeae3" stroke="#c25533" stroke-width="1.4"/>
+  <text x="621" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#9c3f21">Void</text>
+
+  <!-- Bottom lane: ((A -> Void) -> Void) -> A -->
+  <rect x="24" y="138" width="672" height="100" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.5"/>
+  <text x="42" y="160" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9c3f21">✗  ¬¬A  implies  A   (stuck: where does an A come from?)</text>
+
+  <rect x="42" y="174" width="210" height="46" rx="7" fill="#fffdf8" stroke="#c25533" stroke-width="1.4"/>
+  <text x="147" y="194" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#24201b">not_not_a</text>
+  <text x="147" y="211" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#6b6257">((A -&gt; Void) -&gt; Void)</text>
+
+  <path d="M 256 197 L 320 197" fill="none" stroke="#c25533" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-r)"/>
+
+  <rect x="328" y="174" width="192" height="46" rx="8" fill="#fffdf8" stroke="#c25533" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="424" y="194" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#c25533">? ? ?</text>
+  <text x="424" y="211" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">only produces Void, never A</text>
+
+  <path d="M 524 197 L 558 197" fill="none" stroke="#c25533" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-r)"/>
+
+  <rect x="566" y="174" width="110" height="46" rx="7" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
+  <text x="621" y="201" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#24201b">? : A</text>
+</svg>

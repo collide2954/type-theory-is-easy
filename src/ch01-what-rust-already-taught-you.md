@@ -32,6 +32,11 @@ is *either* a `bool` *or* a `u8`, never both at once, so there are `2 + 256 = 25
 
 What makes this more than a neat naming convention is that the exact same two structures double as logical connectives. If you hold a value of `(A, B)` in your hand, you have a value of `A` *and* a value of `B`. If you hold an `Either<A, B>`, you have a value of `A` *or* a value of `B`, and the only way to do anything with it is a `match` that handles both cases.
 
+<figure class="illustration">
+  <img src="images/ch01-product-vs-sum.svg" alt="Side-by-side diagram comparing a product grid (bool, u8) with 2 times 256 equals 512 cells against a sum Either<bool, u8> with 2 plus 256 equals 258 values.">
+  <figcaption>Products form a grid (rows × columns); sums stack separate buckets (left + right).</figcaption>
+</figure>
+
 ## One Value, and Then Zero
 
 Counting gets interesting at the bottom end of the number line.
@@ -56,6 +61,11 @@ fn from_false<T>(impossible: Void) -> T {
 
 Rust happily compiles that empty `match`. Because there are zero variants to check, you have exhaustively handled all of them, and you are free to claim the return type is whatever `T` the caller wants. Logicians have a Latin phrase for this (*ex falso quodlibet*: from a contradiction, anything follows). In Rust it is just a `match` with no arms.
 
+<figure class="illustration">
+  <img src="images/ch01-unit-and-void.svg" alt="Diagram contrasting the unit type () holding one single value against the Void type holding zero values with an already-exhaustive empty match.">
+  <figcaption>One inhabitant gives you trivial truth; zero inhabitants makes an empty match exhaustive.</figcaption>
+</figure>
+
 ## Functions and Negation
 
 Once you read types as statements and values as evidence for them, a function `fn(A) -> B` says: hand me evidence of `A`, and I will hand you back evidence of `B`. That is logical implication ("if `A`, then `B`").
@@ -73,6 +83,11 @@ fn double_neg<A>(a: A, not_a: impl FnOnce(A) -> Void) -> Void {
 We took an `a: A` and someone's supposed proof that `A` is impossible (`FnOnce(A) -> Void`), called it on `a`, and handed back the resulting `Void`.
 
 Try writing the converse, though: a function that takes a proof of `((A -> Void) -> Void)` and returns an `A` for an arbitrary generic `A`. You will get stuck immediately. Knowing that `A` cannot be refuted gives you no way to manufacture a concrete value of `A` out of thin air. In classical logic on a whiteboard you can assume double negation elimination as an axiom; in constructive type theory, every proof has to actually build the thing it promises, unless you explicitly opt into classical reasoning later.
+
+<figure class="illustration">
+  <img src="images/ch01-double-negation.svg" alt="Two-lane diagram showing A flowing cleanly into not_a to yield Void on top, and why the reverse direction has no way to fabricate a concrete value of A on the bottom.">
+  <figcaption>You can feed an A into a refutation, but a double refutation cannot conjure an A out of thin air.</figcaption>
+</figure>
 
 ## Where Rust Runs Out of Room
 
@@ -107,5 +122,10 @@ pub fn id<A>(x: A) -> A {
     x
 }
 ```
+
+<figure class="illustration">
+  <img src="images/ch01-proof-erasure.svg" alt="Pipeline diagram showing Apollo's id function entering the kernel, where the 0-multiplicity type parameter A is checked and erased while the 1-multiplicity value x passes through to clean Rust.">
+  <figcaption>Multiplicity 0 stays in the type checker and vanishes before Rust code generation.</figcaption>
+</figure>
 
 Everything in the rest of this book builds out from these pieces: why proofs are just terminating programs, how dependent functions (`Pi`) and dependent pairs (`Sigma`) work, why `Type` needs a hierarchy of universe levels, and how cubical paths let you reason about equality without fighting the prover at every turn.

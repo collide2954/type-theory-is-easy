@@ -71,6 +71,11 @@ fn distribute<A, B, C>(input: (A, Either<B, C>)) -> Either<(A, B), (A, C)> {
 
 We did not even need `A: Clone`. Because `a` moves into whichever arm of the `match` actually runs, it gets used once, which happens to line up cleanly with linear resource tracking.
 
+<figure class="illustration">
+  <img src="images/ch02-curry-howard-pipes.svg" alt="Diagram showing modus tollens wired like two pipes from A to B to Void, and distribute moving a into whichever Left or Right arm executes without cloning.">
+  <figcaption>Top: wiring modus tollens by matching input and output types. Bottom: distributing a value into one branch of a match uses it once.</figcaption>
+</figure>
+
 ## Why `rustc` Lets You Cheat
 
 Now come back to `prove_anything` and `prove_anything_quietly`. Why do general-purpose languages let you write them?
@@ -95,6 +100,11 @@ To close the barn door, Apollo's kernel requires proofs to be **total**:
 
 If you are coming from systems programming, totality sounds restrictive at first, since real programs still need event loops and servers that run indefinitely. The practical answer in languages like Apollo is to keep the proof layer total while modeling long-running IO or state machines explicitly (or isolating them at the Rust boundary). Inside a proof, though, totality is non-negotiable, because without it a green checkmark from the type checker would mean nothing.
 
+<figure class="illustration">
+  <img src="images/ch02-barn-door.svg" alt="Comparison diagram showing a partial Rust function with escape hatches for panic, infinite loop, and circular recursion versus a total Apollo proof where every call must exit with a real value of T.">
+  <figcaption>General-purpose functions have side exits; a sound proof kernel bolts every side exit shut.</figcaption>
+</figure>
+
 ## Why You Cannot Prove Excluded Middle for Free
 
 Here is a small puzzle worth trying in your head before moving on. In classical logic, the Law of Excluded Middle says that for every proposition `A`, either `A` is true or `A` is false: `A ∨ ¬A`.
@@ -112,6 +122,11 @@ Stare at the empty function body for a moment. You are given *zero* arguments an
 
 You cannot write that function in Rust without cheating, and you cannot write it in Apollo's constructive kernel without postulating an axiom. A constructive proof of `Either<A, B>` has to be an actual algorithm that decides which branch holds and produces the data for it. When you compile an Apollo program to Rust, that computational content is what lets your code run without guessing.
 
+<figure class="illustration">
+  <img src="images/ch02-excluded-middle.svg" alt="Diagram showing excluded_middle receiving zero inputs and an opaque generic type A, unable to decide whether to return Left(a) or Right(A -> Void).">
+  <figcaption>Without inputs or knowledge of A, a constructive function has no way to pick Left or Right honestly.</figcaption>
+</figure>
+
 ## The Same Proof in Apollo
 
 In Apollo, a polymorphic proof like `modus_tollens` takes its type arguments at multiplicity `0` so they vanish during Rust code generation, while the runtime values (if you actually want to run the function at runtime) carry multiplicity `1`:
@@ -127,6 +142,11 @@ fn modus_tollens(
     not_b(f(a))
 }
 ```
+
+<figure class="illustration">
+  <img src="images/ch02-apollo-signature.svg" alt="Annotated anatomy of Apollo's modus_tollens signature pointing out 0-multiplicity erased type parameters, 1-multiplicity linear arguments, and the total Void return.">
+  <figcaption>The exact same proof in Apollo: 0 marks erased types, 1 marks linear values.</figcaption>
+</figure>
 
 Every single piece we used in this chapter — products, sums, `Void`, and ordinary non-dependent functions — already lives in simply typed lambda calculus. It is surprisingly strong, yet it still cannot express universal statements like "for *every* natural number `n`, `n + 0 == n`," because the statement `n + 0 == n` mentions the value `n`.
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 275" role="img" aria-labelledby="title desc">
+  <title id="title">Modus tollens as plumbing and distribute as a clean move</title>
+  <desc id="desc">Top diagram wires a value of A through f to get B, then through not_b to get Void. Bottom diagram shows distribute moving a into whichever Left or Right branch runs, without needing Clone.</desc>
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="267" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Top: Modus Tollens pipeline -->
+  <text x="36" y="34" font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#24201b">1. Modus tollens: follow the types like pipe fittings</text>
+
+  <rect x="34" y="54" width="84" height="44" rx="7" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
+  <text x="76" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#24201b">a : A</text>
+
+  <path d="M 122 76 L 166 76" fill="none" stroke="#36668a" stroke-width="2" marker-end="url(#arr-ink)"/>
+
+  <rect x="174" y="50" width="146" height="52" rx="8" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
+  <text x="247" y="72" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">a_implies_b</text>
+  <text x="247" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">A -&gt; B</text>
+
+  <path d="M 324 76 L 388 76" fill="none" stroke="#36668a" stroke-width="2" marker-end="url(#arr-ink)"/>
+  <text x="356" y="68" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#36668a">B</text>
+
+  <rect x="396" y="50" width="146" height="52" rx="8" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
+  <text x="469" y="72" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">not_b</text>
+  <text x="469" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">B -&gt; Void</text>
+
+  <path d="M 546 76 L 594 76" fill="none" stroke="#36668a" stroke-width="2" marker-end="url(#arr-ink)"/>
+
+  <rect x="602" y="54" width="84" height="44" rx="7" fill="#fbeae3" stroke="#c25533" stroke-width="1.5"/>
+  <text x="644" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#9c3f21">Void</text>
+
+  <line x1="28" y1="124" x2="692" y2="124" stroke="#e5dccb" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Bottom: Distribute fork -->
+  <text x="36" y="152" font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#24201b">2. Distribute: one move, zero Clone bounds</text>
+
+  <rect x="34" y="182" width="142" height="50" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
+  <text x="105" y="203" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#24201b">(a, b_or_c)</text>
+  <text x="105" y="220" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#36668a">a lives in one place</text>
+
+  <path d="M 180 207 L 236 207" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g2)"/>
+
+  <polygon points="294,174 348,207 294,240 240,207" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.5"/>
+  <text x="294" y="204" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#8a5b0d">match</text>
+  <text x="294" y="218" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#8a5b0d">b_or_c</text>
+
+  <!-- Upper branch -->
+  <path d="M 342 198 C 378 182, 404 176, 446 176" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g2)"/>
+  <text x="394" y="172" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#3f7856">Left(b)</text>
+  <rect x="454" y="158" width="232" height="34" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.4"/>
+  <text x="570" y="179" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#24201b">Either::Left((a, b))</text>
+
+  <!-- Lower branch -->
+  <path d="M 342 216 C 378 232, 404 238, 446 238" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g2)"/>
+  <text x="394" y="250" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#3f7856">Right(c)</text>
+  <rect x="454" y="220" width="232" height="34" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.4"/>
+  <text x="570" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#24201b">Either::Right((a, c))</text>
+</svg>

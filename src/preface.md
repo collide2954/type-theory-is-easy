@@ -8,6 +8,11 @@ This book is an attempt to bridge that gap without turning into a textbook. It a
 
 We will use [Apollo](https://github.com/collide2954/apollo) as our workbench throughout. Apollo is a theorem prover built in Rust on Quantitative Cartesian Cubical Type Theory, and its main trick is that proofs erase completely when you compile down to Rust. You write the specification, convince Apollo's kernel that your invariants hold, and get ordinary Rust out the other side.
 
+<figure class="illustration">
+  <img src="images/preface-bridge.svg" alt="Diagram showing formal paper notation on the left, familiar Rust constructs in the center, and Apollo compiling verified proofs down to plain sound Rust on the right.">
+  <figcaption>The paper notation looks fierce, yet the core ideas sit right next to the Rust you already write.</figcaption>
+</figure>
+
 A few practical notes on how the chapters are put together:
 
 I introduce concrete Rust code first and save the formal names for after the idea already feels familiar. When a rule looks pedantic (and several of them will, especially around universes and linearity), we will try breaking it so you can see the actual failure mode rather than taking my word for it. And because this book is being written alongside Apollo itself, later chapters will pick up live examples as the parser, cubical kernel, and Rust code generator come online.

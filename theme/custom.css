@@ -1,0 +1,28 @@
+figure.illustration {
+    margin: 2rem auto;
+    max-width: 720px;
+    text-align: center;
+}
+
+figure.illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(36, 32, 27, 0.08);
+}
+
+html.coal figure.illustration img,
+html.navy figure.illustration img,
+html.ayu figure.illustration img {
+    filter: brightness(0.93) contrast(1.02);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+
+figure.illustration figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.78;
+    line-height: 1.45;
+}

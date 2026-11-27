@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="title desc">
+  <title id="title">Proof erasure removes zero-multiplicity parameters when compiling Apollo to Rust</title>
+  <desc id="desc">Shows an Apollo function id with 0 A and 1 x entering the Apollo kernel. The 0-multiplicity type argument is checked and then erased into thin air, while the 1-multiplicity runtime argument passes through into clean Rust code.</desc>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#b87d1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="262" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <text x="360" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#24201b">What happens to multiplicities at compile time</text>
+
+  <!-- Left: Apollo source -->
+  <rect x="24" y="54" width="214" height="172" rx="9" fill="#fffdf8" stroke="#24201b" stroke-width="1.6"/>
+  <text x="131" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#6b6257">APOLLO SOURCE</text>
+
+  <text x="38" y="102" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">fn id(</text>
+  <rect x="46" y="110" width="166" height="26" rx="5" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="56" y="127" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#8a5b0d">0 A: Type 0,</text>
+
+  <rect x="46" y="144" width="166" height="26" rx="5" fill="#eef5fa" stroke="#36668a" stroke-width="1.4"/>
+  <text x="56" y="161" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">1 x: A,</text>
+
+  <text x="38" y="191" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">) -&gt; A { x }</text>
+
+  <!-- Center: Apollo Kernel -->
+  <rect x="286" y="54" width="150" height="172" rx="9" fill="#ece4d4"/>
+  <rect x="282" y="50" width="150" height="172" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.8"/>
+  <text x="357" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.05em" fill="#3f7856">APOLLO KERNEL</text>
+
+  <rect x="298" y="92" width="118" height="44" rx="6" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="357" y="111" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#8a5b0d">0 = erased</text>
+  <text x="357" y="126" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#8a5b0d">checked, discarded</text>
+
+  <rect x="298" y="148" width="118" height="44" rx="6" fill="#eef5fa" stroke="#36668a" stroke-width="1.3"/>
+  <text x="357" y="167" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#264b68">1 = linear</text>
+  <text x="357" y="182" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#264b68">used exactly once</text>
+
+  <!-- Erased upward puff -->
+  <path d="M 416 108 C 446 98, 456 80, 466 64" fill="none" stroke="#b87d1e" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-o)"/>
+  <text x="472" y="64" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#8a5b0d">poof! (0 bytes at runtime)</text>
+
+  <!-- Arrows into kernel -->
+  <path d="M 216 123 L 277 114" fill="none" stroke="#b87d1e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-o)"/>
+  <path d="M 216 157 L 277 166" fill="none" stroke="#36668a" stroke-width="2" marker-end="url(#arr-b)"/>
+
+  <!-- Arrow out to Rust -->
+  <path d="M 434 170 L 484 170" fill="none" stroke="#3f7856" stroke-width="2.2" marker-end="url(#arr-g)"/>
+
+  <!-- Right: Extracted Rust -->
+  <rect x="492" y="100" width="206" height="126" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.8"/>
+  <text x="595" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#36668a">EXTRACTED RUST</text>
+
+  <rect x="504" y="136" width="182" height="72" rx="6" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
+  <text x="514" y="158" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">pub fn id&lt;A&gt;(x: A) -&gt; A {</text>
+  <text x="530" y="177" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">x</text>
+  <text x="514" y="196" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">}</text>
+
+  <text x="360" y="250" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#6b6257">Zero proof overhead at runtime: only values with multiplicity 1 or ω survive extraction.</text>
+</svg>
