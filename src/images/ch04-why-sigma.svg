@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" role="img" aria-labelledby="title desc">
+  <title id="title">Counting inhabitants of a Sigma type is an indexed sum</title>
+  <desc id="desc">Left side shows a Sigma type over bool where false pairs with 2 choices and true pairs with 3 choices, summing to 2 plus 3 equals 5 total pairs. Right side shows how a Rust enum tag selects the payload type in the same way.</desc>
+  <defs>
+    <marker id="arr-o4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#b87d1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-t4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="270" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Left: Indexed sum -->
+  <rect x="24" y="24" width="388" height="230" rx="9" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.6"/>
+  <text x="218" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Why Σ? Pick ONE tag, then its partner</text>
+  <text x="218" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#8a5b0d">Sizes add together instead of multiplying</text>
+
+  <!-- false row -->
+  <rect x="42" y="88" width="72" height="34" rx="6" fill="#fffdf8" stroke="#b87d1e" stroke-width="1.4"/>
+  <text x="78" y="109" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#24201b">false</text>
+  <path d="M 118 105 L 150 105" fill="none" stroke="#b87d1e" stroke-width="1.7" marker-end="url(#arr-o4b)"/>
+
+  <rect x="158" y="88" width="84" height="34" rx="6" fill="#fffdf8" stroke="#dec083" stroke-width="1.2"/>
+  <text x="200" y="109" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">(false, a)</text>
+  <rect x="250" y="88" width="84" height="34" rx="6" fill="#fffdf8" stroke="#dec083" stroke-width="1.2"/>
+  <text x="292" y="109" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">(false, b)</text>
+  <text x="370" y="109" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#8a5b0d">2</text>
+
+  <!-- plus sign -->
+  <text x="370" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#c25533">+</text>
+
+  <!-- true row -->
+  <rect x="42" y="144" width="72" height="34" rx="6" fill="#fffdf8" stroke="#c25533" stroke-width="1.4"/>
+  <text x="78" y="165" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#24201b">true</text>
+  <path d="M 118 161 L 150 161" fill="none" stroke="#c25533" stroke-width="1.7" marker-end="url(#arr-t4b)"/>
+
+  <rect x="158" y="144" width="60" height="34" rx="6" fill="#fbeae3" stroke="#e3a895" stroke-width="1.2"/>
+  <text x="188" y="165" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#9c3f21">(true,1)</text>
+  <rect x="224" y="144" width="60" height="34" rx="6" fill="#fbeae3" stroke="#e3a895" stroke-width="1.2"/>
+  <text x="254" y="165" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#9c3f21">(true,2)</text>
+  <rect x="290" y="144" width="60" height="34" rx="6" fill="#fbeae3" stroke="#e3a895" stroke-width="1.2"/>
+  <text x="320" y="165" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#9c3f21">(true,3)</text>
+  <text x="370" y="165" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#9c3f21">3</text>
+
+  <!-- Sum bar -->
+  <rect x="42" y="198" width="352" height="38" rx="7" fill="#fffdf8" stroke="#b87d1e" stroke-width="1.4"/>
+  <text x="218" y="222" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#24201b">Σ(x : bool). B(x)  →  2 + 3 = 5 pairs</text>
+
+  <!-- Right: Rust enum analogy -->
+  <rect x="434" y="24" width="262" height="230" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="565" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Already in Rust</text>
+  <text x="565" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#36668a">An enum is a finite Sigma type</text>
+
+  <rect x="454" y="88" width="222" height="96" rx="7" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.3"/>
+  <text x="468" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#264b68">enum Packet {</text>
+  <text x="480" y="132" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">Ack(u8),</text>
+  <text x="480" y="152" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">Data(u16),</text>
+  <text x="468" y="172" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#264b68">}</text>
+
+  <text x="565" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#24201b">Tag (.0) selects payload (.1).</text>
+  <text x="565" y="229" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#36668a">Sigma lets any type be the tag.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" role="img" aria-labelledby="title desc">
+  <title id="title">Refinement type packing a runtime value with its proof receipt</title>
+  <desc id="desc">Flow diagram showing a dependent pair holding a runtime Nat value n and a proof receipt add(n, zero) == n passing through the Apollo kernel check, then arriving at extraction where the proof receipt is detached and only the plain u128 value enters Rust.</desc>
+  <defs>
+    <marker id="arr-k4c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#6b6257" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-g4c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="240" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Stage 1: Packed pair in Apollo -->
+  <rect x="24" y="28" width="214" height="192" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="131" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">1. Value + Receipt</text>
+  <text x="131" y="69" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#36668a">Inside Apollo source</text>
+
+  <rect x="42" y="84" width="178" height="46" rx="6" fill="#fffdf8" stroke="#36668a" stroke-width="1.3"/>
+  <text x="131" y="103" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">.0 : 1 y: Nat</text>
+  <text x="131" y="121" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">runtime payload</text>
+
+  <rect x="42" y="142" width="178" height="60" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="131" y="162" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9c3f21">.1 : Path(add(n,0), y)</text>
+  <text x="131" y="180" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#9c3f21">proof receipt (erased)</text>
+  <text x="131" y="195" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#6b6257">checked once, never stored</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 242 124 L 280 124" fill="none" stroke="#6b6257" stroke-width="1.8" marker-end="url(#arr-k4c)"/>
+
+  <!-- Stage 2: Kernel gate -->
+  <rect x="288" y="54" width="144" height="140" rx="9" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.6"/>
+  <text x="360" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">2. Kernel</text>
+  <text x="360" y="104" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a5b0d">apollo check</text>
+  <line x1="308" y1="118" x2="412" y2="118" stroke="#dec083" stroke-width="1.2"/>
+  <text x="360" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Verifies receipt</text>
+  <text x="360" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">matches slot .0.</text>
+  <text x="360" y="180" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#3f7856">✓ Approved</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 436 124 L 474 124" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g4c)"/>
+
+  <!-- Stage 3: Extracted Rust -->
+  <rect x="482" y="28" width="214" height="192" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="589" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">3. Rust Output</text>
+  <text x="589" y="69" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#3f7856">apollo build</text>
+
+  <rect x="500" y="86" width="178" height="58" rx="6" fill="#fffdf8" stroke="#3f7856" stroke-width="1.5"/>
+  <text x="589" y="111" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#24201b">u128</text>
+  <text x="589" y="131" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2c593e">bare machine integer</text>
+
+  <rect x="500" y="158" width="178" height="44" rx="6" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="589" y="177" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#6b6257">Proof receipt detached</text>
+  <text x="589" y="193" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#9c3f21">0 bytes at runtime</text>
+</svg>
