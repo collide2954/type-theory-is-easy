@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" role="img" aria-labelledby="title desc">
+  <title id="title">Apollo's ascending universe hierarchy from values through Type 0, Type 1, and Type 2</title>
+  <desc id="desc">Four stacked floors showing ordinary values like 42 and true at the bottom, ordinary data types inside Type 0, Type 0 and polymorphic function types inside Type 1, and Type 1 inside Type 2, with upward cumulativity arrows.</desc>
+  <defs>
+    <marker id="arr-b5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-g5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="270" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Floor 3: Type 2 -->
+  <rect x="34" y="22" width="468" height="46" rx="8" fill="#fbeae3" stroke="#c25533" stroke-width="1.5"/>
+  <text x="54" y="50" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#9c3f21">Type 2</text>
+  <text x="150" y="50" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">Type 1,  (0 U: Type 1) -&gt; Type 1,  ...</text>
+
+  <!-- Floor 2: Type 1 -->
+  <rect x="34" y="84" width="468" height="46" rx="8" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.5"/>
+  <text x="54" y="112" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#8a5b0d">Type 1</text>
+  <text x="150" y="112" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">Type 0,  (0 A: Type 0, 1 x: A) -&gt; A</text>
+
+  <!-- Floor 1: Type 0 -->
+  <rect x="34" y="146" width="468" height="46" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.5"/>
+  <text x="54" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#2c593e">Type 0</text>
+  <text x="150" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">Nat,  Bool,  Option(Nat),  List(A)</text>
+
+  <!-- Floor 0: Values -->
+  <rect x="34" y="208" width="468" height="46" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
+  <text x="54" y="236" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#264b68">Values</text>
+  <text x="150" y="236" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">zero,  true,  Option::Some(two)</text>
+
+  <!-- "has type :" arrows on left-center -->
+  <path d="M 122 206 L 122 195" fill="none" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-b5a)"/>
+  <path d="M 122 144 L 122 133" fill="none" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-b5a)"/>
+  <path d="M 122 82 L 122 71" fill="none" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-b5a)"/>
+
+  <!-- Right callout: Cumulativity -->
+  <rect x="524" y="22" width="166" height="232" rx="9" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.4"/>
+  <text x="607" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Cumulativity</text>
+  <line x1="542" y1="59" x2="672" y2="59" stroke="#dfd6c5" stroke-width="1"/>
+
+  <path d="M 552 170 L 552 110" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g5a)"/>
+  <path d="M 552 104 L 552 48" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g5a)"/>
+
+  <text x="568" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">Type 1 ⊆ Type 2</text>
+  <text x="568" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">Type 0 ⊆ Type 1</text>
+
+  <text x="607" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Every floor also fits</text>
+  <text x="607" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">on every floor above.</text>
+  <text x="607" y="232" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">No manual Lift needed</text>
+</svg>
