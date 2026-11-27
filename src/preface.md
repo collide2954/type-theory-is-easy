@@ -1,18 +1,13 @@
 # Preface
 
-Most introductions to type theory begin with turnstiles, horizontal inference bars, and a faint air of disappointment that you did not study proof theory in college.
+If you have ever opened a type theory paper out of curiosity, you probably know how the first five minutes go. You are hoping to read about programming languages, and instead you are staring at a page full of Greek letters, turnstiles, and fractions where neither the numerator nor the denominator is a number. Most working programmers quietly close the tab around page two and go back to shipping code.
 
-This book starts with Rust.
+Which is a shame, because the ideas underneath all that notation are much friendlier than they look. Worse, if you write Rust, you have already learned a surprising amount of them by accident. Every time you reach for an `enum` to make an invalid state unrepresentable, or fight the borrow checker until a value moves cleanly from one owner to the next, you are doing practical type theory. You just learned it from compiler error messages instead of a seminar room.
 
-If you have written moderate Rust — structs, enums, generics, `Option<T>`, `Result<T, E>`, `FnOnce`, traits, and enough borrow-checker arguments to know when the compiler is right even when you wish it were not — you already carry around a surprisingly large chunk of modern type theory. Mathematicians gave forty-dollar Greek names to ideas you have been fighting with since Tuesday.
+This book is an attempt to bridge that gap without turning into a textbook. It assumes you know moderate Rust: structs, enums, generics, `Option`, `Result`, traits, and enough ownership semantics that `FnOnce` makes sense even if you still pause before writing a lifetime annotation. It does not assume you have studied formal logic, category theory, or proof assistants before.
 
-The goal of this book is plain: teach the foundations of dependent, quantitative, and cubical type theory clearly enough that you can use [Apollo](https://github.com/collide2954/apollo) to prove real properties about your programs and compile them into clean, sound Rust with zero proof overhead left behind.
+We will use [Apollo](https://github.com/collide2954/apollo) as our workbench throughout. Apollo is a theorem prover built in Rust on Quantitative Cartesian Cubical Type Theory, and its main trick is that proofs erase completely when you compile down to Rust. You write the specification, convince Apollo's kernel that your invariants hold, and get ordinary Rust out the other side.
 
-A few ground rules before we begin:
+A few practical notes on how the chapters are put together:
 
-- Every idea gets grounded in Rust first, then generalized.
-- Greek letters show up only after you already know what they do.
-- Nothing gets waved away as "obvious" or "trivial." If a rule exists for a subtle reason — like why `Type` cannot have type `Type` without turning the whole logic into a pretzel — we will break it on purpose and watch what falls out.
-- The chapters grow alongside Apollo itself. As Apollo's parser, cubical kernel, and Rust extractor land, examples in these pages become live-checked and interactive.
-
-If you have ever typed `unreachable!()` in Rust and felt a quiet itch at the back of your neck because you knew the invariant held, and you knew the compiler did not, you are in the right place.
+I introduce concrete Rust code first and save the formal names for after the idea already feels familiar. When a rule looks pedantic (and several of them will, especially around universes and linearity), we will try breaking it so you can see the actual failure mode rather than taking my word for it. And because this book is being written alongside Apollo itself, later chapters will pick up live examples as the parser, cubical kernel, and Rust code generator come online.

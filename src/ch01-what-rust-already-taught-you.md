@@ -1,27 +1,25 @@
 # What Rust Already Taught You
 
-Before we introduce a single symbol from type theory, let us take inventory of what you already know from Rust. It is more than you think.
-
-## Structs Are Products
-
-Consider a small Rust struct:
+Suppose you are writing a small config loader in Rust and you reach for two types without thinking twice:
 
 ```rust
-struct Point {
-    x: i32,
-    y: i32,
+struct Endpoint {
+    host: String,
+    port: u16,
+}
+
+enum Source {
+    File(String),
+    EnvVar(String),
+    Default,
 }
 ```
 
-To build a `Point`, you must supply an `i32` **and** another `i32`. To use a `Point`, you can read `p.x` or `p.y`.
+You probably think of `Endpoint` as a plain record and `Source` as a tagged union. Type theorists call the first one a *product* and the second one a *sum*, and the names come from ordinary counting.
 
-In type theory, a tuple `(A, B)` or a struct with fields of type `A` and `B` is called a **product type**, written `A × B`. Why "product"? Count the possible values. If `bool` has 2 values and `u8` has 256 values, then `(bool, u8)` has `2 * 256 = 512` values. Multiplication. Nothing mystical.
+If you replace `String` with something finite so we can count on our fingers, say `bool` (two values) and `u8` (256 values), then a pair `(bool, u8)` has `2 * 256 = 512` possible inhabitants. Every choice for the first field can be paired with every choice for the second. That is why tuples and structs are products.
 
-Notice the logical reading sitting right underneath the arithmetic one: having a value of `(A, B)` means you have evidence of `A` **and** evidence of `B`.
-
-## Enums Are Sums
-
-Now look at an enum:
+An enum goes the other way. A value of `Either<bool, u8>`:
 
 ```rust
 enum Either<A, B> {
@@ -30,61 +28,69 @@ enum Either<A, B> {
 }
 ```
 
-To build an `Either<A, B>`, you supply an `A` **or** a `B`, along with a tag saying which one you brought. To consume it, you write a `match` that handles both cases.
+is *either* a `bool` *or* a `u8`, never both at once, so there are `2 + 256 = 258` inhabitants. That is a sum. Once you see the arithmetic, half of Rust's standard library turns into grade-school algebra: `Option<T>` is `T + 1` (the `1` being `None`, which carries no extra data), and `Result<T, E>` is `T + E`.
 
-Type theorists call this a **sum type**, written `A + B`. Count the values again: `Either<bool, u8>` has `2 + 256 = 258` values. Addition. And logically, holding an `Either<A, B>` means you have evidence of `A` **or** evidence of `B`.
+What makes this more than a neat naming convention is that the exact same two structures double as logical connectives. If you hold a value of `(A, B)` in your hand, you have a value of `A` *and* a value of `B`. If you hold an `Either<A, B>`, you have a value of `A` *or* a value of `B`, and the only way to do anything with it is a `match` that handles both cases.
 
-Rust's `Option<A>` is just `A + 1`, where `1` is the unit type `()` with a single value. `Result<A, E>` is `A + E`. Your daily error handling is elementary algebra.
+## One Value, and Then Zero
 
-## The Empty Type (`!`) and the Unit Type (`()`)
+Counting gets interesting at the bottom end of the number line.
 
-Two small types sit at the bottom of the whole system:
+Rust's unit type `()` has exactly one inhabitant, also written `()`. You can produce a `()` out of thin air whenever you want, which means knowing that a function returned `()` tells you nothing you did not already know. In logic, a statement that is always trivially true works the same way, so `()` plays the role of Truth.
 
-- `()` has **one** value, `()`. Returning `()` tells the caller nothing surprising happened. Logically, `()` is **Truth** (`Top`): you can always construct it without any premises.
-- `!` (the never type, or `enum Void {}`) has **zero** values. You can never hand someone a value of `Void`. Logically, `Void` is **Falsehood** (`Bottom`).
-
-Here is why `Void` is useful: if a function takes a `Void` as an argument, it can promise to return *anything* — an `i32`, a `String`, a freshly minted moon — because nobody can ever call it.
+Now drop the count from one to zero:
 
 ```rust
 enum Void {}
+```
 
-fn anything<T>(impossible: Void) -> T {
+There is no constructor inside `Void`, so no well-typed program can ever hand you a `Void` value (barring infinite loops or `panic!`, which we will come back to in Chapter 2 because proof assistants are understandably picky about those). Rust spells this built-in empty type `!`, the never type.
+
+At first glance a type with zero values sounds useless, like a struct you forgot to finish writing. Yet look at what happens when you put `Void` in the argument list of a function:
+
+```rust
+fn from_false<T>(impossible: Void) -> T {
     match impossible {}
 }
 ```
 
-Rust compiles that empty `match` without complaint. In logic, this is *ex falso quodlibet* — from falsehood, anything follows. In Rust, it is just an exhaustive match with zero arms.
+Rust happily compiles that empty `match`. Because there are zero variants to check, you have exhaustively handled all of them, and you are free to claim the return type is whatever `T` the caller wants. Logicians have a Latin phrase for this (*ex falso quodlibet*: from a contradiction, anything follows). In Rust it is just a `match` with no arms.
 
-## Functions Are Implications
+## Functions and Negation
 
-A function `fn(A) -> B` says: give me an `A`, and I will produce a `B`. Logically, that is **if A then B** (`A -> B`).
+Once you read types as statements and values as evidence for them, a function `fn(A) -> B` says: hand me evidence of `A`, and I will hand you back evidence of `B`. That is logical implication ("if `A`, then `B`").
 
-Even negation falls out for free. How do you express "not `A`"? As a function `fn(A) -> Void`. If anyone ever hands you an `A`, you can derive a contradiction (`Void`). Therefore, no `A` can exist.
+Negation does not even need a separate feature in the language. To say "`A` is false," you write `fn(A) -> Void`. If anyone somehow constructs an `A`, your function turns it into a `Void`, which cannot exist, so no `A` could have existed in the first place.
 
-Try checking double negation in your head in Rust:
+That gives us a small theorem we can actually check with `rustc` right now: if `A` holds, then "not not `A`" holds too.
 
 ```rust
-fn double_neg<A>(a: A) -> impl FnOnce(Box<dyn FnOnce(A) -> Void>) -> Void {
-    move |not_a| not_a(a)
+fn double_neg<A>(a: A, not_a: impl FnOnce(A) -> Void) -> Void {
+    not_a(a)
 }
 ```
 
-If you have an `A`, you can refute anyone who claims `A -> Void` by simply calling their function on `a`. Notice we did not prove the reverse direction (`((A -> Void) -> Void) -> A`). In constructive type theory, knowing that `A` is not impossible does not hand you a concrete value of `A` out of thin air. You still have to build one.
+We took an `a: A` and someone's supposed proof that `A` is impossible (`FnOnce(A) -> Void`), called it on `a`, and handed back the resulting `Void`.
 
-## Where Rust Stops and Apollo Starts
+Try writing the converse, though: a function that takes a proof of `((A -> Void) -> Void)` and returns an `A` for an arbitrary generic `A`. You will get stuck immediately. Knowing that `A` cannot be refuted gives you no way to manufacture a concrete value of `A` out of thin air. In classical logic on a whiteboard you can assume double negation elimination as an axiom; in constructive type theory, every proof has to actually build the thing it promises, unless you explicitly opt into classical reasoning later.
 
-Rust's type system is already remarkably expressive, especially once you add `FnOnce` and move semantics. But try writing a function that takes a slice of length `n` and an index strictly less than `n`, and returns the element without a runtime bounds check:
+## Where Rust Runs Out of Room
+
+Rust already pushes a mainstream systems type system remarkably far. Ownership and `FnOnce` even give you a rough version of linear logic, where a value can be consumed at most once. Still, you hit a ceiling as soon as a type needs to talk about a *value*.
+
+Take indexing into a slice:
 
 ```rust
-fn get_checked<T>(xs: &[T], idx: usize) -> &T {
-    // Rust cannot see that `idx < xs.len()` in the type alone.
+fn lookup<T>(xs: &[T], idx: usize) -> &T {
     &xs[idx]
 }
 ```
 
-You know `idx < xs.len()` if your caller already checked it. Rust does not, so the generated machine code checks it again, or you reach for `get_unchecked` and cross your fingers.
+Even if your caller checked `idx < xs.len()` three lines earlier, that fact evaporates by the time `lookup` runs. The type signature only says "`xs` is a slice and `idx` is a `usize`," so `rustc` emits a bounds check at runtime unless you drop into `unsafe` with `get_unchecked` and promise by hand that you will never get the arithmetic wrong during a future refactor.
 
-In Apollo, types can mention values — lengths, indices, invariants, and proofs about them. Even better, Apollo tracks **how many times** each argument is used:
+Dependent type theory removes that wall by letting types mention values directly. A function signature can require an index `idx` together with proof evidence that `idx < xs.len()`, and the type checker refuses to compile any call site that cannot supply that proof.
+
+There is one obvious catch for a systems programmer: you do not want proof objects sitting in memory or burning CPU cycles at runtime. That is why Apollo pairs dependent types with *multiplicities* from Quantitative Type Theory. Every function parameter carries a usage count:
 
 ```apollo
 fn id(0 A: Type 0, 1 x: A) -> A {
@@ -92,9 +98,9 @@ fn id(0 A: Type 0, 1 x: A) -> A {
 }
 ```
 
-That `0` in front of `A` tells Apollo's kernel that `A` exists only at compile time for type checking and proofs, and must vanish completely when emitting Rust. That `1` in front of `x` tells the kernel that `x` is used linearly — once, never dropped silently, never duplicated behind your back.
+The `0` on `A` means `A` is erased. It participates in type checking and proofs, and the kernel forbids you from returning it or branching on it at runtime, so the code generator can throw it away completely. The `1` on `x` means `x` is linear: the body must use it exactly once, neither dropping it silently nor duplicating it. (If you want ordinary unrestricted sharing, you mark it with `ω` or leave it unrestricted.)
 
-When Apollo compiles `id` to Rust, the `0`-multiplicity arguments disappear:
+When Apollo extracts `id` to Rust, the `0`-multiplicity parameter vanishes and leaves behind the plain Rust function you would have written by hand:
 
 ```rust
 pub fn id<A>(x: A) -> A {
@@ -102,6 +108,4 @@ pub fn id<A>(x: A) -> A {
 }
 ```
 
-Zero runtime cost for the proof layer. Linear discipline where you ask for it. Full mathematical proof checking before a single line of Rust is emitted.
-
-In the next chapter, we will look closely at how propositions and types line up, and why a proof is really just a well-typed program that never cheats.
+Everything in the rest of this book builds out from these pieces: why proofs are just terminating programs, how dependent functions (`Pi`) and dependent pairs (`Sigma`) work, why `Type` needs a hierarchy of universe levels, and how cubical paths let you reason about equality without fighting the prover at every turn.
