@@ -1,0 +1,12 @@
+[book]
+title = "Type Theory Is Easy"
+authors = ["Apollo Contributors"]
+description = "A practical guide to type theory, Quantitative Cartesian Cubical Type Theory, and writing sound Rust with Apollo."
+language = "en"
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/collide2954/type-theory-is-easy"
+edit-url-template = "https://github.com/collide2954/type-theory-is-easy/edit/main/{path}"
+default-theme = "light"
+preferred-dark-theme = "coal"
