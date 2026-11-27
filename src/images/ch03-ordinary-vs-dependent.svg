@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
+  <title id="title">Ordinary functions return one fixed type while dependent functions pick a return type per input</title>
+  <desc id="desc">Left side shows an ordinary function mapping every input into the same output type box B. Right side shows a dependent function where true maps to String, false maps to u32, and 3 maps to [u8; 3].</desc>
+  <defs>
+    <marker id="arr-b3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-g3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="272" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Left: Ordinary function -->
+  <rect x="24" y="24" width="318" height="232" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="183" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Ordinary: fn(A) -&gt; B</text>
+  <text x="183" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#36668a">Every input lands in the same return box</text>
+
+  <rect x="44" y="92" width="76" height="32" rx="6" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
+  <text x="82" y="112" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">x = 0</text>
+
+  <rect x="44" y="136" width="76" height="32" rx="6" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
+  <text x="82" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">x = 1</text>
+
+  <rect x="44" y="180" width="76" height="32" rx="6" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
+  <text x="82" y="200" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">x = 2</text>
+
+  <path d="M 124 108 L 200 144" fill="none" stroke="#36668a" stroke-width="1.7" marker-end="url(#arr-b3)"/>
+  <path d="M 124 152 L 200 152" fill="none" stroke="#36668a" stroke-width="1.7" marker-end="url(#arr-b3)"/>
+  <path d="M 124 196 L 200 160" fill="none" stroke="#36668a" stroke-width="1.7" marker-end="url(#arr-b3)"/>
+
+  <rect x="208" y="112" width="114" height="80" rx="9" fill="#fffdf8" stroke="#36668a" stroke-width="1.7"/>
+  <text x="265" y="148" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#24201b">B</text>
+  <text x="265" y="170" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">fixed upfront</text>
+
+  <!-- Right: Dependent function -->
+  <rect x="366" y="24" width="330" height="232" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="531" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Dependent: (x: A) -&gt; B(x)</text>
+  <text x="531" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#3f7856">Each input selects its own return type</text>
+
+  <rect x="386" y="92" width="84" height="32" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
+  <text x="428" y="112" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">true</text>
+
+  <rect x="386" y="136" width="84" height="32" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
+  <text x="428" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">false</text>
+
+  <rect x="386" y="180" width="84" height="32" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
+  <text x="428" y="200" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">n = 3</text>
+
+  <path d="M 474 108 L 538 108" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g3)"/>
+  <path d="M 474 152 L 538 152" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g3)"/>
+  <path d="M 474 196 L 538 196" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g3)"/>
+
+  <rect x="546" y="92" width="128" height="32" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.3"/>
+  <text x="610" y="112" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#9c3f21">String</text>
+
+  <rect x="546" y="136" width="128" height="32" rx="6" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.3"/>
+  <text x="610" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#8a5b0d">u32</text>
+
+  <rect x="546" y="180" width="128" height="32" rx="6" fill="#eef5fa" stroke="#36668a" stroke-width="1.3"/>
+  <text x="610" y="200" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#264b68">[u8; 3]</text>
+</svg>

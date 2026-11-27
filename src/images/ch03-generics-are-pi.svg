@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" role="img" aria-labelledby="title desc">
+  <title id="title">Rust generics are dependent functions with two separate parameter lists</title>
+  <desc id="desc">Top shows Rust splitting type parameter A into angle brackets and value parameter x into parentheses. Bottom shows Apollo putting both 0 A and 1 x into one unified parameter list with arrows showing how A flows into the later types.</desc>
+  <defs>
+    <marker id="arr-o3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#b87d1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="257" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Top: Rust two-shelf style -->
+  <text x="36" y="34" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#36668a">RUST: TWO SEPARATE COMPARTMENTS</text>
+  <rect x="34" y="46" width="652" height="62" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
+
+  <text x="64" y="83" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#24201b">fn id</text>
+
+  <rect x="118" y="61" width="52" height="32" rx="6" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="144" y="82" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#8a5b0d">&lt;A&gt;</text>
+
+  <rect x="180" y="61" width="88" height="32" rx="6" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
+  <text x="224" y="82" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#24201b">(x: A)</text>
+
+  <text x="282" y="83" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#24201b">-&gt; A</text>
+
+  <text x="362" y="75" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#6b6257">Angle brackets for types, parentheses for values.</text>
+  <text x="362" y="93" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#6b6257">Types can depend on &lt;A&gt;, but not on x.</text>
+
+  <!-- Bottom: Apollo unified list -->
+  <text x="36" y="138" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#3f7856">APOLLO: ONE UNIFIED PARAMETER LIST</text>
+  <rect x="34" y="150" width="652" height="90" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+
+  <text x="64" y="190" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#24201b">fn id(</text>
+
+  <rect x="122" y="167" width="128" height="32" rx="6" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="186" y="188" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#8a5b0d">0 A: Type 0</text>
+
+  <text x="256" y="190" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#24201b">,</text>
+
+  <rect x="272" y="167" width="84" height="32" rx="6" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
+  <text x="314" y="188" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#24201b">1 x: A</text>
+
+  <text x="364" y="190" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#24201b">) -&gt;</text>
+
+  <rect x="408" y="167" width="38" height="32" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.4"/>
+  <text x="427" y="188" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#9c3f21">A</text>
+
+  <!-- Dependency arcs from A -->
+  <path d="M 186 202 C 186 226, 326 226, 336 202" fill="none" stroke="#b87d1e" stroke-width="1.6" marker-end="url(#arr-o3)"/>
+  <path d="M 186 202 C 186 238, 427 238, 427 202" fill="none" stroke="#b87d1e" stroke-width="1.6" marker-end="url(#arr-o3)"/>
+
+  <text x="470" y="182" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#3f7856">Earlier parameter A is in scope</text>
+  <text x="470" y="199" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#3f7856">for every type that follows it.</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" role="img" aria-labelledby="title desc">
+  <title id="title">Why a dependent function type is called a Pi type</title>
+  <desc id="desc">Shows a dependent function over bool where false chooses from 2 values in B(false) and true chooses from 3 values in B(true), yielding 2 times 3 equals 6 total functions, explaining why dependent functions are indexed products written with capital Pi.</desc>
+
+  <rect x="4" y="4" width="712" height="257" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <text x="360" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#24201b">Why the Greek letter Π? Because it is still multiplication.</text>
+
+  <!-- Slot 1: x = false -->
+  <rect x="34" y="56" width="234" height="132" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="151" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#264b68">When x = false → B(false)</text>
+
+  <rect x="64" y="98" width="74" height="32" rx="16" fill="#fffdf8" stroke="#36668a" stroke-width="1.3"/>
+  <text x="101" y="118" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">choice 1</text>
+
+  <rect x="164" y="98" width="74" height="32" rx="16" fill="#fffdf8" stroke="#36668a" stroke-width="1.3"/>
+  <text x="201" y="118" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">choice 2</text>
+
+  <text x="151" y="168" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#36668a">2 possible outputs</text>
+
+  <!-- Multiply symbol -->
+  <text x="300" y="129" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#c25533">×</text>
+
+  <!-- Slot 2: x = true -->
+  <rect x="332" y="56" width="234" height="132" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
+  <text x="449" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#9c3f21">When x = true → B(true)</text>
+
+  <rect x="348" y="98" width="60" height="32" rx="16" fill="#fffdf8" stroke="#c25533" stroke-width="1.3"/>
+  <text x="378" y="118" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">opt a</text>
+
+  <rect x="419" y="98" width="60" height="32" rx="16" fill="#fffdf8" stroke="#c25533" stroke-width="1.3"/>
+  <text x="449" y="118" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">opt b</text>
+
+  <rect x="490" y="98" width="60" height="32" rx="16" fill="#fffdf8" stroke="#c25533" stroke-width="1.3"/>
+  <text x="520" y="118" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">opt c</text>
+
+  <text x="449" y="168" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#9c3f21">3 possible outputs</text>
+
+  <!-- Result badge -->
+  <text x="588" y="129" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#24201b">=</text>
+
+  <rect x="608" y="76" width="84" height="92" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.8"/>
+  <text x="650" y="118" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#3f7856">6</text>
+  <text x="650" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#3f7856">functions</text>
+
+  <!-- Bottom note -->
+  <rect x="60" y="206" width="600" height="36" rx="7" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.2"/>
+  <text x="360" y="229" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#24201b">A function chooses one value in B(x) for every x in A — an indexed product (Π), and a proof of ∀x. B(x).</text>
+</svg>

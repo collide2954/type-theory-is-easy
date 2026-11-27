@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" role="img" aria-labelledby="title desc">
+  <title id="title">How Apollo extracts linear and unrestricted higher-order functions to Rust</title>
+  <desc id="desc">Top row shows Apollo's linear apply with 1 f extracting to impl FnOnce(A) to B. Bottom row shows Apollo's unrestricted twice with omega f extracting to impl Fn(A) to A, both verified by rustc with deny warnings.</desc>
+  <defs>
+    <marker id="arr-g4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="257" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <text x="360" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="bold" fill="#24201b">Higher-order Pi types straight into idiomatic Rust</text>
+
+  <!-- Row 1: apply (1 f -> FnOnce) -->
+  <rect x="24" y="50" width="284" height="82" rx="8" fill="#fffdf8" stroke="#36668a" stroke-width="1.5"/>
+  <text x="38" y="70" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#36668a">APOLLO  (1 = CALLED ONCE)</text>
+  <text x="38" y="92" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">fn apply(0 A, 0 B,</text>
+  <text x="38" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c25533">  1 f: (1 _: A) -&gt; B, 1 x: A)</text>
+  <text x="38" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">  -&gt; B { f(x) }</text>
+
+  <path d="M 312 91 L 376 91" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g4)"/>
+  <text x="344" y="82" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#3f7856">build</text>
+
+  <rect x="384" y="50" width="312" height="82" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="398" y="70" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#3f7856">RUST  (#![no_std])</text>
+  <text x="398" y="93" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">pub fn apply&lt;A, B&gt;(</text>
+  <text x="398" y="111" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">  f: impl FnOnce(A) -&gt; B, x: A</text>
+  <text x="398" y="125" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">) -&gt; B { f(x) }</text>
+
+  <!-- Row 2: twice (ω f -> Fn) -->
+  <rect x="24" y="148" width="284" height="82" rx="8" fill="#fffdf8" stroke="#b87d1e" stroke-width="1.5"/>
+  <text x="38" y="168" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#8a5b0d">APOLLO  (ω = CALLED MANY TIMES)</text>
+  <text x="38" y="190" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">fn twice(0 A: Type 0,</text>
+  <text x="38" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#8a5b0d">  ω f: (1 _: A) -&gt; A, 1 x: A)</text>
+  <text x="38" y="222" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">  -&gt; A { f(f(x)) }</text>
+
+  <path d="M 312 189 L 376 189" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g4)"/>
+  <text x="344" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#3f7856">build</text>
+
+  <rect x="384" y="148" width="312" height="82" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="398" y="168" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#3f7856">RUST  (#![no_std])</text>
+  <text x="398" y="191" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">pub fn twice&lt;A&gt;(</text>
+  <text x="398" y="209" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">  f: impl Fn(A) -&gt; A, x: A</text>
+  <text x="398" y="223" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">) -&gt; A { f(f(x)) }</text>
+
+  <text x="360" y="250" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#6b6257">No Clone bound on A, because x moves cleanly through f(x) into the outer f.</text>
+</svg>
