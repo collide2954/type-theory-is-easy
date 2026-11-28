@@ -1,40 +1,40 @@
 # Counting Uses: Zero, One, and Many
 
-If you have written any serious Rust, you already carry a usage counter inside your head. Every time you pass a `String` or a `Vec<T>` into a function, a quiet little voice asks: *wait, did I already move that?* If you want to use it twice, you reach for `.clone()` or `&x`. If you never use it at all, Rust quietly calls `Drop` at the closing brace.
+If you've written much Rust, you already keep a usage counter in your head. Pass a `String` or a `Vec<T>` into a function and a small voice asks whether you already moved it. If you need it twice you reach for `.clone()` or `&x`. If you never use it, Rust drops it at the closing brace.
 
-Meanwhile, over in the theorem-prover world, people have fought a completely different-looking headache for forty years: **proof erasure**. If your `sort` function carries a giant induction proof proving that the output is sorted and a permutation of the input, you do not want your CPU allocating proof trees at 3 GHz just to sort a slice of integers.
+Theorem-prover people have spent decades on a problem that looks quite different: **proof erasure**. If your `sort` carries an induction proof that the output is sorted and a permutation of the input, you don't want the CPU building proof trees just to sort some integers.
 
-Quantitative Type Theory (QTT) — invented by Bob Atkey and Conor McBride — is the delightful realization that Rust's ownership problem and theorem proving's erasure problem are the **same problem**. Both are just asking one question about every variable in your program:
+Quantitative Type Theory (QTT), from Bob Atkey and Conor McBride, is built on the observation that these are the same problem. Both come down to one question about every variable in the program:
 
-*How many times does the compiled machine code touch this binder?*
+*How many times does the compiled code actually use this?*
 
 ## The Three-Number Algebra: `0`, `1`, and `ω`
 
-Apollo answers that question with a tiny three-element algebra called a **rig** (a ring without subtraction, because you cannot un-use a value):
+Apollo answers with a three-element algebra called a **rig** (a ring without subtraction, since you can't un-use a value):
 
-- **`0` (Erased)** — touched zero times at runtime. Exists only for type checking and proofs, then vanishes completely before Rust ever sees the file.
-- **`1` (Linear)** — touched *exactly once* at runtime. Cannot be duplicated, and cannot be silently dropped.
-- **`ω` (Many / Unrestricted)** — touched zero, one, or as many times as you like.
+- **`0`, erased.** Used zero times at runtime. It exists for type checking and proofs and is gone before Rust sees the file.
+- **`1`, linear.** Used *exactly* once at runtime. It can't be copied, and it can't be quietly dropped either.
+- **`ω`, unrestricted.** Used any number of times, including zero.
 
-Inside Apollo's kernel (`apollo-kernel::multiplicity`), every binder carries one of these three tags, and every expression reports back a vector of how many times it used each variable in scope.
+In the kernel (`apollo-kernel::multiplicity`), every binder carries one of these tags, and checking an expression produces a vector saying how often it used each variable in scope.
 
 <figure class="illustration">
-  <img src="images/ch06-qtt-semiring.svg" alt="The three-element QTT semiring: 0 (Erased), 1 (Linear), and omega (Many), with addition table, multiplication table, and the sub-usage partial order showing 0 and 1 below omega but incomparable with each other.">
-  <figcaption>The entire accounting engine behind both proof erasure and ownership checking fits on one index card.</figcaption>
+  <img src="images/ch06-qtt-semiring.svg" alt="Sketch: hand-drawn addition and multiplication tables for 0, 1 and ω, with 1 + 1 = ω circled in the first and the column of zeros circled in the second; beside them ω drawn above 0 and 1 with no line between 0 and 1.">
+  <figcaption>The whole accounting system fits on an index card.</figcaption>
 </figure>
 
-Look closely at two cells in those tables, because they do almost all the heavy lifting:
+Two entries in those tables do most of the work:
 
-1. **`1 + 1 = ω`**: use a variable twice, and its usage jumps straight from `1` to `ω`. If the parameter was declared `1 x: A`, Apollo rejects the function on the spot.
-2. **`0 × anything = 0`**: anything inside a `0`-annotated position multiplies every usage inside it by zero. Mentioning a runtime `Nat` inside a `Path` proof costs **zero** runtime uses.
+1. **`1 + 1 = ω`.** Use a variable twice and its count jumps from `1` to `ω`. If the parameter was declared `1 x: A`, Apollo rejects the function.
+2. **`0 × anything = 0`.** Anything inside a `0` position has its uses multiplied by zero. Mentioning a runtime `Nat` inside a `Path` proof costs nothing.
 
-And notice the partial order on the right (`fits_in`): both `0` and `1` fit inside `ω` (an unrestricted parameter can safely be dropped or used once), **but `0` does not fit inside `1`, and `1` does not fit inside `0`**. That single asymmetry is what separates linear ownership from Rust's affine moves.
+The order on the right (`fits_in` in the code) matters too. Both `0` and `1` fit inside `ω`: an unrestricted parameter can be dropped or used once. But `0` doesn't fit inside `1`, and `1` doesn't fit inside `0`. That one gap is what separates linear ownership from Rust's affine moves.
 
-## Linear `1` vs. Rust's Affine Moves
+## Linear `1` Versus Rust's Moves
 
-Rust's move semantics are **affine** — "at most once." You can move a `String` once, or you can ignore it and let `Drop` clean it up.
+Rust's moves are **affine**: at most once. You can move a `String` once, or ignore it and let `Drop` clean up.
 
-Apollo's `1` is **strictly linear** — "exactly once." Watch what happens if you try to duplicate a `1` parameter:
+Apollo's `1` is **linear**: exactly once. Here's what happens if you copy a `1` parameter:
 
 ```apollo
 fn bad_dup(0 A: Type 0, 1 x: A) -> Sigma(1 _: A, A) {
@@ -42,13 +42,13 @@ fn bad_dup(0 A: Type 0, 1 x: A) -> Sigma(1 _: A, A) {
 }
 ```
 
-You can [try this exact snippet live in the Apollo Playground](https://collide2954.github.io/apollo/?example=linearError#playground). Apollo refuses with:
+You can [try this in the Apollo Playground](https://collide2954.github.io/apollo/?example=linearError#playground). Apollo says:
 
 ```text
 error: in 'bad_dup': binder used with multiplicity ω, expected 1
 ```
 
-Now try the opposite — ignoring a `1` parameter and returning something else:
+Now the other direction, ignoring a `1` parameter:
 
 ```apollo
 fn bad_drop(0 A: Type 0, 0 B: Type 0, 1 x: A, 1 y: B) -> A {
@@ -56,13 +56,13 @@ fn bad_drop(0 A: Type 0, 0 B: Type 0, 1 x: A, 1 y: B) -> A {
 }
 ```
 
-Rust would shrug and drop `y` on the floor. Apollo refuses:
+Rust would shrug and drop `y`. Apollo doesn't:
 
 ```text
 error: in 'bad_drop': binder used with multiplicity 0, expected 1
 ```
 
-If you *want* a function to drop `y` or duplicate `x`, you say so right in the signature with `ω` (or `omega` if you prefer pure ASCII):
+If you *want* to drop `y` or copy `x`, you say so in the signature with `ω` (or `omega`, if you'd rather stay in ASCII):
 
 ```apollo
 fn id(0 A: Type 0, 1 x: A) -> A {
@@ -78,7 +78,7 @@ fn dup(0 A: Type 0, ω x: A) -> Sigma(1 _: A, A) {
 }
 ```
 
-[Open this example in the Apollo Playground](https://collide2954.github.io/apollo/?example=identity#playground) and watch what `apollo build` emits:
+[Open this in the playground](https://collide2954.github.io/apollo/?example=identity#playground) and build it. You get:
 
 ```rust
 #![no_std]
@@ -97,24 +97,24 @@ pub fn dup<A: Clone>(x: A) -> (A, A) {
 }
 ```
 
-Look at all three signatures side by side:
+Comparing the three:
 
-- `id` takes `1 x: A` and moves it straight out — zero bounds, zero clones.
-- `const_fn` takes `ω y: B` and never uses it, so Apollo prefixes `_y` to silence unused-variable warnings and does **not** add `B: Clone` because `y` was never duplicated.
-- `dup` takes `ω x: A` and uses it twice, so Apollo infers `A: Clone`, clones on the first use (`x.clone()`), and **moves** on the last use (`x`) instead of wasting a second clone.
+- `id` takes `1 x: A` and moves it out. No bounds, no clones.
+- `const_fn` takes `ω y: B` and never uses it, so Apollo names it `_y` to keep the unused-variable lint quiet, and doesn't add `B: Clone` because `y` is never copied.
+- `dup` takes `ω x: A` and uses it twice, so Apollo adds `A: Clone`, clones on the first use, and moves on the last one rather than cloning twice.
 
 <figure class="illustration">
-  <img src="images/ch06-affine-vs-linear.svg" alt="Three-column comparison: Rust affine moves allow 0 or 1 uses; Apollo linear 1 requires exactly 1 use and rejects both 0 and 2; Apollo omega allows 0, 1, or more uses and emits Clone with last-use move only when actually duplicated.">
-  <figcaption>Strict linearity catches accidental drops at type-check time and maps to zero-clone moves in Rust.</figcaption>
+  <img src="images/ch06-affine-vs-linear.svg" alt="Sketch: a hand-ruled table with columns Rust move, Apollo 1 and Apollo ω and rows used 0×, used 1× and used 2×. Rust move: tick, tick, cross. Apollo 1: cross, tick, cross. Apollo ω: tick, tick, tick, with the note + Clone, last use still moves.">
+  <figcaption>Linear 1 catches the forgotten drop at check time. ω only costs a Clone where something is really copied.</figcaption>
 </figure>
 
-## Zero (`0`): The One-Way Firewall
+## Zero Is a One-Way Firewall
 
-In Chapter 4 we packed a `Nat` together with a proof `0 ok: Path(_ => Nat, val, val)` and watched the proof disappear during extraction. QTT explains *why* that erasure is always mathematically safe.
+In Chapter 4 a `Path` proof sat next to a runtime value in a `Sigma` pair, and the proof disappeared during extraction. QTT is the reason that's always safe.
 
-Whenever Apollo checks a type expression, a `theorem` body, or a `0`-annotated function argument, it flips its checker into **erased mode** (`mode = 0`). Because `0 × 1 = 0` and `0 × ω = 0`, any runtime variable you mention while writing a proof costs zero runtime uses.
+Whenever Apollo checks a type, a `theorem` body, or a `0` argument, it switches the checker into **erased mode** (`mode = 0`). Since `0 × 1 = 0` and `0 × ω = 0`, any runtime variable you mention while writing a proof costs zero runtime uses.
 
-Take our `VerifiedNat` constructor from Chapter 5:
+Here's a struct with a proof field, from `examples/data.ap` in the Apollo repository:
 
 ```apollo
 struct VerifiedNat {
@@ -127,9 +127,9 @@ fn mk_verified(1 n: Nat) -> VerifiedNat {
 }
 ```
 
-Notice `n` appears **twice** in `mk_verified`: once in `val: n` (multiplicity `1`, so usage `1 × 1 = 1`), and once in `ok: <i> n` (multiplicity `0`, so usage `0 × 1 = 0`). Add them up: `1 + 0 = 1`. Linear `n` is completely happy!
+`n` appears twice in `mk_verified`: once in `val: n`, at multiplicity `1`, so `1 × 1 = 1`, and once in `ok: <i> n`, at multiplicity `0`, so `0 × 1 = 0`. Together that's `1 + 0 = 1`, which is exactly what a linear `n` needs.
 
-Now try sneaking a `0`-multiplicity parameter *out* into a runtime return value:
+Now try to sneak a `0` parameter *out* into a runtime result:
 
 ```apollo
 fn leak_erased(0 A: Type 0, 0 x: A) -> A {
@@ -137,30 +137,30 @@ fn leak_erased(0 A: Type 0, 0 x: A) -> A {
 }
 ```
 
-Here `x` is used in runtime mode (`1`), so its usage is `1`, while its declaration promised `0`. Because `1 ≰ 0`, Apollo slams the firewall shut:
+Returning `x` uses it in runtime mode, so its count is `1`, but the declaration promised `0`. Since `1` doesn't fit inside `0`, Apollo stops it:
 
 ```text
 error: in 'leak_erased': binder used with multiplicity 1, expected 0
 ```
 
 <figure class="illustration">
-  <img src="images/ch06-erasure-firewall.svg" alt="One-way firewall diagram: runtime bindings (1 and omega) can be referenced freely inside erased 0-multiplicity types and proofs because 0 times 1 equals 0, while erased 0-multiplicity values are blocked from returning to runtime with used 1 expected 0.">
-  <figcaption>Runtime values can be talked about in proofs for free; erased proofs can never escape into runtime code.</figcaption>
+  <img src="images/ch06-erasure-firewall.svg" alt="Sketch: a hatched wall down the middle with runtime values 1 n: Nat and ω d: A on the left and erased 0 A: Type 0 and a Path on the right; a blue arrow passes from left to right marked free: 0 × 1 = 0, and a red arrow from right to left is stopped by the wall with a cross, marked error: used 1, expected 0.">
+  <figcaption>Proofs can talk about runtime values for free. Nothing erased gets back out.</figcaption>
 </figure>
 
-Because the firewall is enforced by the kernel on every single term, `apollo-codegen` never has to guess what is safe to delete. Anything with multiplicity `0` — type parameters, `theorem` declarations, proof fields in structs and enums — is provably unreachable from any runtime computation. Deleting it cannot change program behavior.
+The kernel checks this on every term, so `apollo-codegen` never has to guess what's safe to delete. Anything with multiplicity `0` (type parameters, `theorem` declarations, proof fields in structs and enums) can't be reached from runtime code, so deleting it can't change what the program does.
 
 ## Branches, Loops, and Recursion
 
-Straight-line code just adds usages (`+`). Control flow is slightly sneakier, and QTT handles both cases with two clean rules.
+Straight-line code just adds counts. Control flow needs two more rules.
 
-First, **non-recursive `match` expressions** (`Bool`, `Option`, `Point`). At runtime, only *one* branch executes. If you use a linear variable `x` once in the `true` arm and once in the `false` arm, how many times did you use `x`? Once, not twice! So across branches, Apollo does not add — it takes the **least upper bound (`⊔`)**:
+The first is for **non-recursive matches** (`Bool`, `Option`, `Point`). At runtime only *one* arm runs. If you use a linear `x` once in the `true` arm and once in the `false` arm, you used it once, not twice. So across arms Apollo doesn't add; it takes the **join** (`⊔`):
 
-- `1 ⊔ 1 = 1` (used once in every arm — still strictly linear!)
-- `0 ⊔ 0 = 0` (unused in every arm)
-- `1 ⊔ 0 = ω` (used in one arm and dropped in the other — requires `ω`!)
+- `1 ⊔ 1 = 1`: used once in every arm, still linear.
+- `0 ⊔ 0 = 0`: unused in every arm.
+- `1 ⊔ 0 = ω`: used in one arm and dropped in the other, which needs `ω`.
 
-That is why `unwrap_or` declares `ω d: A`:
+That's why `unwrap_or` declares `ω d: A`:
 
 ```apollo
 fn unwrap_or(0 A: Type 0, 1 o: Option(A), ω d: A) -> A {
@@ -171,11 +171,11 @@ fn unwrap_or(0 A: Type 0, 1 o: Option(A), ω d: A) -> A {
 }
 ```
 
-In `Option::None`, `d` is used `1` time; in `Option::Some(v)`, `d` is used `0` times. Their join is `1 ⊔ 0 = ω`, which fits inside `ω d: A`. And because `d` is never used more than once in any single execution path, Apollo extracts `unwrap_or<A>(o: Option<A>, d: A) -> A` with **zero `Clone` bound**!
+`d` is used once in the `None` arm and not at all in the `Some` arm. The join is `1 ⊔ 0 = ω`, which fits `ω d: A`. And since `d` is never used more than once on any single path, the extracted `unwrap_or<A>(o: Option<A>, d: A) -> A` has no `Clone` bound.
 
-Second, **recursive matches** (`Nat`, `List`, `Tree`). A recursive branch (`succ(_, ih)` or `List::Cons(h, t, ih)`) might execute zero times, once, or ten million times depending on the input. Any outer variable captured inside a recursive arm therefore gets **scaled by `ω`**.
+The second rule is for **recursive matches** (`Nat`, `List`, `Tree`). A recursive arm (`succ(_, ih)`, `List::Cons(h, t, ih)`) can run zero times, once, or ten million times depending on the input. Any outer variable used inside a recursive arm gets its count **scaled by `ω`**.
 
-Watch that happen in `list_fill`, which replaces every element of a list with a value `v`:
+Here it is in `list_fill`, which replaces every element of a list with `v`:
 
 ```apollo
 enum List(0 A: Type 0) {
@@ -191,20 +191,13 @@ fn list_fill(0 A: Type 0, 1 xs: List(A), ω v: A) -> List(A) {
 }
 ```
 
-Inside `List::Cons`, `v` is captured from outside the recursion, so Apollo scales `v`'s usage by `ω` (requiring `ω v: A`). When `apollo build` extracts `list_fill` to Rust, it automatically passes `v: &A` to the local recursive helper, adds `A: Clone`, and emits `v.clone()` inside `List::Cons`. Meanwhile `append` only uses `ys` in the non-recursive `List::Nil` base case, so `append` moves `ys` by value with **no `Clone` bound at all**! You can inspect both side by side in the [Apollo Playground's ADT example](https://collide2954.github.io/apollo/?example=adts#playground).
+`v` comes from outside the recursion, so its use inside `List::Cons` is scaled by `ω`, which is why it's declared `ω v: A`. When `apollo build` extracts `list_fill`, it passes `v: &A` into the local recursive helper, adds `A: Clone`, and emits `v.clone()` inside `List::Cons`. Compare `append`, which only uses `ys` in the non-recursive `List::Nil` arm: it moves `ys` by value and needs no `Clone` at all. The [playground's ADT example](https://collide2954.github.io/apollo/?example=adts#playground) has both.
 
 <figure class="illustration">
-  <img src="images/ch06-branch-and-loop-usage.svg" alt="Left panel shows non-recursive match joining branch usages: 1 join 1 equals 1 (valid linear) while 1 join 0 equals omega (requires omega). Right panel shows recursive List::Cons scaling outer capture v by omega and extracting list_fill with A: Clone and v.clone() in Rust.">
-  <figcaption>Branches take least upper bounds; recursive arms scale outer captures by ω, telling the Rust extractor exactly when Clone is actually needed.</figcaption>
+  <img src="images/ch06-branch-and-loop-usage.svg" alt="Sketch: on the left, a match with x used in both arms, marked 1 ⊔ 1 = 1, and None => d, Some(v) => v marked 1 ⊔ 0 = ω; on the right, Cons(v, ih) with v circled, a looping arrow marked runs n times, the note v × ω, and the extracted fn list_fill&lt;A: Clone&gt; with Cons(v.clone(), ..).">
+  <figcaption>Arms are joined because only one runs. Recursive arms are scaled because they can run many times.</figcaption>
 </figure>
 
-There is one last neat rule for recursive matches: inside `List::Cons(h, t, ih)`, the tail `t` and its induction hypothesis `ih` **share** the multiplicity budget of the `tail` field (`used(t) + used(ih) ≤ mult(tail)`). If `tail` is linear (`1`), you can either return `t` untouched or recurse via `ih`, never both at once — matching Rust's move semantics for `Box<List<A>>` down to the bone.
+One more rule for recursive matches: inside `List::Cons(h, t, ih)`, the tail `t` and its induction hypothesis `ih` **share** the multiplicity of the `tail` field (`used(t) + used(ih) ≤ mult(tail)`). If `tail` is linear, you can return `t` untouched or recurse through `ih`, but not both. That's the same thing Rust's move rules enforce for a `Box<List<A>>`.
 
-## What to Keep in Your Pocket
-
-- **Quantitative Type Theory** tags every binder with `0` (erased), `1` (strictly linear), or `ω` (unrestricted) using one tiny 3-element semiring.
-- **`0` is a one-way firewall**: `0 × 1 = 0` lets proofs talk about runtime values for free, while `1 ≰ 0` guarantees erased proofs can never leak into runtime code.
-- **`1` maps to zero-clone Rust moves**, while `ω` adds `Clone` *only* when a non-`Copy` value is actually duplicated or captured across recursion — and still moves on the final use.
-- **Branch joins (`⊔`) and recursive scaling (`× ω`)** keep resource accounting sound across `match` expressions and structural induction.
-
-Now that you know how Apollo counts uses and erases proofs, it is time to open the hood on the proofs themselves. In Chapter 7, we step into **Cubical Type Theory** — why Apollo writes `Path(_ => Nat, a, b)` and `<i> n` instead of a traditional `Eq` type, and why equality as a continuous path makes proofs like function extensionality one-liners.
+That's how Apollo counts uses and erases proofs. Chapter 7 looks at the proofs themselves, and at why Apollo writes equality as `Path(_ => Nat, a, b)` and `<i> n` rather than as an `Eq` type.

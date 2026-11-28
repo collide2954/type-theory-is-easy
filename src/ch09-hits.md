@@ -1,20 +1,18 @@
 # Higher Inductive Types
 
-In Rust, you know how an `enum` works. You list a few variants — `Option::None`, `Option::Some(v)` — and the compiler generates a tagged union where every variant produces a distinct value. Two values of an `enum` are equal if and only if they were built by the same variant with equal fields.
+You know how a Rust `enum` works. You list some variants, `Option::None` and `Option::Some(v)`, and the compiler builds a tagged union where each variant gives a distinct value. Two values are equal exactly when they come from the same variant with equal fields.
 
-That is a wonderful rule right up until you want a data structure whose *meaning* does not care about how you constructed it.
+That's a fine rule until you want a data structure whose *meaning* doesn't depend on how it was built.
 
-Think about an unordered pair `{a, b}`, a rational number `2/4 == 1/2`, or a set where insertion order does not matter. In Rust, you can write a `struct UnorderedPair<T>(T, T)` and tell your teammates in a doc comment, "Please never write code that cares whether `(3, 4)` or `(4, 3)` came first." And on Tuesday afternoon someone will write `pair.0` anyway, and the compiler will smile and let it through.
+Think of an unordered pair `{a, b}`, a fraction where `2/4 == 1/2`, or a set where insertion order shouldn't matter. In Rust you can write `struct UnorderedPair<T>(T, T)` and put a doc comment on it asking people never to care whether `(3, 4)` or `(4, 3)` came first. Some Tuesday afternoon someone will write `pair.0` anyway, and the compiler will let them.
 
-**Higher Inductive Types** — HITs for short — fix that problem at the root. A Higher Inductive Type is an `enum` that can declare **path constructors** right alongside ordinary point constructors. You do not merely *hope* callers treat `(a, b)` and `(b, a)` identically; you glue them together by a path inside the type definition itself, and the typechecker refuses to compile any `match` that tries to tell them apart.
+**Higher Inductive Types** (HITs) deal with this in the type definition. A HIT is an `enum` that can declare **path constructors** next to its ordinary point constructors. You don't ask callers to treat `(a, b)` and `(b, a)` the same; you glue them together with a path in the definition, and the checker rejects any `match` that tells them apart.
 
----
+## The Simplest HIT: the Circle `S1`
 
-## The simplest HIT in the universe: the circle `S1`
+Before using HITs for anything practical, here is the usual first example, the **circle** `S1`.
 
-Before we build quotients for practical Rust code, let's meet the hello-world of Higher Inductive Types: the **circle `S1`**.
-
-An ordinary unit type `Unit` has one point constructor `()`. Now add one **path constructor** `Loop(<i>)` that starts at `Base` (when `i = 0`) and comes right back to `Base` (when `i = 1`):
+`Unit` has one point constructor, `()`. Now take one point, `Base`, and add one **path constructor**, `Loop(<i>)`, that starts at `Base` when `i = 0` and comes back to `Base` when `i = 1`:
 
 ```apollo
 enum S1 {
@@ -23,15 +21,19 @@ enum S1 {
 }
 ```
 
-Read that second line slowly:
-- `Loop` takes a dimension argument `<i>` (so you call it as `S1::Loop(i)` with `i : I`).
-- The `= S1::Base .. S1::Base` clause pins its two endpoints:
-  - `S1::Loop(0)` reduces **definitionally** to `S1::Base`.
-  - `S1::Loop(1)` reduces **definitionally** to `S1::Base`.
+The second line says:
 
-![Comparing Unit and the Circle S1](images/ch09-circle-s1.svg)
+- `Loop` takes a dimension argument `<i>`, so you write `S1::Loop(i)` with `i : I`.
+- `= S1::Base .. S1::Base` fixes both ends:
+  - `S1::Loop(0)` reduces to `S1::Base` by definition.
+  - `S1::Loop(1)` reduces to `S1::Base` by definition.
 
-That means `<i> S1::Loop(i)` immediately has type `Path(_ => S1, S1::Base, S1::Base)`:
+<figure class="illustration">
+  <img src="images/ch09-circle-s1.svg" alt="Sketch: on the left Unit, a single dot labelled () with the note one point. that's it; on the right S1, a dot labelled Base with a red loop leaving it and coming back, labelled Loop(i), and the note a point, and a path back to itself.">
+  <figcaption>Unit is one point. S1 is one point with a path from it back to itself.</figcaption>
+</figure>
+
+So `<i> S1::Loop(i)` has type `Path(_ => S1, S1::Base, S1::Base)`:
 
 ```apollo
 theorem s1_loop() -> Path(_ => S1, S1::Base, S1::Base) {
@@ -39,21 +41,21 @@ theorem s1_loop() -> Path(_ => S1, S1::Base, S1::Base) {
 }
 ```
 
-Now pause for a skeptical question. Wait: `Unit` ALSO has a path from `()` to `()` — namely `<i> ()` (`refl`). How do we know `S1::Loop` is actually a *real* loop and not just `<i> S1::Base` in disguise?
+You should be suspicious at this point. `Unit` also has a path from `()` to `()`, namely `<i> ()`, which is `refl`. How do we know `S1::Loop` is a real loop and not `<i> S1::Base` under another name?
 
----
+## Telling `S1::Loop` Apart From `refl`
 
-## Proving `S1::Loop != refl` with Univalence
+This is where Chapters 8 and 9 meet.
 
-Here is where Chapter 8 and Chapter 9 click together like two halves of a puzzle.
+To `match` on `x : S1` you need **two** arms, because `S1` has a point constructor and a path constructor:
 
-Suppose you want to `match` on a value `x : S1`. Because `S1` has both a point constructor `Base` and a path constructor `Loop(i)`, your `match` must provide **two** arms:
-1. What to return on `S1::Base`.
-2. A path (parametrized by `i : I`) for `S1::Loop(i)` whose endpoints at `i = 0` and `i = 1` **match** what your `S1::Base` arm returned!
+1. what to return for `S1::Base`, and
+2. a path, with a parameter `i : I`, for `S1::Loop(i)`, whose two ends agree with what the `S1::Base` arm returned.
 
-Now pick the return type **`Type 0`**!
-- On `S1::Base`, return **`Bool`**.
-- On `S1::Loop(i)`, we need a path in `Type 0` from `Bool` to `Bool`. We built a *twisted* one in Chapter 8 using a V-type and `not_equiv`: **`V(i, Bool, Bool, not_equiv)`**!
+Now choose the return type to be `Type 0`:
+
+- For `S1::Base`, return `Bool`.
+- For `S1::Loop(i)`, we need a path in `Type 0` from `Bool` to `Bool`. Chapter 8 gave us a twisted one: `V(i, Bool, Bool, not_equiv)`.
 
 ```apollo
 theorem double_cover(1 x: S1) -> Type 0 {
@@ -64,15 +66,19 @@ theorem double_cover(1 x: S1) -> Type 0 {
 }
 ```
 
-Check the coherence condition at both ends of `S1::Loop(i)`:
-- At `i = 0`, `V(0, Bool, Bool, not_equiv)` reduces to `Bool` — matching the `S1::Base` arm.
-- At `i = 1`, `V(1, Bool, Bool, not_equiv)` reduces to `Bool` — matching the `S1::Base` arm.
+Check both ends of `S1::Loop(i)`:
 
-Geometrically, you just built the **Möbius strip** (the double cover of the circle) in four lines of Apollo!
+- At `i = 0`, `V(0, Bool, Bool, not_equiv)` reduces to `Bool`, matching the `S1::Base` arm.
+- At `i = 1`, `V(1, Bool, Bool, not_equiv)` reduces to `Bool`, also matching.
 
-![The Mobius double cover over S1](images/ch09-double-cover-mobius.svg)
+Geometrically, that's the **Möbius band**, the double cover of the circle, in four lines.
 
-Now watch what happens when you transport `true : Bool` once around the loop `S1::Loop(i)`:
+<figure class="illustration">
+  <img src="images/ch09-double-cover-mobius.svg" alt="Sketch: an ellipse labelled S1 at the bottom; above it a blue strand starting at true and a red strand starting at false cross once in the middle, so the blue strand ends in the false position and the red one in the true position, with the note once around: true becomes false.">
+  <figcaption>A copy of Bool over every point of the circle, twisted once by not.</figcaption>
+</figure>
+
+Now transport `true` once around the loop:
 
 ```apollo
 theorem loop_flips_true() -> Path(_ => Bool, coe(i => double_cover(S1::Loop(i)), 0, 1, true), false) {
@@ -80,19 +86,18 @@ theorem loop_flips_true() -> Path(_ => Bool, coe(i => double_cover(S1::Loop(i)),
 }
 ```
 
-The proof is literally **`<i> false`**!
-- Transporting `true` along `refl` (`<i> S1::Base`) goes across a constant `Bool` fiber and leaves `true` unchanged (`true`).
-- Transporting `true` along `s1_loop` (`<i> S1::Loop(i)`) goes across `V(i, Bool, Bool, not_equiv)` and **flips `true` to `false`**.
+The proof is `<i> false`, because the checker can compute the answer:
 
-Because `true` and `false` are distinct, `S1::Loop` **cannot** equal `refl`. A four-line `enum` plus Univalence just distinguished the circle from a single point — by direct computation!
+- Transporting `true` along `refl` (`<i> S1::Base`) goes over a constant `Bool` and leaves `true` alone.
+- Transporting `true` along `s1_loop` (`<i> S1::Loop(i)`) goes over `V(i, Bool, Bool, not_equiv)` and turns `true` into `false`.
 
----
+If `S1::Loop` were equal to `refl`, both transports would give the same answer. They don't (one gives `true`, the other `false`), so `S1::Loop` isn't `refl`. The circle is genuinely different from a single point, and we showed it by computation.
 
-## Practical HITs: unordered pairs as a quotient type
+## Something Practical: Unordered Pairs
 
-Geometry is fun, and now let's put HITs to work on an everyday systems problem: **enforcing a representation invariant on a data structure**.
+Circles are fun, but HITs are also useful for an everyday problem: making a data structure's invariant part of its type.
 
-Define an **unordered pair** `UPair(A)` where `Pair(a, b)` and `Pair(b, a)` are identified by a path constructor `Swap`:
+Define an **unordered pair** `UPair(A)`, where `Pair(a, b)` and `Pair(b, a)` are glued together by a path constructor `Swap`:
 
 ```apollo
 enum UPair(0 A: Type 0) {
@@ -101,11 +106,12 @@ enum UPair(0 A: Type 0) {
 }
 ```
 
-Notice that `Swap` has fields (`1 a: A, 1 b: A`) *and* a trailing dimension `<i>`:
-- `UPair::Swap(a, b, 0)` reduces definitionally to `UPair::Pair(a, b)`.
-- `UPair::Swap(a, b, 1)` reduces definitionally to `UPair::Pair(b, a)`.
+`Swap` has fields (`1 a: A, 1 b: A`) and then a dimension `<i>`:
 
-Now suppose we want to compute the sum of an unordered pair of `Nat`s. Addition is commutative (`add(a, b) == add(b, a)`), so the sum does not care which element came first. Once we prove `add_comm(0 a: Nat, 0 b: Nat) -> Path(_ => Nat, add(a, b), add(b, a))`, we can write `sum_upair`:
+- `UPair::Swap(a, b, 0)` reduces to `UPair::Pair(a, b)`.
+- `UPair::Swap(a, b, 1)` reduces to `UPair::Pair(b, a)`.
+
+Now say you want the sum of an unordered pair of `Nat`s. Addition is commutative, so the sum doesn't care which element came first. With a proof `add_comm(0 a: Nat, 0 b: Nat) -> Path(_ => Nat, add(a, b), add(b, a))` in hand, you can write `sum_upair`:
 
 ```apollo
 fn sum_upair(1 p: UPair(Nat)) -> Nat {
@@ -116,18 +122,24 @@ fn sum_upair(1 p: UPair(Nat)) -> Nat {
 }
 ```
 
-![Unordered pair quotient UPair enforces symmetry on every match](images/ch09-upair-quotient.svg)
+<figure class="illustration">
+  <img src="images/ch09-upair-quotient.svg" alt="Sketch: two dots labelled Pair(a, b) and Pair(b, a) joined by a red curved path labelled Swap(a, b, i), with arrows from both dots down to a + b and the note every match has to agree at both ends.">
+  <figcaption>Swap glues the two orders together, so a match has to give the same answer for both.</figcaption>
+</figure>
 
-Watch what Apollo checks inside `match p`:
-- On the `UPair::Pair(a, b)` arm: runtime code computes `add(a, b)`, respecting linear ownership (`1 a`, `1 b`).
-- On the `UPair::Swap(a, b, i)` arm:
-  - At `i = 0`, `add_comm(a, b) @ 0` reduces to `add(a, b)`, which matches the `Pair(a, b)` arm.
-  - At `i = 1`, `add_comm(a, b) @ 1` reduces to `add(b, a)`, which matches the `Pair(b, a)` arm.
-  - And notice QTT working quietly in the background: the `Swap` arm is checked at multiplicity `0` (proof-only coherence), so calling the erased theorem `add_comm` inside a runtime `fn` is completely legal!
+Here's what Apollo checks inside `match p`:
 
-### Break it on purpose
+- In the `UPair::Pair(a, b)` arm, the runtime code computes `add(a, b)`, using `a` and `b` once each.
+- In the `UPair::Swap(a, b, i)` arm:
+  - at `i = 0`, `add_comm(a, b) @ 0` reduces to `add(a, b)`, which matches the `Pair(a, b)` arm;
+  - at `i = 1`, `add_comm(a, b) @ 1` reduces to `add(b, a)`, which matches the `Pair(b, a)` arm.
+  - QTT is doing its job here too. The `Swap` arm is only there to check coherence, so it's checked at multiplicity `0`, and calling the erased theorem `add_comm` from a runtime `fn` is allowed.
 
-Now try to sneak an order-dependent function past Apollo — say, returning the first element of an `UPair(Bool)`:
+I've skipped the proof of `add_comm`. You can write it by induction, using `sym` and `trans` from Chapter 8, and the HIT preset in the playground has a version. Since Apollo 0.12 you can also write `auto` as its body, and the tactic will find the proof; the kernel then checks that proof like any other. The [`auto` preset](https://collide2954.github.io/apollo/?example=auto#playground) has a version of `sum_upair` that does exactly that, using the built-in `+`.
+
+### Breaking It on Purpose
+
+Now try to get an order-dependent function past Apollo, such as returning the first element of a `UPair(Bool)`:
 
 ```apollo
 enum UPair(0 A: Type 0) {
@@ -143,19 +155,17 @@ fn bad_fst(1 p: UPair(Bool)) -> Bool {
 }
 ```
 
-At `i = 0`, the `Swap` arm gives `a`, matching `Pair(a, b) => a`. At `i = 1`, the `Swap` arm still gives `a`, while `Pair(b, a)` gives `b`. Apollo catches the asymmetry immediately:
+At `i = 0` the `Swap` arm gives `a`, which agrees with `Pair(a, b) => a`. At `i = 1` it still gives `a`, but `Pair(b, a)` gives `b`. Apollo notices:
 
 ```text
 bad_fst.ap:6:1: error: in 'bad_fst': higher inductive path branch does not match endpoint
 ```
 
-No convention, no code-review prayer, no runtime `debug_assert!`. If a function breaks the quotient invariant, it does not compile.
+There's no convention to remember and no `debug_assert!` to forget. A function that breaks the invariant doesn't compile.
 
----
+## Recursive HITs: Propositional Truncation
 
-## Recursive HITs: propositional truncation (`Trunc`)
-
-Path constructors can even take **recursive fields** of the HIT itself! The classic example is **propositional truncation** `Trunc(A)`, which squashes any type `A` down to a "mere proposition" where *every* two inhabitants are equal:
+Path constructors can have **recursive fields** too. The standard example is **propositional truncation**, `Trunc(A)`, which squashes any type `A` down to one where *any* two values are equal:
 
 ```apollo
 enum Trunc(0 A: Type 0) {
@@ -165,10 +175,11 @@ enum Trunc(0 A: Type 0) {
 ```
 
 In `Trunc(A)`:
-- `Trunc::In(x)` puts a value `x : A` into the box.
-- `Trunc::Squash(x, y, i)` connects any two boxed values `x` and `y` by a path!
 
-Because `Squash` has two recursive fields `x` and `y`, matching on `t : Trunc(A)` hands you **induction hypotheses** `ih_x` and `ih_y` right before the dimension `i`. You can only eliminate `Trunc(A)` into a type `B` if you supply a witness `prop : (0 x: B, 0 y: B) -> Path(_ => B, x, y)` proving that `B` itself cannot distinguish between different witnesses:
+- `Trunc::In(x)` puts a value `x : A` in the box.
+- `Trunc::Squash(x, y, i)` joins any two boxed values with a path.
+
+Because `Squash` has two recursive fields, a `match` on `t : Trunc(A)` gives you induction hypotheses `ih_x` and `ih_y` just before the dimension `i`. You can only eliminate `Trunc(A)` into a type `B` if you can show that `B` can't tell its values apart either, which is what `prop` says here:
 
 ```apollo
 fn trunc_rec(
@@ -185,17 +196,18 @@ fn trunc_rec(
 }
 ```
 
-That gives you a compiler-enforced "don't leak which secret/witness you picked" boundary — famous in cryptography proofs and constructive mathematics alike.
+In other words, once something is truncated, you can only use it in ways that don't depend on which particular value you had. That's useful any time you want to know *that* something exists without being allowed to depend on *which* one it is.
 
----
+## Extracting Quotients to Rust
 
-## Zero-overhead Rust extraction for quotients
+Open the [Higher Inductive Types preset](https://collide2954.github.io/apollo/?example=hits#playground) and click **Build Rust**.
 
-Now click **Build Rust** on the [Higher Inductive Types preset in the Apollo Playground](https://collide2954.github.io/apollo/?example=hits#playground).
+Here is what Apollo emits for `S1`, `UPair`, `sum_upair`, and `swapped_pair` (a function that calls `UPair::Swap(a, b, 1)`):
 
-What does Apollo emit for `S1`, `UPair`, `sum_upair`, and `swapped_pair` (which calls `UPair::Swap(a, b, 1)`)?
-
-![Quotient HITs erase path constructors into plain zero-overhead Rust enums](images/ch09-quotient-erasure.svg)
+<figure class="illustration">
+  <img src="images/ch09-quotient-erasure.svg" alt="Sketch: the Apollo declarations of enum S1 and enum UPair with the lines for Loop and Swap struck out in red, an arrow, and the Rust enum S1 { Base } and enum UPair&lt;A&gt; { Pair(A, A) } on the right, with the note checked, then dropped.">
+  <figcaption>Path constructors do their work in the checker and leave nothing behind in Rust.</figcaption>
+</figure>
 
 ```rust
 #![no_std]
@@ -222,28 +234,21 @@ pub fn swapped_pair(a: u128, b: u128) -> UPair<u128> {
 }
 ```
 
-Look at what happened during extraction:
-- Every path constructor (`S1::Loop`, `UPair::Swap`, `Trunc::Squash`) is **completely erased** from the generated Rust `enum`.
-- Even `Trunc<A>` — whose `Squash` path constructor had recursive fields — emits **no `alloc::boxed::Box` and no `extern crate alloc`** because none of its *runtime* point constructors are recursive!
-- Every path coherence arm (`UPair::Swap(a, b, i) => add_comm(a, b) @ i`) vanishes after the kernel verifies it.
-- Even concrete endpoint calls like `UPair::Swap(a, b, 1)` normalize straight to `UPair::Pair(b, a)`.
+During extraction:
 
-You get a mathematically verified quotient type at compile time, and a plain, zero-overhead `#![no_std]` Rust `enum` at runtime.
+- Every path constructor (`S1::Loop`, `UPair::Swap`, `Trunc::Squash`) is removed from the generated `enum`.
+- `Trunc<A>` needs no `Box` and no `extern crate alloc`, even though `Squash` had recursive fields, because none of its *runtime* constructors are recursive.
+- Every coherence arm, like `UPair::Swap(a, b, i) => add_comm(a, b) @ i`, disappears once the kernel has checked it.
+- Calls that land on an endpoint, like `UPair::Swap(a, b, 1)`, are normalized to `UPair::Pair(b, a)`.
 
----
+So you get a checked quotient type at compile time and a plain `#![no_std]` Rust `enum` at runtime.
 
-## Try it yourself
+## Things to Try
 
-Open the [Higher Inductive Types preset in the Apollo Playground](https://collide2954.github.io/apollo/?example=hits#playground) and experiment:
+In the [HIT preset](https://collide2954.github.io/apollo/?example=hits#playground):
 
-1. **Try breaking `sum_upair`.** Replace `add(a, b)` with `a` (and switch `UPair`'s fields to `ω` so QTT allows dropping `b`), and try to make the `Swap` arm check. Watch `higher inductive path branch does not match endpoint` block every attempt to leak pair order.
-2. **Write `and_upair` on `UPair(Bool)`.** Define boolean `and(1 a: Bool, 1 b: Bool) -> Bool`, prove `and_comm`, and write `fn and_upair(1 p: UPair(Bool)) -> Bool`. Click **Build Rust** to inspect the extracted `#![no_std]` function.
-3. **Wrap a `Trunc(A)` value.** Copy `Trunc` and `trunc_rec` from this chapter into the playground and verify that `Trunc<A>` extracts cleanly without `alloc`.
+1. **Break `sum_upair`.** Replace `add(a, b)` with `a` (and make `UPair`'s fields `ω` so dropping `b` is allowed), then try to make the `Swap` arm check. Every attempt to leak the order is rejected with `higher inductive path branch does not match endpoint`.
+2. **Write `and_upair` on `UPair(Bool)`.** Define `and(1 a: Bool, 1 b: Bool) -> Bool`, prove `and_comm`, and write `fn and_upair(1 p: UPair(Bool)) -> Bool`. Build it and look at the extracted function.
+3. **Use `Trunc`.** Copy `Trunc` and `trunc_rec` into the playground and check that `Trunc<A>` extracts without `alloc`.
 
----
-
-## One chapter left
-
-We have walked the whole road from Rust's ownership rules to dependent types, universes, QTT multiplicities, cubical paths, Kan filling, Computational Univalence, and Higher Inductive Types.
-
-In Chapter 10 — **From Apollo Proofs to Sound Rust** — we pull the curtain back on the final stage of the pipeline: how `apollo-codegen` erases every proof, tracks ownership and `Clone` bounds, handles recursion with `Box` only when needed, and drops verified `#![no_std]` `#![forbid(unsafe_code)]` Rust modules straight into a real Cargo project.
+That covers everything Apollo's type theory offers: dependent types, universes, multiplicities, paths, Kan filling, univalence, and HITs. Chapter 10 looks at the last stage of the pipeline, how `apollo-codegen` turns all of it into Rust you'd be happy to read, and how to use that Rust in a real Cargo project.

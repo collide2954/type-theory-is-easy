@@ -1,49 +1,48 @@
 # From Apollo Proofs to Sound Rust
 
-There is an old joke about formal verification: "My program is provably correct — and it only runs forty times slower than Python, needs a 90 MB runtime, and outputs code that looks like a fax machine sneezed."
+There's an old joke about formal verification: "My program is provably correct. It also runs forty times slower than Python, needs a 90 MB runtime, and generates code that looks like a fax machine sneezed."
 
-You do not want that. You write Rust because you care about memory layout, zero-cost abstractions, `#![no_std]` targets, and code a human can read during a 2 a.m. incident. If a theorem prover hands you unreadable garbage or drags in a garbage collector, you will leave it on the shelf.
+You don't want that. You write Rust because you care about memory layout, zero-cost abstractions, `#![no_std]` targets, and code a person can read at 2 a.m. during an incident. A prover that hands back unreadable output, or drags in a garbage collector, stays on the shelf.
 
-So in this final chapter, let's walk end-to-end through what `apollo build` actually produces, *why* every Rust construct looks the way it does, and how to drop verified Apollo modules straight into a real Cargo crate.
+So this last chapter goes through what `apollo build` actually produces, why each piece of Rust looks the way it does, and how to put the output into a real Cargo project.
 
----
+## The Pipeline
 
-## The pipeline, start to finish
+Whenever you run `apollo build`, in a terminal or in the [browser playground](https://collide2954.github.io/apollo/#playground), your code goes through four stages:
 
-Every time you run `apollo build` (in your terminal or in the [browser playground](https://collide2954.github.io/apollo/#playground)), your code walks through four strict stages:
+<figure class="illustration">
+  <img src="images/ch10-compiler-pipeline.svg" alt="Sketch: four boxes in a row joined by arrows, labelled syntax + elab, kernel (shaded), codegen and rustc, with .ap above the first and .rs, -D warnings above the last, and a note under the kernel: the part you trust, nothing unchecked gets past here.">
+  <figcaption>Four stops from source to Rust. The shaded one is the only part you have to trust.</figcaption>
+</figure>
 
-![The Apollo compilation pipeline from verified proofs to no_std Rust](images/ch10-compiler-pipeline.svg)
+1. **`apollo-syntax` and `apollo-elab`** turn source text into core terms. They resolve names, fill in constructor type parameters and `match` motives, and run tactics such as `auto`.
+2. **`apollo-kernel`** checks the core terms again, from scratch. It has no crates.io dependencies and is `#![forbid(unsafe_code)]`. A missing base case, a linear variable dropped on one branch, a universe violation, an `hcom` corner that doesn't meet, a broken V-type equivalence, or a HIT `match` that isn't symmetric all stop here. Nothing unchecked reaches code generation.
+3. **`apollo-codegen`** walks the checked declarations, erases every proof term, normalizes any cubical operations that touch runtime values, works out ownership (move or `Clone`), adds a `Box` only where a runtime type actually recurses, and prints the Rust source.
+4. **`rustc -D warnings`** compiles the resulting `#![no_std]`, `#![forbid(unsafe_code)]` module as part of your crate.
 
-1. **`apollo-syntax` and `apollo-elab`** turn surface syntax into core terms, resolving names, type parameters on constructors, and `match` motives.
-2. **`apollo-kernel`** independently re-checks the elaborated core terms from scratch. It has **zero external crates.io dependencies** and **`#![forbid(unsafe_code)]`**. If your proof has a missing base case, a linear variable dropped on one branch, a universe violation, an inconsistent `hcom` corner, a broken V-type equivalence, or an asymmetric HIT `match`, the kernel rejects it here. Nothing unverified ever reaches code generation.
-3. **`apollo-codegen`** walks the kernel-checked declarations, erases every proof term, normalizes any cubical reductions that touch runtime values, infers Rust ownership (`Move` vs. `Clone`), inserts `Box` only where a runtime data type actually recurses, and formats clean Rust source.
-4. **`rustc -D warnings`** compiles the emitted `#![no_std]` `#![forbid(unsafe_code)]` module straight into your crate.
+The trusted part is small. If `apollo-elab` has a bug, or `auto` builds a bad proof, the kernel rejects the result before any Rust is written.
 
-Notice how tiny the trusted computing base is. Even if `apollo-elab` had a bug, `apollo-kernel` catches it before a single line of Rust is emitted.
+## What Stays and What Goes
 
----
+Quantitative Type Theory (Chapter 6) is what keeps extraction simple. Every binder says how often it's used (`0`, `1`, or `ω`), so `apollo-codegen` never has to *guess* whether something is runtime data or a compile-time proof.
 
-## The erasure map: what stays and what vanishes
+<figure class="illustration">
+  <img src="images/ch10-erasure-map.svg" alt="Sketch: two hand-written lists. Under vanishes, struck out in red: theorem ..., 0 A: Type 0, 0 ok: Path(..), coe, hcom, V, and Loop(&lt;i&gt;), Swap(..). Under stays, with arrows: fn to pub fn, Bool, Nat to bool, u128, enum, struct to pub enum, pub struct, 1 f to impl FnOnce, ω f to impl Fn.">
+  <figcaption>The left column only exists for the checker. The right column is your program.</figcaption>
+</figure>
 
-Quantitative Type Theory (Chapter 6) is what makes extraction feel like magic instead of a chore. Because every binder carries an explicit multiplicity (`0`, `1`, or `ω`), `apollo-codegen` never has to *guess* whether an argument is a runtime value or a compile-time proof.
+Every `theorem` goes. Every `0` parameter drops out of the function signature. Every `0` field drops out of the struct or enum layout. `Path`, `V`, `vin`, `vproj`, `coe`, `hcom`, and HIT path constructors all go once they've been normalized and checked.
 
-![What survives into Rust versus what vanishes during proof erasure](images/ch10-erasure-map.svg)
+What's left is the part that computes:
 
-Every `theorem` vanishes completely. Every `0`-multiplicity parameter vanishes from the Rust function signature. Every `0`-multiplicity struct or enum field vanishes from the Rust type layout. Every `Path`, `V`, `vin`, `vproj`, `coe`, `hcom`, and HIT path constructor vanishes after normalization and coherence checking.
-
-What survives into Rust is purely the computational skeleton:
 - `fn` declarations become `pub fn` items.
-- `Unit`, `Void`, `Bool`, and `Nat` map to `()`, `core::convert::Infallible`, `bool`, and `u128` (with `Nat` recursion lowered into flat `for _ in 0..n` loops so large numbers never blow the call stack!).
-- User-defined `enum` and `struct` declarations become `pub enum` and `pub struct` items containing only their surviving runtime fields.
-- Linear function parameters `(1 _: A) -> B` become `impl FnOnce(A) -> B`, while unrestricted function parameters `(ω _: A) -> B` become `impl Fn(A) -> B`.
+- `Unit`, `Void`, `Bool`, and `Nat` become `()`, `core::convert::Infallible`, `bool`, and `u128`. Recursion on `Nat` turns into a plain `for _ in 0..n` loop, so large numbers don't eat the stack.
+- Your `enum` and `struct` declarations become `pub enum` and `pub struct` with only their runtime fields.
+- Function parameters marked `1`, `(1 _: A) -> B`, become `impl FnOnce(A) -> B`; ones marked `ω` become `impl Fn(A) -> B`.
 
----
+## A Real Extraction
 
-## Walking through a real extraction
-
-Let's look at a non-trivial Apollo module — `examples/data.ap` — combining a generic `Option`, a `struct` with an erased proof field (`VerifiedNat`), a generic `Point`, a recursive `List`, and a doubly-recursive `Tree`.
-
-Here are the Apollo definitions:
+Here's a slightly bigger module, `examples/data.ap`, with a generic `Option`, a `struct` that carries an erased proof field (`VerifiedNat`), a recursive `List`, and a few functions:
 
 ```apollo
 enum Option(0 A: Type 0) {
@@ -80,7 +79,7 @@ fn append(0 A: Type 0, 1 xs: List(A), ω ys: List(A)) -> List(A) {
 }
 ```
 
-Run `apollo build examples/data.ap` (or select **Custom ADTs, Proof Fields, and List** in the [Apollo Playground](https://collide2954.github.io/apollo/?example=adts#playground)), and look at the exact Rust that comes out:
+Run `apollo build examples/data.ap`, or pick **Custom ADTs, Proof Fields, and List** in the [playground](https://collide2954.github.io/apollo/?example=adts#playground), and you get:
 
 ```rust
 #![no_std]
@@ -131,32 +130,36 @@ pub fn append<A>(xs: List<A>, ys: List<A>) -> List<A> {
 }
 ```
 
-Look closely at three details in that output — they are easy to miss and worth appreciating:
+Three details in there are easy to miss:
 
-![How Apollo derives Rust moves, Clone bounds, and conditional Box allocation](images/ch10-ownership-clone-box.svg)
+<figure class="illustration">
+  <img src="images/ch10-ownership-clone-box.svg" alt="Sketch: three numbered notes. 1: VerifiedNat { val, ok } with ok struck out, arrowed to VerifiedNat { val: u128 }. 2: None => d, Some(v) => v with the note d used at most once on any path: no Clone bound, just a move. 3: Cons(A, Box&lt;List&lt;A&gt;&gt;) with the Box circled and the note recursive runtime field, so: extern crate alloc.">
+  <figcaption>Three things codegen works out for you: dropping proof fields, avoiding Clone, and boxing only real recursion.</figcaption>
+</figure>
 
-1. **`VerifiedNat` has only `pub val: u128`.** The `0 ok: Path(_ => Nat, val, val)` proof field is completely gone at runtime. At compile time, you still had to prove `ok` to construct a `VerifiedNat`. In memory, it is a single `u128`.
-2. **Neither `unwrap_or` nor `append` adds `A: Clone`!** Even though `d` and `ys` have multiplicity `ω` in Apollo, `apollo-codegen`'s ownership pass counts actual runtime uses. Neither `d` nor `ys` is duplicated along any single execution path, so Rust moves them directly — meaning `unwrap_or` and `append` work on non-`Clone` types! Only when a variable is genuinely used more than once on the same path (like `dup(0 A: Type 0, ω x: A) -> Sigma(1 _: A, A) { (x, x) }`) does Apollo add `A: Clone` and emit `(x.clone(), x)` (still moving the final use!).
-3. **`extern crate alloc` is conditional.** Here `List::Cons` has a recursive runtime field, so Apollo emits `extern crate alloc;` and wraps the tail in `alloc::boxed::Box<List<A>>`. If your module has no recursive runtime data types — like `examples/arithmetic.ap`, `examples/univalence.ap`, or `examples/hits.ap` — Apollo omits `extern crate alloc;` entirely, so your code runs on bare-metal microcontrollers with no heap allocator at all.
+1. **`VerifiedNat` has only `pub val: u128`.** The `0 ok` proof field is gone. You still had to prove `ok` to build a `VerifiedNat`, but in memory it's one `u128`.
+2. **Neither `unwrap_or` nor `append` has an `A: Clone` bound.** `d` and `ys` are `ω` in Apollo, but codegen counts actual uses, and neither is used more than once on any one path, so Rust just moves them. That means both functions work on types that aren't `Clone`. Only when something really is used twice on the same path, as in `dup(0 A: Type 0, ω x: A) -> Sigma(1 _: A, A) { (x, x) }`, does Apollo add `A: Clone` and emit `(x.clone(), x)`, still moving on the last use.
+3. **`extern crate alloc` only appears when it's needed.** `List::Cons` has a recursive runtime field, so the tail is boxed and the module pulls in `alloc`. A module with no recursive runtime types, like `examples/arithmetic.ap`, `examples/univalence.ap`, or `examples/hits.ap`, never mentions `alloc`, so it runs on microcontrollers with no heap.
 
----
+## Using the Output in a Cargo Project
 
-## Using Apollo output in a real Cargo project
+The output has no runtime dependencies, so getting it into a normal Rust project takes three steps:
 
-Integrating verified Apollo code into a normal Rust project takes three lines and zero runtime dependencies:
+<figure class="illustration">
+  <img src="images/ch10-cargo-integration.svg" alt="Sketch: specs/hits.ap with an arrow labelled apollo build into a box my-verified-core/src/lib.rs, noted no_std, no unsafe, left as generated; a path dependency arrow down to a box app/src/main.rs containing sum_upair(swapped_pair(3, 4)), noted == 7.">
+  <figcaption>Keep the generated code in its own small crate, untouched, and depend on it by path.</figcaption>
+</figure>
 
-![Integrating an Apollo-extracted Rust module into a standard Cargo project](images/ch10-cargo-integration.svg)
-
-1. Keep your `.ap` specification files in a `specs/` directory alongside your Rust crate.
-2. Extract them with the CLI (or grab the output from the browser playground):
+1. Keep your `.ap` specifications in a `specs/` directory next to your code.
+2. Check them and write the output into a small crate of its own:
 
    ```bash
    apollo check specs/hits.ap
-   apollo build specs/hits.ap > src/verified.rs
+   apollo build specs/hits.ap > my-verified-core/src/lib.rs
    ```
 
-   Because `src/verified.rs` starts with `#![no_std]` and `#![forbid(unsafe_code)]`, when you embed it as a submodule inside a `std` crate (`mod verified;`), simply strip the crate-level `#![no_std]` header (or put it in its own workspace crate `my-verified-core/src/lib.rs` untouched!). Putting it in a tiny dedicated workspace crate is the cleanest setup of all: it preserves `#![no_std]` and `#![forbid(unsafe_code)]` verbatim, and your main crate just depends on it with `my-verified-core = { path = "../my-verified-core" }`.
-3. Call the extracted functions like ordinary idiomatic Rust:
+   A separate crate is the tidiest setup, because the file starts with `#![no_std]` and `#![forbid(unsafe_code)]` and those are crate-level attributes. In its own crate you can leave the file exactly as generated. (If you'd rather have it as a module, `mod verified;`, inside an existing `std` crate, you'll need to delete the `#![no_std]` line.) Your main crate then depends on it with `my-verified-core = { path = "../my-verified-core" }`.
+3. Call the functions like any other Rust:
 
    ```rust
    use my_verified_core::{UPair, sum_upair, swapped_pair};
@@ -167,21 +170,21 @@ Integrating verified Apollo code into a normal Rust project takes three lines an
    }
    ```
 
-And if you ever edit `specs/hits.ap` and accidentally break a proof, an ownership rule, or a quotient invariant, `apollo build` fails before `src/lib.rs` is even updated.
+If you later edit `specs/hits.ap` and break a proof, an ownership rule, or a quotient's invariant, `apollo build` fails and `my-verified-core/src/lib.rs` is never overwritten with code that hasn't been checked.
 
----
+## Where to Go From Here
 
-## Where to go from here
+You started Chapter 1 knowing how to argue with the borrow checker. By now you can read and write:
 
-You started this book in Chapter 1 knowing how to argue with Rust's borrow checker. Look at what you can read and write now:
+- propositions as types (`Void`, `Unit`, `Sigma`, `Pi`), and why a total function is a constructive proof;
+- dependent functions and pairs (`(1 x: A) -> B(x)` and `Sigma(1 x: A, B(x))`), for keeping data and its invariants together;
+- universe levels (`Type 0 : Type 1 : Type 2 ...`), which stop self-reference from smuggling in a contradiction;
+- multiplicities (`0`, `1`, `ω`), so proofs cost nothing at runtime and resources are used exactly as declared;
+- cubical paths, Kan filling, and univalence (`Path`, `coe`, `hcom`, `V`, `vin`, `vproj`, `ua`), so equivalent types really are interchangeable and the result still computes;
+- Higher Inductive Types (`S1`, `UPair`, `Trunc`), so a quotient's invariant is enforced by the checker and the runtime type is a plain Rust enum.
 
-- **Propositions as types** (`Void`, `Unit`, `Sigma`, `Pi`) and why every total function is a constructive proof.
-- **Dependent functions and dependent pairs** (`(1 x: A) -> B(x)` and `Sigma(1 x: A, B(x))`) for packing data together with machine-checked invariants.
-- **Stratified universes** (`Type 0 : Type 1 : Type 2 ...`) so self-reference can never sneak a contradiction into the logic.
-- **Quantitative multiplicities** (`0`, `1`, `ω`) so proofs erase to zero bytes while resources obey linear ownership.
-- **Cartesian cubical paths, Kan filling, and Computational Univalence** (`Path`, `coe`, `hcom`, `V`, `vin`, `vproj`, `ua`) so equivalent types are genuinely interchangeable and compute at compile time.
-- **Higher Inductive Types** (`S1`, `UPair`, `Trunc`) so quotient invariants are enforced by the typechecker and erased to plain Rust enums at runtime.
+There's also more help on the way than when the book started. Apollo 0.12 has `auto`, which proves equalities from congruence and linear arithmetic on `Nat`; the [`auto` preset](https://collide2954.github.io/apollo/?example=auto#playground) shows what it can do, and `docs/proof-automation.md` in the Apollo repository describes how it works and what it can't do yet. Write proofs by hand until the pieces feel familiar, then let `auto` take the dull ones.
 
-Type theory is not a wall of Greek letters reserved for people with chalk dust on their elbows. It is the same instinct you already use every time you design a Rust type to make invalid states unrepresentable — just carried all the way to its logical conclusion.
+Type theory isn't a wall of Greek letters reserved for people with chalk on their sleeves. It's the instinct you already use when you design a Rust type so that bad states can't be represented, followed all the way through.
 
-Open the [Apollo Playground](https://collide2954.github.io/apollo/#playground), pick a preset, break a proof on purpose, fix it, click **Build Rust**, and see what you can prove next.
+Open the [playground](https://collide2954.github.io/apollo/#playground), pick a preset, break a proof on purpose, fix it, click **Build Rust**, and see what you can prove next.

@@ -1,6 +1,6 @@
 # Functions Whose Return Type Depends on Their Input
 
-Suppose you are writing a small helper in Rust that formats a flag either as a human-readable `String` or as a compact `u32`, depending on a `bool` passed in by the caller. You wish you could write something like:
+Suppose you want a small helper that formats a flag either as a readable `String` or as a compact `u32`, depending on a `bool` the caller passes in. You'd like to write something like this:
 
 ```rust
 // Not valid Rust, though you have probably wanted it at least once:
@@ -13,9 +13,9 @@ fn format_flag(as_text: bool) -> if as_text { String } else { u32 } {
 }
 ```
 
-In Rust, you cannot do that directly. Every ordinary function has one fixed return type chosen up front, independent of the runtime values handed to it. So you wrap the result in an `enum`, or split it into two functions, or lean on traits.
+Rust won't have it. A function has one return type, fixed up front, no matter what values it's called with. So you wrap the result in an `enum`, or write two functions, or reach for a trait.
 
-Rust actually edges partway across this line with `const` generics. You *can* write:
+Rust does get partway there with `const` generics:
 
 ```rust
 fn zeros<const N: usize>() -> [u8; N] {
@@ -23,18 +23,18 @@ fn zeros<const N: usize>() -> [u8; N] {
 }
 ```
 
-Here the return type `[u8; N]` depends on the value `N`. Pass `3`, and you get `[u8; 3]`. Pass `16`, and you get `[u8; 16]`. Then Rust puts a fence right behind `const` generics: you can only depend on compile-time constants of a handful of primitive types, never on arbitrary values or structs computed at runtime.
+The return type `[u8; N]` depends on the value `N`. Ask for `3` and you get `[u8; 3]`; ask for `16` and you get `[u8; 16]`. But that's where it stops. You can only depend on compile-time constants of a few primitive types, never on arbitrary values computed at runtime.
 
-Dependent type theory removes the fence. A **dependent function** is a function whose return type is allowed to mention the input value by name.
+Dependent type theory drops that restriction. A **dependent function** is one whose return type can mention its input by name.
 
 <figure class="illustration">
-  <img src="images/ch03-ordinary-vs-dependent.svg" alt="Comparison showing an ordinary function mapping every input to one fixed output type B versus a dependent function where each input picks its own return type.">
-  <figcaption>An ordinary function has one destination box; a dependent function computes a destination box from the input.</figcaption>
+  <img src="images/ch03-ordinary-vs-dependent.svg" alt="Sketch: on the left, three inputs a1, a2, a3 with arrows all landing in one box B, noted every input, same box; on the right, (x: Bool) -> T(x) with true going to a String box and false going to a u32 box, noted the input picks the box.">
+  <figcaption>An ordinary function has one target. A dependent one works its target out from the input.</figcaption>
 </figure>
 
-## Generics Were Dependent Functions in Disguise
+## Generics Were Dependent Functions All Along
 
-Before dependent types start sounding exotic, look closely at a Rust function you have written a hundred times:
+Before dependent types start to sound exotic, look at a function you've written a hundred times:
 
 ```rust
 fn id<A>(x: A) -> A {
@@ -42,11 +42,11 @@ fn id<A>(x: A) -> A {
 }
 ```
 
-Count the inputs to `id`. There are really two of them. The first input is a type `A`, tucked away inside angle brackets. The second input is a value `x`, whose type is `A`. And the return type is also `A`.
+How many inputs does `id` take? Two, really. The first is a type, `A`, tucked into the angle brackets. The second is a value, `x`, whose type is `A`. The return type is `A` as well.
 
-Notice what just happened: the type of the second parameter and the return type both *depend on the first parameter*. Rust splits them across two compartments — `<A>` for compile-time types and `(x: A)` for runtime values — which makes generics feel like a separate feature bolted onto functions.
+So the type of the second parameter, and the return type, both depend on the first parameter. Rust keeps the two in separate compartments, `<A>` for types and `(x: A)` for values, which makes generics feel like a separate feature attached to functions.
 
-Apollo drops the extra syntax and puts both parameters in the same list:
+Apollo puts both in one parameter list:
 
 ```apollo
 fn id(0 A: Type 0, 1 x: A) -> A {
@@ -54,43 +54,43 @@ fn id(0 A: Type 0, 1 x: A) -> A {
 }
 ```
 
-Read that left to right:
+Reading left to right:
 
-- `0 A: Type 0` says the first parameter is named `A`, its type is `Type 0` (the universe of ordinary data types), and its multiplicity is `0` (erased at runtime).
-- `1 x: A` says the second parameter is named `x`, its type is whatever `A` the caller passed in, and its multiplicity is `1` (used linearly, exactly once).
-- `-> A` says the return value also has type `A`.
+- `0 A: Type 0`: the first parameter is called `A`, its type is `Type 0` (the universe of ordinary data types), and its multiplicity is `0`, so it's erased at runtime.
+- `1 x: A`: the second parameter is `x`, its type is whatever `A` the caller passed, and its multiplicity is `1`, so it's used exactly once.
+- `-> A`: the result is also an `A`.
 
 <figure class="illustration">
-  <img src="images/ch03-generics-are-pi.svg" alt="Diagram showing Rust splitting type parameter A and value parameter x into two brackets versus Apollo putting 0 A and 1 x into one unified parameter list.">
-  <figcaption>Once types are ordinary values of Type 0, generic functions and dependent functions are the same construct.</figcaption>
+  <img src="images/ch03-generics-are-pi.svg" alt="Sketch: Rust's fn id&lt;A&gt;(x: A) -> A with &lt;A&gt; and (x: A) circled separately and the note types go in angle brackets, values go in parentheses; below it Apollo's fn id(0 A: Type 0, 1 x: A) -> A with both parameters circled in one list.">
+  <figcaption>Once types are just values of Type 0, a generic function is a dependent function.</figcaption>
 </figure>
 
-When you call `id` inside Apollo, you pass both arguments explicitly, `id(A, x)`. Because `A` is marked `0`, the kernel guarantees `id` can never inspect or return `A` at runtime, and `apollo-codegen` erases `A` back into a plain Rust generic parameter `<A>`.
+When you call `id` in Apollo you pass both arguments, `id(A, x)`. Because `A` is marked `0`, the kernel guarantees `id` can't inspect or return it at runtime, and `apollo-codegen` turns it back into an ordinary Rust generic, `<A>`.
 
-## Why They Are Called Pi Types (and "For All")
+## Why They're Called Pi Types (and "For All")
 
-If you open a type theory book, you will see dependent function types written with a giant Greek capital pi:
+Type theory books write dependent function types with a large capital pi:
 
 ```text
 Π(x : A). B(x)
 ```
 
-That symbol scares off a lot of readers, which is funny because it comes from the same grade-school counting we did in Chapter 1.
+The symbol scares people off, which is a bit funny, because it comes from the same counting we did in Chapter 1.
 
-Remember why a pair `(A, B)` is called a product? Because the number of values in `(A, B)` is `|A| * |B|`. Now imagine a dependent function `(x: bool) -> B(x)` where `B(false)` has 2 inhabitants and `B(true)` has 3 inhabitants. To define a total function of that type, you must pick one output in `B(false)` *and* one output in `B(true)`. How many distinct functions can you build? `2 * 3 = 6`.
+A pair `(A, B)` is called a product because it has `|A| * |B|` values. Now take a dependent function `(x: bool) -> B(x)` where `B(false)` has 2 values and `B(true)` has 3. To write such a function you have to pick one output in `B(false)` *and* one in `B(true)`. That gives `2 * 3 = 6` different functions.
 
-If `A` has ten values, you multiply the sizes of ten output types, one for each `x` in `A`. In math, a big indexed sum uses capital sigma (`Σ`), and a big indexed product uses capital pi (`Π`). A dependent function type is literally an indexed product over its input type.
+If `A` had ten values, you'd multiply ten output sizes together, one for each `x`. In maths a big indexed sum is written with capital sigma, `Σ`, and a big indexed product with capital pi, `Π`. A dependent function type is an indexed product over its input. That's the whole joke.
 
 <figure class="illustration">
-  <img src="images/ch03-why-pi.svg" alt="Counting diagram showing a dependent function over bool choosing from 2 options for false and 3 options for true, giving 2 times 3 equals 6 total functions.">
-  <figcaption>Choosing one output for every input multiplies the counts together, which is all the Π symbol means.</figcaption>
+  <img src="images/ch03-why-pi.svg" alt="Sketch: false points to a loop holding a and b, true points to a loop holding 1, 2 and 3, with the notes pick one and and pick one, and the sum 2 × 3 = 6 with the note a product, hence Π.">
+  <figcaption>One choice for false, one for true. Count the combinations and you're multiplying.</figcaption>
 </figure>
 
-Under Curry-Howard from Chapter 2, this also gives us the universal quantifier **"for all"** (`∀`).
+Through the Curry-Howard lens from Chapter 2, this also gives us **"for all"** (`∀`).
 
-An ordinary function `fn(A) -> B` proves "if `A`, then `B`." A dependent function `(x: A) -> P(x)` proves **"for every `x` of type `A`, the property `P(x)` holds."** Hand the function any specific `x` you care about — `0`, `42`, a slice of length ten thousand — and it computes a proof tailored to that exact `x`. Since the function is total, there is no value of `x` where it can panic, loop, or shrug.
+A plain function `fn(A) -> B` proves "if `A`, then `B`". A dependent function `(x: A) -> P(x)` proves "for every `x` of type `A`, `P(x)` holds". Give it any particular `x` you care about (`0`, `42`, a slice of length ten thousand) and it produces a proof about that exact `x`. Since the function is total, there's no `x` for which it panics or loops instead.
 
-Even polymorphic theorems you can already check in Apollo follow this exact pattern. Take reflexivity of equality (we will unpack `Path` properly in Chapter 7; for now just read `Path(_ => A, x, x)` as "`x` equals `x`"):
+You can already see this pattern in Apollo. Here is reflexivity of equality (we'll unpack `Path` properly in Chapter 7; for now read `Path(_ => A, x, x)` as "`x` equals `x`"):
 
 ```apollo
 theorem refl(0 A: Type 0, 0 x: A) -> Path(_ => A, x, x) {
@@ -98,11 +98,11 @@ theorem refl(0 A: Type 0, 0 x: A) -> Path(_ => A, x, x) {
 }
 ```
 
-That signature says: *for every type `A`, and for every value `x` of type `A`, `x` is equal to `x`.*
+The signature says: for every type `A`, and every `x` of type `A`, `x` equals `x`.
 
-## Running Dependent Functions in Apollo Today
+## Running Dependent Functions in Apollo
 
-Apollo can already typecheck dependent functions and extract them into standalone `#![no_std]` Rust. Look at a small slice of `examples/extractable.ap` from the Apollo repository:
+Apollo can check dependent functions and extract them into standalone `#![no_std]` Rust today. Here's part of `examples/extractable.ap` from the Apollo repository:
 
 ```apollo
 fn id(0 A: Type 0, 1 x: A) -> A {
@@ -122,24 +122,24 @@ fn const_fn(0 A: Type 0, 0 B: Type 0, 1 a: A) -> (ω _: B) -> A {
 }
 ```
 
-Check the file with Apollo's kernel first:
+Check it first:
 
 ```bash
 apollo check examples/extractable.ap
 ```
 
-Every declaration goes through the zero-dependency kernel, checking both types and usage multiplicities. Notice the difference between `apply` and `twice`:
+Every declaration goes through the kernel, which checks types and multiplicities together. Compare `apply` and `twice`:
 
-- In `apply`, the function argument `f` has multiplicity `1`. Apollo guarantees `apply` calls `f` once.
-- In `twice`, the body evaluates `f(f(x))`, calling `f` twice. If you tried changing `ω f` to `1 f`, Apollo's kernel would reject `twice` with a linear usage error.
+- In `apply`, the function argument `f` has multiplicity `1`, so `apply` calls it once.
+- In `twice`, the body is `f(f(x))`, which calls `f` twice. Change `ω f` to `1 f` and the kernel rejects `twice` with a usage error.
 
-Now extract the verified file to Rust:
+Then extract it:
 
 ```bash
 apollo build examples/extractable.ap
 ```
 
-Here is the exact Rust code Apollo emits for those four functions:
+This is what comes out for those four functions:
 
 ```rust
 #![no_std]
@@ -163,21 +163,21 @@ pub fn const_fn<A, B>(a: A) -> impl FnOnce(B) -> A {
 ```
 
 <figure class="illustration">
-  <img src="images/ch03-apollo-build-pipeline.svg" alt="Diagram showing Apollo's apply with 1 f extracting to impl FnOnce and twice with omega f extracting to impl Fn in no_std Rust.">
-  <figcaption>Multiplicity 1 maps to impl FnOnce; multiplicity ω maps to impl Fn. Erased type parameters turn into ordinary Rust generics.</figcaption>
+  <img src="images/ch03-apollo-build-pipeline.svg" alt="Sketch: fn apply(0 A, 0 B, 1 f, 1 x) with 1 f circled, arrowed to f: impl FnOnce(A) -> B, noted called once, may move; fn twice(0 A, ω f, 1 x) with ω f circled, arrowed to f: impl Fn(A) -> A, noted called twice, must be repeatable.">
+  <figcaption>The multiplicity on a function argument decides which closure trait Rust gets.</figcaption>
 </figure>
 
-Look at how closely Apollo's multiplicities line up with Rust's own closure traits:
+Apollo's multiplicities line up closely with Rust's own closure traits:
 
-- `1 f: (1 _: A) -> B` becomes `f: impl FnOnce(A) -> B`, so callers can pass closures that move captured values.
-- `ω f: (1 _: A) -> A` becomes `f: impl Fn(A) -> A`, because calling `f` more than once requires a repeatable closure.
-- In `twice`, `x: A` still has multiplicity `1` and needs **no** `A: Clone` bound, because `x` moves into the inner `f(x)` and its return value moves straight into the outer `f(...)`.
-- In `const_fn`, the unused closure parameter `b` is automatically prefixed as `_v1`, so the generated module compiles cleanly under `rustc --edition=2024 --crate-type=lib -D warnings`.
+- `1 f: (1 _: A) -> B` becomes `f: impl FnOnce(A) -> B`, so callers can pass closures that move what they capture.
+- `ω f: (1 _: A) -> A` becomes `f: impl Fn(A) -> A`, because a closure you call twice has to be callable more than once.
+- In `twice`, `x: A` is still `1` and needs no `A: Clone` bound. `x` moves into the inner `f(x)`, and its result moves straight into the outer call.
+- In `const_fn`, the unused closure parameter `b` comes out as `_v1`, so the module compiles cleanly under `rustc --edition=2024 --crate-type=lib -D warnings`.
 
-## What Pi Types Still Need a Partner For
+## What Pi Types Can't Do Alone
 
-Pi types let us state universal properties: "for *every* input `x`, this output or proof holds."
+Pi types let you state universal properties: for *every* input, this output or proof holds.
 
-What if you want to go the other direction and state an *existential* property — "there *exists* a value `x` together with a proof that `x` satisfies `P(x)`"? In systems code, that comes up constantly: a non-empty buffer paired with a proof that its length is greater than zero, or a parsed index paired with a proof that it stays in bounds. And of course, you want the proof half of that pair to disappear before Rust ever allocates a byte for it.
+The other direction comes up just as often. You want to say "there *exists* a value `x`, together with proof that it satisfies `P(x)`". Systems code is full of these: a buffer together with proof that it isn't empty, a parsed index together with proof that it's in bounds. And you want the proof half to disappear before Rust allocates a byte for it.
 
-That is the job of **dependent pairs** (`Sigma`), which we build in Chapter 4.
+That's what dependent pairs, `Sigma`, are for. They're Chapter 4.
