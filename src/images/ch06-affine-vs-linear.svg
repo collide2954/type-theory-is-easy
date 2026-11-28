@@ -1,48 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" role="img" aria-labelledby="title desc">
-  <title id="title">Rust affine moves compared with Apollo linear and unrestricted bindings</title>
-  <desc id="desc">Three columns comparing how many times a value may be used: Rust non-Copy values allow 0 or 1 uses (affine), Apollo multiplicity 1 requires exactly 1 use (linear), and Apollo multiplicity omega allows any number of uses and inserts Clone before the last move.</desc>
-
-  <rect x="4" y="4" width="712" height="240" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Column 1: Rust Affine -->
-  <rect x="22" y="22" width="214" height="204" rx="9" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.6"/>
-  <text x="129" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Rust Move (Affine)</text>
-  <text x="129" y="65" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#7d5310">uses ∈ {0, 1}</text>
-
-  <rect x="36" y="78" width="186" height="36" rx="6" fill="#fffdf8" stroke="#d9c698" stroke-width="1.1"/>
-  <text x="48" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">✓ 0 uses  (Drop runs)</text>
-
-  <rect x="36" y="122" width="186" height="36" rx="6" fill="#fffdf8" stroke="#d9c698" stroke-width="1.1"/>
-  <text x="48" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">✓ 1 use   (moved once)</text>
-
-  <rect x="36" y="166" width="186" height="36" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.1"/>
-  <text x="48" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#9c3f21">✗ 2 uses  (E0382 move)</text>
-
-  <!-- Column 2: Apollo 1 -->
-  <rect x="253" y="22" width="214" height="204" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="360" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Apollo 1 (Linear)</text>
-  <text x="360" y="65" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">uses = 1 exactly</text>
-
-  <rect x="267" y="78" width="186" height="36" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.1"/>
-  <text x="279" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#9c3f21">✗ 0 uses  (used 0 ≠ 1)</text>
-
-  <rect x="267" y="122" width="186" height="36" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.3"/>
-  <text x="279" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">✓ 1 use   (exact move)</text>
-
-  <rect x="267" y="166" width="186" height="36" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.1"/>
-  <text x="279" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#9c3f21">✗ 2 uses  (used ω ≠ 1)</text>
-
-  <!-- Column 3: Apollo omega -->
-  <rect x="484" y="22" width="214" height="204" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
-  <text x="591" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Apollo ω (Many)</text>
-  <text x="591" y="65" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#264b68">uses ∈ {0, 1, 2, ...}</text>
-
-  <rect x="498" y="78" width="186" height="36" rx="6" fill="#fffdf8" stroke="#9ab8cf" stroke-width="1.1"/>
-  <text x="510" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#264b68">✓ 0 uses  (_x dropped)</text>
-
-  <rect x="498" y="122" width="186" height="36" rx="6" fill="#fffdf8" stroke="#9ab8cf" stroke-width="1.1"/>
-  <text x="510" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#264b68">✓ 1 use   (moved, no Clone)</text>
-
-  <rect x="498" y="166" width="186" height="36" rx="6" fill="#fffdf8" stroke="#36668a" stroke-width="1.3"/>
-  <text x="510" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">✓ 2 uses  (x.clone(), x)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="ch06-affine-vs-linear-title ch06-affine-vs-linear-desc">
+  <title id="ch06-affine-vs-linear-title">How many uses each rule allows</title>
+  <desc id="ch06-affine-vs-linear-desc">A table with three columns: Rust moves, Apollo 1 and Apollo ω, and three rows: used 0 times, once and twice. Rust allows 0 and 1 but not 2. Apollo 1 allows only exactly 1. Apollo ω allows all three, adding a Clone only for the actual duplicate.</desc>
+  
+  <rect width="720" height="280" fill="#fbf7ee"/>
+  <text x="180" y="46" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 180 46)"><tspan x="180" dy="0">Rust move</tspan></text>
+  <text x="340" y="46" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 340 46)"><tspan x="340" dy="0">Apollo 1</tspan></text>
+  <text x="500" y="46" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 500 46)"><tspan x="500" dy="0">Apollo ω</tspan></text>
+  <text x="40" y="104" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">used 0×</tspan></text>
+  <text x="40" y="156" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">used 1×</tspan></text>
+  <text x="40" y="208" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">used 2×</tspan></text>
+  <path d="M31.1 62.9 C216.6 62.3 475.9 62.1 650.3 59.6" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M139.2 23.9 C137.2 87.3 136.7 175.7 138.7 237.6" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M202 95.7 Q208.5 104.5 219.6 89.1" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M363.5 91.4 C367.8 95.1 372.7 100.9 376.1 104.5" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M375.9 91.4 C372.6 95.8 366.9 100.3 363.5 103.8" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M523.7 96.9 Q526.8 103.1 539.3 89.1" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M202.1 148.4 Q208 156.7 218.7 140.5" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M363 148.4 Q367.1 156.5 379.8 141.3" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M523 148.8 Q527.7 156.8 540.2 140.4" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203.6 196.4 C207.5 199.9 212.7 205 216.4 207.9" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M215.9 196 C211.7 199.4 207.6 204 204.4 207.5" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M364.2 196.1 C367.8 199.7 372.4 204.7 376.2 208" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M376.4 196.5 C372.3 199.5 367.2 204.1 364.3 208.4" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M523.2 201.5 Q529.1 207.4 540.4 193.1" fill="none" stroke="#2e5f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="236" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="13" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 560 236)"><tspan x="560" dy="0">+ Clone, last</tspan><tspan x="560" dy="16.2">use still moves</tspan></text>
+  <text x="300" y="262" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(0.5 300 262)"><tspan x="300" dy="0">1 catches the forgotten drop at check time</tspan></text>
 </svg>

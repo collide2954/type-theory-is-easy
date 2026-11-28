@@ -1,63 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
-  <title id="title">Ordinary functions return one fixed type while dependent functions pick a return type per input</title>
-  <desc id="desc">Left side shows an ordinary function mapping every input into the same output type box B. Right side shows a dependent function where true maps to String, false maps to u32, and 3 maps to [u8; 3].</desc>
-  <defs>
-    <marker id="arr-b3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-g3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="272" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: Ordinary function -->
-  <rect x="24" y="24" width="318" height="232" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
-  <text x="183" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Ordinary: fn(A) -&gt; B</text>
-  <text x="183" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#36668a">Every input lands in the same return box</text>
-
-  <rect x="44" y="92" width="76" height="32" rx="6" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="82" y="112" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">x = 0</text>
-
-  <rect x="44" y="136" width="76" height="32" rx="6" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="82" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">x = 1</text>
-
-  <rect x="44" y="180" width="76" height="32" rx="6" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="82" y="200" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">x = 2</text>
-
-  <path d="M 124 108 L 200 144" fill="none" stroke="#36668a" stroke-width="1.7" marker-end="url(#arr-b3)"/>
-  <path d="M 124 152 L 200 152" fill="none" stroke="#36668a" stroke-width="1.7" marker-end="url(#arr-b3)"/>
-  <path d="M 124 196 L 200 160" fill="none" stroke="#36668a" stroke-width="1.7" marker-end="url(#arr-b3)"/>
-
-  <rect x="208" y="112" width="114" height="80" rx="9" fill="#fffdf8" stroke="#36668a" stroke-width="1.7"/>
-  <text x="265" y="148" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#24201b">B</text>
-  <text x="265" y="170" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">fixed upfront</text>
-
-  <!-- Right: Dependent function -->
-  <rect x="366" y="24" width="330" height="232" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="531" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Dependent: (x: A) -&gt; B(x)</text>
-  <text x="531" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#3f7856">Each input selects its own return type</text>
-
-  <rect x="386" y="92" width="84" height="32" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
-  <text x="428" y="112" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">true</text>
-
-  <rect x="386" y="136" width="84" height="32" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
-  <text x="428" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">false</text>
-
-  <rect x="386" y="180" width="84" height="32" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
-  <text x="428" y="200" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">n = 3</text>
-
-  <path d="M 474 108 L 538 108" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g3)"/>
-  <path d="M 474 152 L 538 152" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g3)"/>
-  <path d="M 474 196 L 538 196" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g3)"/>
-
-  <rect x="546" y="92" width="128" height="32" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.3"/>
-  <text x="610" y="112" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#9c3f21">String</text>
-
-  <rect x="546" y="136" width="128" height="32" rx="6" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.3"/>
-  <text x="610" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#8a5b0d">u32</text>
-
-  <rect x="546" y="180" width="128" height="32" rx="6" fill="#eef5fa" stroke="#36668a" stroke-width="1.3"/>
-  <text x="610" y="200" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#264b68">[u8; 3]</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch03-ordinary-vs-dependent-title ch03-ordinary-vs-dependent-desc">
+  <title id="ch03-ordinary-vs-dependent-title">One return type, or one per input</title>
+  <desc id="ch03-ordinary-vs-dependent-desc">Left: an ordinary function with three inputs whose arrows all land in the same box B. Right: format_flag, a dependent function, where true is sent to a String box and false to a u32 box.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <text x="40" y="38" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">fn(A) -&gt; B</tspan></text>
+  <text x="50" y="90" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">a1</tspan></text>
+  <path d="M80.3 85.7 Q150.4 94.3 213.9 137.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 138.2 C211 137.3 207 136.5 204.7 136" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M213.6 138.1 C212.9 136 210.8 133 209.6 130.6" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="146" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">a2</tspan></text>
+  <path d="M80.9 141.4 Q149.6 139.7 214.5 150.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M213.8 150.5 C211.6 150.9 208.1 152.2 205.7 152.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214.2 149.5 C211.2 148.4 207.8 146.9 205.7 144.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="202" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">a3</tspan></text>
+  <path d="M79.8 195.8 Q151.1 185.6 214.5 161.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214.4 162.5 C212.4 163.9 210.5 166.8 209 168.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M213.9 162.2 C211.2 161.9 206.8 161.5 204.4 160.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M218.8 119.6 C242.2 117.7 273.7 119.5 296.4 119.4" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M219.8 120.8 C241.9 122.6 273.8 121.4 296.2 120.9" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M291.5 117.3 C291.4 136.5 290.9 161.8 292.1 179" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292.5 118.9 C291.1 136.3 291.8 162.5 291.6 178.6" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M295.5 177.6 C272 177.5 240.6 178.3 219.6 178.7" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M294.8 177.8 C272.2 180.1 239.8 178.5 220 178.1" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M222.1 181.7 C221.9 161.9 222.2 136.4 222.5 118.4" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="250" y="155" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="250" dy="0">B</tspan></text>
+  <text x="64" y="270" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 64 270)"><tspan x="64" dy="0">every input, same box</tspan></text>
+  <path d="M357 29.1 C354.8 104.4 354.6 211 351.7 281" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+  <text x="392" y="38" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="392" dy="0">(x: Bool) -&gt; T(x)</tspan></text>
+  <text x="410" y="104" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="410" dy="0">true</tspan></text>
+  <text x="410" y="202" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="410" dy="0">false</tspan></text>
+  <path d="M457.7 98.6 Q509.2 87 560.9 91.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M559.7 92.1 C557 92.7 553.3 94.1 550.7 94.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560 92.3 C558.1 90.2 554.8 88.2 552.1 86.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M465.7 196.5 Q512.8 207.5 559.2 201.6" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560.1 202.5 C557.1 203.3 553.8 205.9 551 208" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560 201.7 C557.2 201.4 554.1 199.9 551 199.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M564.8 69.7 C600.1 69.8 647.2 69.3 678 69.5" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M565.9 70.2 C598.5 68.5 646.2 69 678.6 69.8" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M678.4 68.2 C678.9 82.9 677.6 102.9 677.8 116" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M680.9 113.1 C646.9 112.1 598.3 112.2 566.1 112.9" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M568.2 115.7 C569.4 100.9 569.5 80.7 568.2 66.7" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M568.6 115.3 C567 102 567.4 81.4 567.9 66.8" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="586" y="98" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="586" dy="0">String</tspan></text>
+  <path d="M566 180 C601.5 179.1 649 178.9 679.7 181" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M567.8 180.3 C601 182.3 649.3 182.2 679.8 180.2" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M678.3 177 C679.3 192.6 678.5 213.2 678 228.3" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M677.9 177.1 C678 192 677.8 212.8 678.4 226.8" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M681.2 224.6 C645.3 224.9 596.9 224.2 566.6 223.4" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M680 223.3 C645.3 225.7 597.8 225.4 565.3 223" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M567.5 225.5 C567 210.7 568.3 191.1 568.1 179.2" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M568.5 225.4 C566.6 210.9 567.4 191.2 568.2 178.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="604" y="208" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="604" dy="0">u32</tspan></text>
+  <text x="420" y="270" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1.5 420 270)"><tspan x="420" dy="0">the input picks the box</tspan></text>
 </svg>

@@ -1,52 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" role="img" aria-labelledby="title desc">
-  <title id="title">How Apollo codegen lowers three shapes of Sigma pairs to Rust</title>
-  <desc id="desc">Three rows comparing Apollo Sigma types on the left with their extracted Rust types on the right: Sigma(1 _: A, B) becomes (A, B); Sigma(1 y: A, Path(...)) erases the second field and becomes A; Sigma(0 _: Path(...), A) erases the first field and becomes A.</desc>
-  <defs>
-    <marker id="arr-b4d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-g4d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="256" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Column Headers -->
-  <text x="206" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#24201b">Apollo Sigma Type</text>
-  <text x="564" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#24201b">Extracted Rust Type</text>
-  <line x1="28" y1="45" x2="692" y2="45" stroke="#dfd6c5" stroke-width="1.2"/>
-
-  <!-- Row 1: Both runtime -->
-  <rect x="28" y="60" width="356" height="52" rx="7" fill="#eef5fa" stroke="#36668a" stroke-width="1.4"/>
-  <text x="206" y="83" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#24201b">Sigma(1 _: A, B)</text>
-  <text x="206" y="101" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#36668a">Both halves hold runtime data</text>
-
-  <path d="M 392 86 L 446 86" fill="none" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-b4d)"/>
-
-  <rect x="456" y="60" width="236" height="52" rx="7" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
-  <text x="574" y="83" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">(A, B)</text>
-  <text x="574" y="101" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">p.0 and p.1 stay tuples</text>
-
-  <!-- Row 2: Erased second -->
-  <rect x="28" y="126" width="356" height="52" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="206" y="149" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#24201b">Sigma(1 y: A, Path(_ =&gt; A, y, y))</text>
-  <text x="206" y="167" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#9c3f21">Second half is an erased Path proof</text>
-
-  <path d="M 392 152 L 446 152" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g4d)"/>
-
-  <rect x="456" y="126" width="236" height="52" rx="7" fill="#fffdf8" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="574" y="149" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#2c593e">A</text>
-  <text x="574" y="167" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#3f7856">p.0 collapses straight to p</text>
-
-  <!-- Row 3: Erased first -->
-  <rect x="28" y="192" width="356" height="52" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="206" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#24201b">Sigma(0 _: Path(_ =&gt; A, x, x), A)</text>
-  <text x="206" y="233" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#9c3f21">First half has multiplicity 0</text>
-
-  <path d="M 392 218 L 446 218" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g4d)"/>
-
-  <rect x="456" y="192" width="236" height="52" rx="7" fill="#fffdf8" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="574" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#2c593e">A</text>
-  <text x="574" y="233" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#3f7856">p.1 collapses straight to p</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="ch04-sigma-erasure-title ch04-sigma-erasure-desc">
+  <title id="ch04-sigma-erasure-title">Three pair shapes and what they become in Rust</title>
+  <desc id="ch04-sigma-erasure-desc">Three rows. Sigma(1 _: A, B) becomes the Rust tuple (A, B). Sigma(1 y: A, Path(...)) loses its proof half and becomes plain A. Sigma(0 _: Path(...), A) loses its erased first half and also becomes A.</desc>
+  
+  <rect width="720" height="260" fill="#fbf7ee"/>
+  <text x="36" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="36" dy="0">Sigma(1 _: A, B)</tspan></text>
+  <path d="M299 56.4 Q360.2 47.4 419.9 56" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M419.7 55.9 C416.7 56.9 412.9 58.2 410.3 59.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M419.6 55.6 C417.3 54.2 414.4 52 412.9 50.6" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="440" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">(A, B)</tspan></text>
+  <text x="36" y="132" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="36" dy="0">Sigma(1 y: A, Path(..))</tspan></text>
+  <path d="M168.8 124.8 C193 126.4 226.6 126.3 248.8 127.3" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M172.1 129 C194.3 126.2 226.6 125.3 248.2 124.4" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300.8 126.5 Q359.2 117.6 420.9 126.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420.3 126 C416.7 126.3 413.1 127.5 409.9 128.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420 126.5 C417.2 124.2 413.8 122.4 411.1 120.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="440" y="132" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">A</tspan></text>
+  <text x="36" y="202" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="36" dy="0">Sigma(0 _: Path(..), A)</tspan></text>
+  <path d="M90.4 196.7 C127.5 197.2 177.7 197.7 212 197.2" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M93.8 200.3 C128.8 198.7 177.3 195.7 208.9 194.3" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300.1 195.6 Q358.8 187.6 419.5 197.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M419.9 196.1 C417.7 197 413.7 198.4 411.4 199.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420.5 195.7 C418.1 194.6 414.8 192.8 413 191.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="440" y="202" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">A</tspan></text>
+  <text x="520" y="60" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-0.2 520 60)"><tspan x="520" dy="0">both halves run</tspan></text>
+  <text x="500" y="130" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 500 130)"><tspan x="500" dy="0">the proof never did</tspan></text>
+  <text x="500" y="200" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1 500 200)"><tspan x="500" dy="0">0 means gone</tspan></text>
 </svg>

@@ -1,54 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" role="img" aria-labelledby="title desc">
-  <title id="title">Apollo's ascending universe hierarchy from values through Type 0, Type 1, and Type 2</title>
-  <desc id="desc">Four stacked floors showing ordinary values like 42 and true at the bottom, ordinary data types inside Type 0, Type 0 and polymorphic function types inside Type 1, and Type 1 inside Type 2, with upward cumulativity arrows.</desc>
-  <defs>
-    <marker id="arr-b5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-g5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="270" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Floor 3: Type 2 -->
-  <rect x="34" y="22" width="468" height="46" rx="8" fill="#fbeae3" stroke="#c25533" stroke-width="1.5"/>
-  <text x="54" y="50" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#9c3f21">Type 2</text>
-  <text x="150" y="50" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">Type 1,  (0 U: Type 1) -&gt; Type 1,  ...</text>
-
-  <!-- Floor 2: Type 1 -->
-  <rect x="34" y="84" width="468" height="46" rx="8" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.5"/>
-  <text x="54" y="112" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#8a5b0d">Type 1</text>
-  <text x="150" y="112" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">Type 0,  (0 A: Type 0, 1 x: A) -&gt; A</text>
-
-  <!-- Floor 1: Type 0 -->
-  <rect x="34" y="146" width="468" height="46" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.5"/>
-  <text x="54" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#2c593e">Type 0</text>
-  <text x="150" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">Nat,  Bool,  Option(Nat),  List(A)</text>
-
-  <!-- Floor 0: Values -->
-  <rect x="34" y="208" width="468" height="46" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
-  <text x="54" y="236" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#264b68">Values</text>
-  <text x="150" y="236" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">zero,  true,  Option::Some(two)</text>
-
-  <!-- "has type :" arrows on left-center -->
-  <path d="M 122 206 L 122 195" fill="none" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-b5a)"/>
-  <path d="M 122 144 L 122 133" fill="none" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-b5a)"/>
-  <path d="M 122 82 L 122 71" fill="none" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-b5a)"/>
-
-  <!-- Right callout: Cumulativity -->
-  <rect x="524" y="22" width="166" height="232" rx="9" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.4"/>
-  <text x="607" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Cumulativity</text>
-  <line x1="542" y1="59" x2="672" y2="59" stroke="#dfd6c5" stroke-width="1"/>
-
-  <path d="M 552 170 L 552 110" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g5a)"/>
-  <path d="M 552 104 L 552 48" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g5a)"/>
-
-  <text x="568" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">Type 1 ⊆ Type 2</text>
-  <text x="568" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">Type 0 ⊆ Type 1</text>
-
-  <text x="607" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Every floor also fits</text>
-  <text x="607" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">on every floor above.</text>
-  <text x="607" y="232" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">No manual Lift needed</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-labelledby="ch05-universe-ladder-title ch05-universe-ladder-desc">
+  <title id="ch05-universe-ladder-title">The universe ladder</title>
+  <desc id="ch05-universe-ladder-desc">A ladder with four rungs. Bottom: values such as zero, true and pairs. Next: Type 0, holding Nat, Bool and Option(Nat). Next: Type 1, holding Type 0 and polymorphic function types. Top: Type 2, holding Type 1. Arrows show each rung living in the one above, and a note says anything on a rung also fits on every rung above it.</desc>
+  
+  <rect width="720" height="340" fill="#fbf7ee"/>
+  <path d="M70.7 21.1 C67.4 112.6 66.2 242.8 64.5 329.1" fill="none" stroke="#27231e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 18.5 C70 113.1 68.1 242 66.6 329.2" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M150.3 20.1 C149.4 113.5 151.3 243.7 152.5 329.8" fill="none" stroke="#27231e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M151.1 19.5 C148.9 113.8 150.1 243.9 154.3 328.8" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M68.8 296.1 C93.5 293.3 128.5 293.8 152.4 292.9" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M67.8 295.7 C93.8 295.8 128.5 295.7 151.2 294.3" fill="none" stroke="#27231e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="176" y="301" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="176" dy="0">values</tspan></text>
+  <text x="270" y="301" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="270" dy="0">zero, true, (n, p)</tspan></text>
+  <path d="M68 219.3 C93.8 220 129.3 219 151.1 216.3" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 219.3 C92.5 219.4 128.3 217 152.6 216.6" fill="none" stroke="#27231e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="176" y="225" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="176" dy="0">Type 0</tspan></text>
+  <text x="270" y="225" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="270" dy="0">Nat, Bool, Option(Nat)</tspan></text>
+  <path d="M67.2 143 C92.4 142.9 129.1 143.8 151.9 144.4" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68.6 144.3 C93.6 142.7 127.9 143.7 152 145.3" fill="none" stroke="#27231e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="176" y="149" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="176" dy="0">Type 1</tspan></text>
+  <text x="270" y="149" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="270" dy="0">Type 0, (0 A: Type 0) -&gt; A</tspan></text>
+  <path d="M68.6 68.5 C93 69.3 128.8 70.7 152.7 69" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 69 C93 67.1 127.7 68.9 151.5 69.2" fill="none" stroke="#27231e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="176" y="73" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="176" dy="0">Type 2</tspan></text>
+  <text x="270" y="73" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="270" dy="0">Type 1</tspan></text>
+  <path d="M165.1 282 Q174.8 255.8 169.2 234.9" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168.3 234.3 C169.4 236.3 172.1 238.5 174.2 239.9" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M167.8 234.4 C166.8 236.9 166.4 240.5 166.2 242.5" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166.1 206.5 Q173.3 180.3 168.4 156.9" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168.4 158 C169.9 159.9 172.9 163.3 174.5 165.6" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M167.6 158.1 C167.6 160.4 166.3 164.9 165.7 167.2" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M165.3 130.8 Q174.6 104 167.4 81.7" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168.1 81.8 C169.7 84.1 171.6 87.7 173.6 89.6" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168.1 82.4 C166.6 84.7 166 88.9 165.6 91.4" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="500" y="48" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 500 48)"><tspan x="500" dy="0">and so on, up forever</tspan></text>
+  <text x="478" y="290" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 478 290)"><tspan x="478" dy="0">anything on a rung fits on</tspan><tspan x="478" dy="17.5">every rung above it</tspan></text>
 </svg>

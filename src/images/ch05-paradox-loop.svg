@@ -1,44 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" role="img" aria-labelledby="title desc">
-  <title id="title">Two paradox backdoors into Void that Apollo's kernel blocks</title>
-  <desc id="desc">Left panel shows Type : Type curling into a circular loop that inhabits Void via Girard's paradox. Right panel shows a negative recursive enum Bad taking Bad to Void, stopped by Apollo's strict positivity check.</desc>
-  <defs>
-    <marker id="arr-t5b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="256" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: Type : Type paradox -->
-  <rect x="24" y="24" width="322" height="216" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
-  <text x="185" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#24201b">Backdoor 1: Type : Type</text>
-  <text x="185" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#9c3f21">Girard's paradox (Russell for types)</text>
-
-  <rect x="108" y="88" width="154" height="44" rx="8" fill="#fffdf8" stroke="#c25533" stroke-width="1.5"/>
-  <text x="185" y="115" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#9c3f21">Type : Type</text>
-
-  <!-- Self loop arrow -->
-  <path d="M 264 102 C 304 82, 304 138, 266 120" fill="none" stroke="#c25533" stroke-width="1.9" marker-end="url(#arr-t5b)"/>
-  <text x="314" y="114" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#9c3f21">loop</text>
-
-  <path d="M 185 134 L 185 164" fill="none" stroke="#c25533" stroke-width="1.8" marker-end="url(#arr-t5b)"/>
-
-  <rect x="64" y="172" width="242" height="48" rx="7" fill="#fffdf8" stroke="#c25533" stroke-width="1.3"/>
-  <text x="185" y="193" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#9c3f21">Inhabits Void!</text>
-  <text x="185" y="211" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6b6257">Every false theorem becomes "provable"</text>
-
-  <!-- Right: Negative recursion -->
-  <rect x="374" y="24" width="322" height="216" rx="9" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.6"/>
-  <text x="535" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#24201b">Backdoor 2: Negative Recursion</text>
-  <text x="535" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#8a5b0d">Self-reference on the left of an arrow</text>
-
-  <rect x="396" y="84" width="278" height="54" rx="7" fill="#fffdf8" stroke="#b87d1e" stroke-width="1.4"/>
-  <text x="535" y="106" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">enum Bad {</text>
-  <text x="535" y="125" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c25533">  Mk(1 f: (1 _: Bad) -&gt; Void)</text>
-
-  <path d="M 535 140 L 535 166" fill="none" stroke="#c25533" stroke-width="1.8" marker-end="url(#arr-t5b)"/>
-
-  <rect x="396" y="172" width="278" height="48" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="535" y="193" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#2c593e">Blocked by Apollo Kernel</text>
-  <text x="535" y="211" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#3f7856">Err: NonStrictlyPositive</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch05-paradox-loop-title ch05-paradox-loop-desc">
+  <title id="ch05-paradox-loop-title">Two roads into Void</title>
+  <desc id="ch05-paradox-loop-desc">Left: Type : Type drawn as a loop that curls back on itself and drops into Void. Right: enum Bad, whose constructor takes a function from Bad to Void; the Bad on the left of the arrow is circled and stamped non-strictly-positive. Both roads end at Void and both are blocked.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <text x="40" y="52" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">Type : Type</tspan></text>
+  <path d="M170.1 45.3 Q230.8 29.3 240.1 54.5 Q249.4 79.8 224.5 94.9 Q199.5 110 174.4 98.3 Q149.3 86.6 176 59" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170.3 46.9 Q229.8 28.9 239.4 54.4 Q249 79.9 224.5 95 Q200.1 110.2 175.2 98.5 Q150.2 86.9 176.4 58.4" fill="none" stroke="#b4402a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M199 115.3 Q195.1 169.9 170.6 214.1" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 214.4 C169.8 211.5 170.6 207.6 170.4 205" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170.3 214.3 C172.3 212.4 174.2 210.7 176.3 209.4" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="124" y="238" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="124" dy="0">Void</tspan></text>
+  <text x="40" y="140" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 40 140)"><tspan x="40" dy="0">Girard, 1972</tspan></text>
+  <path d="M231.8 152.4 C237.2 156.1 243.9 163.2 247.5 168.3" fill="none" stroke="#b4402a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M248 152 C242.9 156.5 236.4 163.5 232.1 168" fill="none" stroke="#b4402a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="166" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(0.6 256 166)"><tspan x="256" dy="0">levels</tspan></text>
+  <path d="M355.7 28.2 C354.2 104.5 353.1 211.1 350.5 281.2" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+  <text x="380" y="52" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="380" dy="0">enum Bad {</tspan></text>
+  <text x="400" y="82" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="400" dy="0">Mk(1 f: (1 _: Bad) -&gt; Void)</tspan></text>
+  <text x="380" y="112" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="380" dy="0">}</tspan></text>
+  <path d="M525.2 69 Q530.8 66.2 534.3 65.4 Q537.8 64.7 541.5 64.8 Q545.2 65 548.7 66 Q552.1 66.9 554.2 68.9 Q556.3 70.8 557.4 73 Q558.5 75.1 559.5 77.4 Q560.5 79.8 558.3 81.7 Q556.1 83.7 554.2 85.9 Q552.3 88 548.6 88.7 Q544.9 89.4 541.1 89.8 Q537.3 90.3 534 89.1 Q530.7 87.9 527.2 86.9 Q523.8 85.9 521.8 83.8 Q519.8 81.8 519.3 79.4 Q518.7 77 520.1 74.8 Q521.4 72.7 523.2 70.7 Q525 68.8 528 67.5" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="430" y="156" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 430 156)"><tspan x="430" dy="0">Bad on the left of its</tspan><tspan x="430" dy="17.5">own arrow</tspan></text>
+  <path d="M417.2 209.1 C495.1 207.5 603.7 208.2 677.2 208.8" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M417 208.4 C495.8 209.2 604 208.9 676.1 210.4" fill="none" stroke="#b4402a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M672.3 208.1 C673.2 222 672.1 241.4 671.4 253.1" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M672 208.7 C671.8 222.3 671.8 240.3 672.2 253.6" fill="none" stroke="#b4402a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M673.4 249.7 C597.4 249.3 490.3 248.4 417.6 250.3" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M675 251.1 C596.5 251.5 489.1 251.4 418.2 250.7" fill="none" stroke="#b4402a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M419.7 254.3 C420.5 240.1 420.7 220.4 420.3 208.3" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="434" y="236" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="434" dy="0">NonStrictlyPositive</tspan></text>
 </svg>

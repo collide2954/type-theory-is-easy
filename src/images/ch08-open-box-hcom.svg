@@ -1,63 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" role="img" aria-labelledby="title desc">
-  <title id="title">Homogeneous composition (hcom) as filling an open box</title>
-  <desc id="desc">A square over dimensions i (horizontal) and j (vertical). The bottom cap at j = 0 is p @ i from x to y, the left wall at i = 0 is constant x, and the right wall at i = 1 is q @ j from y to z. Homogeneous composition computes the missing top lid at j = 1, giving a path from x to z.</desc>
-  <defs>
-    <marker id="arr-hcom-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-hcom-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-hcom-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="278" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Interior fill of the square -->
-  <rect x="210" y="66" width="260" height="148" fill="#f7efe3" stroke="none"/>
-
-  <!-- Dashed top lid (computed by hcom) -->
-  <line x1="216" y1="66" x2="462" y2="66" stroke="#c25533" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arr-hcom-rust)"/>
-  <rect x="252" y="28" width="176" height="24" rx="12" fill="#fbeae3" stroke="#c25533" stroke-width="1.2"/>
-  <text x="340" y="44" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">top lid: hcom(...) @ i</text>
-
-  <!-- Left wall (i = 0) -->
-  <line x1="210" y1="208" x2="210" y2="74" stroke="#3f7856" stroke-width="2.8" marker-end="url(#arr-hcom-green)"/>
-  <rect x="42" y="122" width="152" height="44" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.3"/>
-  <text x="118" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">i = 0 wall</text>
-  <text x="118" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">&lt;j&gt; x (constant)</text>
-
-  <!-- Right wall (i = 1) -->
-  <line x1="470" y1="208" x2="470" y2="74" stroke="#3f7856" stroke-width="2.8" marker-end="url(#arr-hcom-green)"/>
-  <rect x="486" y="122" width="192" height="44" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.3"/>
-  <text x="582" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">i = 1 wall</text>
-  <text x="582" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">&lt;j&gt; q @ j (y to z)</text>
-
-  <!-- Bottom cap (j = 0) -->
-  <line x1="216" y1="214" x2="462" y2="214" stroke="#36668a" stroke-width="2.8" marker-end="url(#arr-hcom-blue)"/>
-  <rect x="242" y="228" width="196" height="24" rx="12" fill="#eef5fa" stroke="#36668a" stroke-width="1.2"/>
-  <text x="340" y="244" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">cap (j = 0): p @ i</text>
-
-  <!-- Four corners -->
-  <circle cx="210" cy="214" r="5.5" fill="#24201b"/>
-  <circle cx="470" cy="214" r="5.5" fill="#24201b"/>
-  <circle cx="210" cy="66" r="5.5" fill="#c25533"/>
-  <circle cx="470" cy="66" r="5.5" fill="#c25533"/>
-
-  <text x="194" y="220" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">x</text>
-  <text x="486" y="220" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">y</text>
-  <text x="194" y="70" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#9c3f21">x</text>
-  <text x="486" y="70" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#9c3f21">z</text>
-
-  <!-- Center label -->
-  <text x="340" y="136" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#6b6257">open box in A</text>
-  <text x="340" y="156" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6b6257">push cap upward from j = 0 to j = 1</text>
-
-  <!-- Mini axes legend -->
-  <line x1="60" y1="252" x2="112" y2="252" stroke="#6b6257" stroke-width="1.6"/>
-  <line x1="60" y1="252" x2="60" y2="206" stroke="#6b6257" stroke-width="1.6"/>
-  <text x="120" y="256" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6b6257">i</text>
-  <text x="60" y="198" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6b6257">j</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="ch08-open-box-hcom-title ch08-open-box-hcom-desc">
+  <title id="ch08-open-box-hcom-title">trans as filling an open box</title>
+  <desc id="ch08-open-box-hcom-desc">A square with i running left to right and j running upward. The bottom edge is p, from x to y. The left wall is the constant x. The right wall is q, climbing from y to z. The top edge is dashed and marked with a question mark: hcom fills it in, giving a path from x to z.</desc>
+  
+  <rect width="720" height="330" fill="#fbf7ee"/>
+  <path d="M170.5 270.7 C231.2 272.2 314.2 272.6 368.7 271.5" fill="none" stroke="#b4402a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170.3 268.5 C228.9 271.6 314 270.2 369.5 270.5" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M168.9 269.4 C173.4 210.9 171.3 125.9 169.3 69.4" fill="none" stroke="#27231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M169.6 271.5 C169.8 209.9 167.8 126.6 169.1 70.7" fill="none" stroke="#27231e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M370.4 269.1 C367.2 209.9 368.1 125.8 369.7 71" fill="none" stroke="#2e5f8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M369.5 269.7 C367.8 209.4 369.4 126.1 370.9 70.1" fill="none" stroke="#2e5f8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M169.1 69.4 C230.7 67.9 314.6 69.2 371.6 70.5" fill="none" stroke="#6f665b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+  <circle cx="170.3" cy="269.8" r="3.8" fill="#27231e"/>
+  <text x="148" y="290" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="148" dy="0">x</tspan></text>
+  <circle cx="370.2" cy="269.8" r="3.8" fill="#27231e"/>
+  <text x="380" y="290" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="380" dy="0">y</tspan></text>
+  <circle cx="170" cy="70.1" r="3.8" fill="#27231e"/>
+  <text x="148" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="148" dy="0">x</tspan></text>
+  <circle cx="370.2" cy="70.3" r="3.8" fill="#27231e"/>
+  <text x="380" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="380" dy="0">z</tspan></text>
+  <text x="254" y="300" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="18" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.1 254 300)"><tspan x="254" dy="0">p</tspan></text>
+  <text x="130" y="174" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(0.7 130 174)"><tspan x="130" dy="0">x</tspan></text>
+  <text x="384" y="174" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="18" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-0.6 384 174)"><tspan x="384" dy="0">q</tspan></text>
+  <text x="258" y="56" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="26" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(0.4 258 56)"><tspan x="258" dy="0">?</tspan></text>
+  <path d="M41 300.4 Q81.2 301.2 117.5 299.2" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118.2 298.1 C115.8 299.7 113 301 111.2 302.4" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118.3 298 C115.5 296.8 111.2 295.6 108.8 294.3" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="124" y="304" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="124" dy="0">i</tspan></text>
+  <path d="M40.8 299.8 Q38.1 261.2 41.9 225" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42.5 225.7 C42.7 229 44 233.3 45.2 235.3" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41.6 225.6 C40.9 227.9 39.2 230.7 37.8 233.3" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="214" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="34" dy="0">j</tspan></text>
+  <text x="430" y="70" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 430 70)"><tspan x="430" dy="0">the lid is what</tspan><tspan x="430" dy="18.8">hcom gives back:</tspan><tspan x="430" dy="18.8">a path from x to z</tspan></text>
+  <text x="420" y="200" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="420" dy="0">hcom(A, 0, 1,</tspan></text>
+  <text x="440" y="224" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">[i = 0 =&gt; &lt;j&gt; x,</tspan></text>
+  <text x="440" y="248" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0"> i = 1 =&gt; &lt;j&gt; q @ j],</tspan></text>
+  <text x="440" y="272" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">p @ i)</tspan></text>
 </svg>

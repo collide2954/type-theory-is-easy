@@ -1,43 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 228" role="img" aria-labelledby="title desc">
-  <title id="title">Apollo checks path endpoints at compile time and erases the proof during Rust build</title>
-  <desc id="desc">Left box shows a path lambda checked by apollo check: evaluating body at i=0 against left and i=1 against right. Right box shows apollo build deleting the entire theorem so zero path code reaches Rust.</desc>
-  <defs>
-    <marker id="arr-g7d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="220" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: Kernel boundary check -->
-  <rect x="22" y="22" width="356" height="184" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
-  <text x="200" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">apollo check (Endpoint Verification)</text>
-
-  <rect x="38" y="60" width="324" height="36" rx="6" fill="#fffdf8" stroke="#9ab8cf" stroke-width="1.1"/>
-  <text x="200" y="83" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">&lt;i&gt; body  :  Path(_ =&gt; Nat, lhs, rhs)</text>
-
-  <rect x="38" y="106" width="154" height="44" rx="6" fill="#edf7f0" stroke="#3f7856" stroke-width="1.2"/>
-  <text x="115" y="125" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">body[0/i] ≡ lhs</text>
-  <text x="115" y="142" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#2c593e">left boundary ✓</text>
-
-  <rect x="208" y="106" width="154" height="44" rx="6" fill="#edf7f0" stroke="#3f7856" stroke-width="1.2"/>
-  <text x="285" y="125" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">body[1/i] ≡ rhs</text>
-  <text x="285" y="142" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#2c593e">right boundary ✓</text>
-
-  <text x="200" y="176" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#9c3f21">Mismatch ⇒ error: path boundary mismatch</text>
-  <text x="200" y="194" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#6b6257">Checked in mode 0 — zero runtime cost</text>
-
-  <!-- Arrow -->
-  <path d="M 386 114 L 466 114" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g7d)"/>
-  <text x="426" y="103" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">apollo build</text>
-
-  <!-- Right: Extracted Rust -->
-  <rect x="474" y="22" width="224" height="184" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="586" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Extracted Rust</text>
-  <rect x="490" y="64" width="192" height="82" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
-  <text x="502" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">pub fn add(n, m) {</text>
-  <text x="502" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">  // clean u128 loop</text>
-  <text x="502" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">}</text>
-  <text x="586" y="168" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#2c593e">0 bytes of Path code</text>
-  <text x="586" y="188" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Only verified Rust remains.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="ch07-path-boundary-check-title ch07-path-boundary-check-desc">
+  <title id="ch07-path-boundary-check-title">Checked at both ends, then thrown away</title>
+  <desc id="ch07-path-boundary-check-desc">Left: apollo check substitutes 0 and 1 for i in the body of a path and compares each against the left and right sides of the goal, both ticked. Right: apollo build, where the whole theorem is crossed out and only the plain Rust function add is left.</desc>
+  
+  <rect width="720" height="260" fill="#fbf7ee"/>
+  <text x="30" y="44" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">&lt;i&gt; succ(ih @ i)</tspan></text>
+  <text x="40" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">i := 0  →  succ(add(k, zero))</tspan></text>
+  <path d="M364.8 92.4 Q369.3 100.5 381.8 85.1" fill="none" stroke="#2e5f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="140" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">i := 1  →  succ(k)</tspan></text>
+  <path d="M365.4 132.6 Q369.3 140 382.2 124" fill="none" stroke="#2e5f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="196" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 40 196)"><tspan x="40" dy="0">apollo check: both ends</tspan><tspan x="40" dy="17.5">have to match the goal</tspan></text>
+  <path d="M416.4 29.1 C414.7 90.5 413.2 178.3 411.3 235.5" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+  <text x="440" y="60" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">theorem add_zero_right</tspan></text>
+  <text x="440" y="86" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">  ...</tspan></text>
+  <path d="M437.1 38.6 C506.3 59.4 602.8 83.2 668.6 99.6" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M438.8 100.3 C506.7 83.1 601.1 56.9 664.1 39.1" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="440" y="160" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">pub fn add(n, m) ...</tspan></text>
+  <text x="450" y="214" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 450 214)"><tspan x="450" dy="0">apollo build: proof gone</tspan></text>
 </svg>

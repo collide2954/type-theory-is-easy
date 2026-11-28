@@ -1,67 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="title desc">
-  <title id="title">From intimidating type theory notation to familiar Rust and Apollo</title>
-  <desc id="desc">A warm editorial diagram showing intimidating paper notation crossed out on the left, and a friendly bridge from everyday Rust code through Apollo to sound Rust output.</desc>
-  <defs>
-    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#24201b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="262" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <text x="360" y="34" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="bold" fill="#24201b">Same ideas, friendlier front door</text>
-
-  <!-- Left card: intimidating paper -->
-  <rect x="30" y="58" width="188" height="148" rx="8" fill="#ece4d4"/>
-  <rect x="26" y="54" width="188" height="148" rx="8" fill="#fffdf8" stroke="#b8aea0" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <text x="120" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#6b6257">SEMINAR PAPER</text>
-
-  <text x="120" y="106" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#6b6257">Γ, x : A ⊢ e : B</text>
-  <line x1="48" y1="114" x2="192" y2="114" stroke="#6b6257" stroke-width="1.2"/>
-  <text x="120" y="131" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#6b6257">Γ ⊢ λx. e : Π(x:A). B</text>
-
-  <text x="120" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#8b8175">⊢ ⊥ ⊤ ∀ ∃ ⊔ ≅ □</text>
-  <text x="120" y="186" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#c25533">“I’ll just close this tab…”</text>
-
-  <!-- Middle card: Rust you already know -->
-  <rect x="268" y="58" width="188" height="148" rx="8" fill="#d9e5ee"/>
-  <rect x="264" y="54" width="188" height="148" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.8"/>
-  <text x="358" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#36668a">RUST YOU KNOW</text>
-
-  <rect x="282" y="90" width="152" height="24" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="358" y="106" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">struct  &amp;  enum</text>
-
-  <rect x="282" y="122" width="152" height="24" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="358" y="138" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">Option&lt;T&gt;, Result</text>
-
-  <rect x="282" y="154" width="152" height="24" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="358" y="170" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#24201b">move  &amp;  FnOnce</text>
-
-  <!-- Right card: Apollo -> sound Rust -->
-  <rect x="506" y="58" width="188" height="148" rx="8" fill="#d7e8dd"/>
-  <rect x="502" y="54" width="188" height="148" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.8"/>
-  <text x="596" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#3f7856">APOLLO WORKBENCH</text>
-
-  <rect x="520" y="90" width="152" height="36" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.3"/>
-  <text x="596" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#8f381d">Proofs &amp; invariants</text>
-  <text x="596" y="120" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#8f381d">checked, then erased</text>
-
-  <path d="M 596 128 L 596 146" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arrow-sage)"/>
-
-  <rect x="520" y="150" width="152" height="34" rx="6" fill="#fffdf8" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="596" y="171" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#24201b">plain sound Rust</text>
-
-  <!-- Connecting arrows -->
-  <path d="M 218 128 C 234 128, 244 128, 259 128" fill="none" stroke="#6b6257" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrow-ink)"/>
-  <text x="239" y="118" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">same</text>
-
-  <path d="M 455 128 C 472 128, 482 128, 497 128" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arrow-sage)"/>
-  <text x="477" y="118" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#3f7856">grow</text>
-
-  <!-- Bottom note -->
-  <path d="M 358 206 C 358 228, 460 236, 596 208" fill="none" stroke="#c25533" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="360" y="248" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#6b6257">We start with Rust you already write, add proofs in Apollo, and erase them back down to Rust.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="preface-bridge-title preface-bridge-desc">
+  <title id="preface-bridge-title">Paper notation, the Rust you know, and Apollo</title>
+  <desc id="preface-bridge-desc">Left: a scrap of typing-rule notation with a fraction bar. Middle: Rust enum, Option and FnOnce, labelled as things you already use. Right: an Apollo theorem going into the kernel and coming out as plain Rust with the proof removed.</desc>
+  
+  <rect width="720" height="280" fill="#fbf7ee"/>
+  <text x="28" y="58" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="19" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 28 58)"><tspan x="28" dy="0">Γ, x : A ⊢ b : B</tspan></text>
+  <path d="M28.7 72.9 C80.3 71.7 149.5 70.3 195.6 68.7" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31.3 73.5 C80.4 71.5 148.4 69.3 195.1 68.7" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="34" y="100" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="19" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2.5 34 100)"><tspan x="34" dy="0">Γ ⊢ λx. b : Π(x:A). B</tspan></text>
+  <text x="40" y="140" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-4 40 140)"><tspan x="40" dy="0">page 2 of the paper.</tspan><tspan x="40" dy="17.5">most of us close</tspan><tspan x="40" dy="17.5">the tab here</tspan></text>
+  <path d="M205.3 110.2 Q245.6 92.6 283 104.2" fill="none" stroke="#6f665b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M281.6 104.5 C278.8 103.9 274.7 104.3 271.8 104.6" fill="none" stroke="#6f665b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M282.2 103.7 C280.6 101.9 278.3 99.6 276.8 98.7" fill="none" stroke="#6f665b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="298" y="66" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="298" dy="0">enum Source { File(..), Default }</tspan></text>
+  <text x="298" y="96" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="298" dy="0">Option&lt;T&gt;</tspan></text>
+  <text x="298" y="126" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="298" dy="0">impl FnOnce(A) -&gt; B</tspan></text>
+  <text x="298" y="156" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="298" dy="0">fn id&lt;A&gt;(x: A) -&gt; A</tspan></text>
+  <path d="M280.8 80.8 Q302.8 54.4 320.8 44.1 Q338.8 33.8 362.8 31.6 Q386.7 29.4 410.1 29.4 Q433.5 29.4 454.1 36.2 Q474.6 43 494.3 51.5 Q514 60 525.1 73.5 Q536.2 87.1 535.4 102.2 Q534.7 117.4 527.7 131.3 Q520.7 145.2 507.4 157.1 Q494.1 169 474.7 177 Q455.3 185 432.8 190.7 Q410.4 196.4 385.8 194.7 Q361.2 192.9 343.3 182.5 Q325.4 172 310.2 161.5 Q295.1 151 282.9 138.2 Q270.8 125.4 274.1 110.6 Q277.4 95.8 283 81.4" fill="none" stroke="#2e5f8f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M340.3 33.7 Q388.4 26.9 413.3 26 Q438.2 25.2 459.8 33 Q481.4 40.9 495.3 53.2 Q509.3 65.4 525.8 77.6 Q542.2 89.8 535.9 105.3 Q529.6 120.8 528.3 136.5 Q527.1 152.2 506.6 161.4 Q486.2 170.5 467.7 180.3 Q449.3 190.1 425.1 189.6 Q400.9 189.1 377.2 188.1 Q353.6 187.1 330.8 180.6 Q308.1 174 298.9 159.4 Q289.6 144.8 283.4 130.9 Q277.2 117 279.9 102.6 Q282.5 88.3 287.4 73 Q292.4 57.6 312 47.9 Q331.6 38.2 354.8 33.7" fill="none" stroke="#2e5f8f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="320" y="214" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1.5 320 214)"><tspan x="320" dy="0">you already write all of this</tspan></text>
+  <path d="M521.2 111.3 Q547.3 97.4 574.2 108.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M574.3 109.7 C571.6 110 568 110.5 566.2 110.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M574.3 110.1 C572 107.6 569.9 104.5 568.7 102.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="582" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12.5" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="582" dy="0">theorem ...</tspan></text>
+  <text x="582" y="84" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12.5" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="582" dy="0">fn id(0 A, 1 x)</tspan></text>
+  <path d="M576.1 104.5 C613.3 105.6 664.8 104.5 700.1 104.6" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M576.9 104.9 C612.8 102.3 665.9 102.6 698.1 103.5" fill="none" stroke="#27231e" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M696.1 103.2 C696.1 114.7 695.8 129.7 696 141.2" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M696.7 136.9 C660.3 139 610.4 138.9 576.9 137.5" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M697.2 137.4 C660 138.9 611.1 137.7 575.8 137.6" fill="none" stroke="#27231e" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M578.6 139.7 C578.1 128.4 578.5 112.2 578.3 101.1" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M577.5 140.5 C576.6 128.5 576.8 111.9 577.3 101.7" fill="none" stroke="#27231e" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="592" y="127" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="592" dy="0">kernel</tspan></text>
+  <path d="M637.2 142.2 Q640.9 167.3 634.6 188.1" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M633.6 187.5 C633.6 185.3 633.1 181.7 632.2 178.9" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M633.7 187.9 C635.8 186.2 638.8 183.3 640.3 180.6" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="582" y="210" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12.5" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="582" dy="0">pub fn id&lt;A&gt;(x: A)</tspan></text>
+  <text x="524" y="250" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 524 250)"><tspan x="524" dy="0">proof gone, Rust left</tspan></text>
 </svg>

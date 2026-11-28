@@ -1,91 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
-  <title id="title">Product types multiply while sum types add</title>
-  <desc id="desc">Left side shows a grid of pairs for a tuple (bool, u8) illustrating multiplication. Right side shows two separate buckets for Either of bool and u8 illustrating addition, plus Option as T plus 1.</desc>
-
-  <rect x="4" y="4" width="712" height="292" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left panel: Product -->
-  <rect x="26" y="26" width="322" height="248" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
-  <text x="187" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Product: (bool, u8)</text>
-  <text x="187" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#36668a">Pick one from each axis → rows × columns</text>
-
-  <!-- Column headers -->
-  <text x="115" y="96" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#6b6257">0</text>
-  <text x="171" y="96" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#6b6257">1</text>
-  <text x="227" y="96" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#6b6257">2</text>
-  <text x="268" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#6b6257">…</text>
-  <text x="308" y="96" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#6b6257">255</text>
-
-  <!-- Row headers -->
-  <text x="76" y="128" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#6b6257">false</text>
-  <text x="76" y="170" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#6b6257">true</text>
-
-  <!-- Grid cells row 1 -->
-  <rect x="88" y="106" width="52" height="34" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="114" y="127" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">(f, 0)</text>
-
-  <rect x="144" y="106" width="52" height="34" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="170" y="127" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">(f, 1)</text>
-
-  <rect x="200" y="106" width="52" height="34" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="226" y="127" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">(f, 2)</text>
-
-  <text x="268" y="127" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#6b6257">…</text>
-
-  <rect x="282" y="106" width="52" height="34" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="308" y="127" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#24201b">(f, 255)</text>
-
-  <!-- Grid cells row 2 -->
-  <rect x="88" y="148" width="52" height="34" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="114" y="169" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">(t, 0)</text>
-
-  <rect x="144" y="148" width="52" height="34" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="170" y="169" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">(t, 1)</text>
-
-  <rect x="200" y="148" width="52" height="34" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="226" y="169" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">(t, 2)</text>
-
-  <text x="268" y="169" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#6b6257">…</text>
-
-  <rect x="282" y="148" width="52" height="34" rx="5" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="308" y="169" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#24201b">(t, 255)</text>
-
-  <!-- Product summary pill -->
-  <rect x="56" y="202" width="262" height="54" rx="8" fill="#fffdf8" stroke="#36668a" stroke-width="1.3"/>
-  <text x="187" y="224" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#24201b">2 × 256 = 512 values</text>
-  <text x="187" y="244" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#36668a">Logic: you hold A AND B</text>
-
-  <!-- Right panel: Sum -->
-  <rect x="372" y="26" width="322" height="248" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
-  <text x="533" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Sum: Either&lt;bool, u8&gt;</text>
-  <text x="533" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#9c3f21">Pick one bucket, never both → left + right</text>
-
-  <!-- Bucket 1: Left -->
-  <rect x="394" y="88" width="278" height="44" rx="7" fill="#fffdf8" stroke="#d5947d" stroke-width="1.3"/>
-  <text x="410" y="114" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="bold" fill="#c25533">Left</text>
-  <rect x="456" y="98" width="54" height="24" rx="12" fill="#fbeae3" stroke="#c25533" stroke-width="1.1"/>
-  <text x="483" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">false</text>
-  <rect x="520" y="98" width="54" height="24" rx="12" fill="#fbeae3" stroke="#c25533" stroke-width="1.1"/>
-  <text x="547" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">true</text>
-  <text x="656" y="114" text-anchor="end" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">2</text>
-
-  <!-- Plus sign -->
-  <text x="533" y="148" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#c25533">+</text>
-
-  <!-- Bucket 2: Right -->
-  <rect x="394" y="154" width="278" height="44" rx="7" fill="#fffdf8" stroke="#d5947d" stroke-width="1.3"/>
-  <text x="410" y="180" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="bold" fill="#c25533">Right</text>
-  <rect x="456" y="164" width="32" height="24" rx="12" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.1"/>
-  <text x="472" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">0</text>
-  <rect x="496" y="164" width="32" height="24" rx="12" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.1"/>
-  <text x="512" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">1</text>
-  <text x="548" y="180" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#6b6257">…</text>
-  <rect x="568" y="164" width="44" height="24" rx="12" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.1"/>
-  <text x="590" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">255</text>
-  <text x="656" y="180" text-anchor="end" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">256</text>
-
-  <!-- Sum summary pill -->
-  <rect x="402" y="206" width="262" height="54" rx="8" fill="#fffdf8" stroke="#c25533" stroke-width="1.3"/>
-  <text x="533" y="228" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#24201b">2 + 256 = 258 values</text>
-  <text x="533" y="248" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#9c3f21">Logic: you hold A OR B</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="ch01-product-vs-sum-title ch01-product-vs-sum-desc">
+  <title id="ch01-product-vs-sum-title">Products multiply, sums add</title>
+  <desc id="ch01-product-vs-sum-desc">Left: a hand-drawn grid with rows false and true and columns 0, 1, 2 up to 255, one cell per pair, labelled 2 times 256 is 512. Right: two loose bags, one holding false and true, one holding 0 to 255, with a plus between them, labelled 2 plus 256 is 258. A note says Option of T is T plus 1.</desc>
+  
+  <rect width="720" height="330" fill="#fbf7ee"/>
+  <text x="36" y="40" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="36" dy="0">(bool, u8)</tspan></text>
+  <text x="114" y="66" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#6f665b" text-anchor="middle" xml:space="preserve" style="white-space:pre"><tspan x="114" dy="0">0</tspan></text>
+  <text x="166" y="66" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#6f665b" text-anchor="middle" xml:space="preserve" style="white-space:pre"><tspan x="166" dy="0">1</tspan></text>
+  <text x="218" y="66" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#6f665b" text-anchor="middle" xml:space="preserve" style="white-space:pre"><tspan x="218" dy="0">2</tspan></text>
+  <text x="288" y="66" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#6f665b" text-anchor="middle" xml:space="preserve" style="white-space:pre"><tspan x="288" dy="0">255</tspan></text>
+  <text x="88" y="102" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#6f665b" text-anchor="end" xml:space="preserve" style="white-space:pre"><tspan x="88" dy="0">false</tspan></text>
+  <text x="88" y="142" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#6f665b" text-anchor="end" xml:space="preserve" style="white-space:pre"><tspan x="88" dy="0">true</tspan></text>
+  <path d="M94.9 78.2 C107 79.3 125.4 78.6 137.1 78.1" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136.5 77.6 C135.9 87.8 136.2 102.8 136.7 114" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137.7 112.6 C124.7 111.9 106.8 112 94.9 112.4" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M95.4 114.2 C95.9 103 96.4 87.1 96.3 76.9" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146.3 77.9 C159.1 78.7 177.3 79.1 188.1 78.2" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M187.5 76.4 C187 87.6 186.9 103 187.4 113.7" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M189.3 112 C176 111 159.4 112 147.2 112.4" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148.7 112.6 C146.1 102.1 147.5 87.7 148.5 77.8" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M198.2 78.7 C211.4 76.8 229.4 77.5 240.9 78.3" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M239.6 77 C240.4 87.8 240.6 103 239.4 113.3" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240.5 112.1 C228.3 113.7 210.9 112.8 198.3 111.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M199.5 113.2 C200.6 102.3 200.6 86.5 199.5 76.4" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269.4 78.3 C281.8 78.4 300.4 78.7 311.6 78.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M309.6 76.5 C310 87.5 309.8 102.4 309.9 112" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310.8 112.6 C297.7 112.1 279.5 112.6 268 111.7" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269.4 113.3 C271 102.6 270.2 87.4 269.4 76.6" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 117.6 C107.8 118.8 125.2 118.5 136.9 118.4" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135.9 116.6 C135.1 127.8 135.6 142.6 136.6 152.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136.4 152.4 C124.1 150.4 106.2 151.4 95.5 151.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96.5 152.7 C96.8 141.4 97 126.3 95.3 116.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M147.7 118.4 C159.7 116.6 177.5 116.8 189.4 118.6" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 116.7 C188 128.1 187.7 142.8 188.5 153" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M189.4 151.9 C177.2 150.5 159.6 151.4 146.4 151.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M147.7 153.5 C146.6 142.7 147.1 127.3 148.4 116.7" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M198.3 117.9 C211.9 118.3 229 118.7 241.3 117.6" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240.6 116.5 C239.5 127.8 239.5 143.3 239.8 154.1" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240.8 152 C228.7 153.3 210.4 152.6 198 151.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M199.4 153 C200.1 142.7 199.5 127.2 200.1 116.2" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269.7 117.6 C282.3 117.3 300.1 117.4 312.4 118.1" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310.3 116.6 C309 127.5 310.1 143.5 310.6 153" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310.8 151.7 C299 153.3 281.4 152.5 269.5 151.9" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M270.6 153.2 C270.9 142 271.4 127.4 270.3 116.7" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="238" y="120" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="20" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-0.5 238 120)"><tspan x="238" dy="0">…</tspan></text>
+  <path d="M92.4 75.1 C91.3 100.1 91.5 133.1 92.3 155.8" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="101" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="11" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="116" dy="0">f,0</tspan></text>
+  <text x="272" y="141" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="11" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="272" dy="0">t,255</tspan></text>
+  <text x="70" y="198" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 70 198)"><tspan x="70" dy="0">every row meets every column</tspan></text>
+  <text x="96" y="234" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="21" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 96 234)"><tspan x="96" dy="0">2 × 256 = 512</tspan></text>
+  <text x="70" y="270" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(0.2 70 270)"><tspan x="70" dy="0">(hold an A and a B)</tspan></text>
+  <path d="M357.6 29.1 C355.3 112 354 225 352.9 300.9" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+  <text x="392" y="40" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="392" dy="0">Either&lt;bool, u8&gt;</tspan></text>
+  <path d="M428.8 154.1 Q408.3 148.9 403.8 142 Q399.2 135.1 395.9 128.3 Q392.7 121.6 394 114.4 Q395.3 107.3 399.5 100.7 Q403.7 94.1 411.1 88.9 Q418.5 83.6 428.2 80.1 Q438 76.5 449 76.8 Q460.1 77.1 469.6 80.5 Q479.2 83.9 487.5 88.4 Q495.8 92.9 501.2 99.3 Q506.6 105.7 507.3 113 Q508 120.4 504.5 127.2 Q501 134 495 139.5 Q488.9 145.1 481.4 150.4 Q474 155.6 463.4 157.3 Q452.9 159 441.8 158.6 Q430.8 158.2 422.1 153.6" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M485.3 83.7 Q496.7 96.6 502.7 102.8 Q508.6 109 507.2 116.4 Q505.8 123.8 503.5 130.9 Q501.2 138.1 493.5 143 Q485.7 148 476.8 151.7 Q467.9 155.4 457.5 157.8 Q447 160.3 436.7 157.6 Q426.4 154.8 418.6 150 Q410.7 145.2 405.1 139.4 Q399.5 133.5 396.4 126.8 Q393.4 120 395.4 113.1 Q397.4 106.2 402.1 100 Q406.8 93.8 414.7 89.4 Q422.6 85 431.8 81.2 Q440.9 77.4 451.7 78.1 Q462.4 78.8 471.3 82.6 Q480.2 86.4 487.7 91.1" fill="none" stroke="#27231e" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="450" y="112" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#27231e" text-anchor="middle" xml:space="preserve" style="white-space:pre"><tspan x="450" dy="0">false</tspan></text>
+  <text x="450" y="132" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#27231e" text-anchor="middle" xml:space="preserve" style="white-space:pre"><tspan x="450" dy="0">true</tspan></text>
+  <text x="426" y="176" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-0.7 426 176)"><tspan x="426" dy="0">Left</tspan></text>
+  <text x="526" y="126" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="30" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1.1 526 126)"><tspan x="526" dy="0">+</tspan></text>
+  <path d="M548.6 121.8 Q545.8 105 554.5 98.6 Q563.3 92.2 571.6 86.2 Q580 80.3 591.8 77.7 Q603.6 75.1 616.1 74.1 Q628.6 73.1 640.7 75.7 Q652.9 78.2 663.4 83.1 Q673.9 88 681.6 95 Q689.4 102 689.5 110.5 Q689.7 119.1 685.2 126.7 Q680.8 134.2 677.3 142.6 Q673.8 151 661.7 154.7 Q649.6 158.4 637.3 160.2 Q625.1 162.1 612.1 162.7 Q599.2 163.4 587.9 159.2 Q576.6 155 565.9 149.9 Q555.1 144.9 552.4 136.5 Q549.6 128.2 547.8 120" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M675.3 89.1 Q687.7 104.5 690 113.1 Q692.3 121.8 688.9 130.4 Q685.5 139 675.2 144.8 Q664.9 150.6 654.8 156.3 Q644.7 162.1 631.2 162.9 Q617.7 163.7 604.7 162.1 Q591.6 160.5 579.2 156.7 Q566.9 153 558.3 145.9 Q549.7 138.8 546.7 130.1 Q543.8 121.4 547.5 113 Q551.2 104.7 557.5 97.4 Q563.8 90.2 572 83 Q580.2 75.9 593.7 73.8 Q607.3 71.8 620.3 73.7 Q633.3 75.6 646.7 77.2 Q660.1 78.8 670.2 84.9 Q680.3 91 683.7 99.5" fill="none" stroke="#27231e" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="618" y="110" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#27231e" text-anchor="middle" xml:space="preserve" style="white-space:pre"><tspan x="618" dy="0">0  1  2</tspan></text>
+  <text x="618" y="132" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#27231e" text-anchor="middle" xml:space="preserve" style="white-space:pre"><tspan x="618" dy="0">…  255</tspan></text>
+  <text x="596" y="182" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-0.9 596 182)"><tspan x="596" dy="0">Right</tspan></text>
+  <text x="436" y="234" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="21" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(2 436 234)"><tspan x="436" dy="0">2 + 256 = 258</tspan></text>
+  <text x="410" y="270" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-0.3 410 270)"><tspan x="410" dy="0">pick a bag, then a value</tspan></text>
+  <text x="560" y="304" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 560 304)"><tspan x="560" dy="0">Option&lt;T&gt; = T + 1</tspan></text>
 </svg>

@@ -1,89 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" aria-labelledby="title desc">
-  <title id="title">The Quantitative Type Theory semiring of 0, 1, and omega</title>
-  <desc id="desc">Top row shows three cards for 0 (Erased), 1 (Linear), and omega (Unrestricted). Bottom row shows the addition table, multiplication table, and the sub-usage partial order where 0 and 1 are both below omega but incomparable with each other.</desc>
-
-  <rect x="4" y="4" width="712" height="302" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Top 3 cards -->
-  <rect x="22" y="20" width="214" height="106" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
-  <text x="129" y="47" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#9c3f21">0 · Erased</text>
-  <text x="129" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#24201b">0 runtime uses</text>
-  <text x="129" y="90" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Types, indices, proofs.</text>
-  <text x="129" y="108" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#9c3f21">Vanishes in Rust (0 bytes).</text>
-
-  <rect x="253" y="20" width="214" height="106" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="360" y="47" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#2c593e">1 · Linear</text>
-  <text x="360" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#24201b">Exactly 1 runtime use</text>
-  <text x="360" y="90" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">No drop, no duplicate.</text>
-  <text x="360" y="108" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2c593e">Zero-clone Rust move.</text>
-
-  <rect x="484" y="20" width="214" height="106" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
-  <text x="591" y="47" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#264b68">ω · Many</text>
-  <text x="591" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#24201b">0, 1, or more uses</text>
-  <text x="591" y="90" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Freely dropped or copied.</text>
-  <text x="591" y="108" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#264b68">Adds Clone only if needed.</text>
-
-  <!-- Bottom left: Addition -->
-  <rect x="22" y="144" width="214" height="146" rx="9" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.4"/>
-  <text x="129" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#24201b">Addition (combining uses)</text>
-  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">
-    <text x="64" y="192" font-weight="700" fill="#6b6257">+</text>
-    <text x="104" y="192" font-weight="700" fill="#9c3f21">0</text>
-    <text x="144" y="192" font-weight="700" fill="#2c593e">1</text>
-    <text x="184" y="192" font-weight="700" fill="#264b68">ω</text>
-    <line x1="44" y1="200" x2="208" y2="200" stroke="#dfd6c5" stroke-width="1"/>
-    <text x="64" y="220" font-weight="700" fill="#9c3f21">0</text>
-    <text x="104" y="220" fill="#24201b">0</text>
-    <text x="144" y="220" fill="#24201b">1</text>
-    <text x="184" y="220" fill="#24201b">ω</text>
-    <text x="64" y="246" font-weight="700" fill="#2c593e">1</text>
-    <text x="104" y="246" fill="#24201b">1</text>
-    <text x="144" y="246" font-weight="700" fill="#9c3f21">ω</text>
-    <text x="184" y="246" fill="#24201b">ω</text>
-    <text x="64" y="272" font-weight="700" fill="#264b68">ω</text>
-    <text x="104" y="272" fill="#24201b">ω</text>
-    <text x="144" y="272" fill="#24201b">ω</text>
-    <text x="184" y="272" fill="#24201b">ω</text>
-  </g>
-
-  <!-- Bottom center: Multiplication -->
-  <rect x="253" y="144" width="214" height="146" rx="9" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.4"/>
-  <text x="360" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#24201b">Multiplication (scaling)</text>
-  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">
-    <text x="295" y="192" font-weight="700" fill="#6b6257">×</text>
-    <text x="335" y="192" font-weight="700" fill="#9c3f21">0</text>
-    <text x="375" y="192" font-weight="700" fill="#2c593e">1</text>
-    <text x="415" y="192" font-weight="700" fill="#264b68">ω</text>
-    <line x1="275" y1="200" x2="439" y2="200" stroke="#dfd6c5" stroke-width="1"/>
-    <text x="295" y="220" font-weight="700" fill="#9c3f21">0</text>
-    <text x="335" y="220" font-weight="700" fill="#9c3f21">0</text>
-    <text x="375" y="220" font-weight="700" fill="#9c3f21">0</text>
-    <text x="415" y="220" font-weight="700" fill="#9c3f21">0</text>
-    <text x="295" y="246" font-weight="700" fill="#2c593e">1</text>
-    <text x="335" y="246" fill="#24201b">0</text>
-    <text x="375" y="246" fill="#24201b">1</text>
-    <text x="415" y="246" fill="#24201b">ω</text>
-    <text x="295" y="272" font-weight="700" fill="#264b68">ω</text>
-    <text x="335" y="272" fill="#24201b">0</text>
-    <text x="375" y="272" fill="#24201b">ω</text>
-    <text x="415" y="272" fill="#24201b">ω</text>
-  </g>
-
-  <!-- Bottom right: Sub-usage lattice -->
-  <rect x="484" y="144" width="214" height="146" rx="9" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.4"/>
-  <text x="591" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#24201b">Sub-usage (fits in)</text>
-  <circle cx="591" cy="197" r="16" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
-  <text x="591" y="202" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#264b68">ω</text>
-
-  <line x1="578" y1="209" x2="546" y2="239" stroke="#6b6257" stroke-width="1.6"/>
-  <line x1="604" y1="209" x2="636" y2="239" stroke="#6b6257" stroke-width="1.6"/>
-
-  <circle cx="536" cy="252" r="16" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
-  <text x="536" y="257" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#9c3f21">0</text>
-
-  <circle cx="646" cy="252" r="16" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="646" y="257" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#2c593e">1</text>
-
-  <text x="591" y="256" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#9c3f21">0 ≰ 1</text>
-  <text x="591" y="282" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#6b6257">0 and 1 never silently convert</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch06-qtt-semiring-title ch06-qtt-semiring-desc">
+  <title id="ch06-qtt-semiring-title">The whole rig on an index card</title>
+  <desc id="ch06-qtt-semiring-desc">Hand-drawn addition and multiplication tables for 0, 1 and ω. In the addition table 1 plus 1 is ω, circled. In the multiplication table everything times 0 is 0, circled. To the right, the order: ω at the top with 0 and 1 below it, and no line between 0 and 1.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <text x="38" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="38" dy="0">+</tspan></text>
+  <text x="82" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="82" dy="0">0</tspan></text>
+  <text x="40" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">0</tspan></text>
+  <text x="120" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="120" dy="0">1</tspan></text>
+  <text x="40" y="134" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">1</tspan></text>
+  <text x="158" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="158" dy="0">ω</tspan></text>
+  <text x="40" y="168" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">ω</tspan></text>
+  <path d="M67.3 41.3 C68.8 87 69 148.6 65.9 191.2" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30.6 70.5 C75.1 69 138.5 69.2 181.1 73.3" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="82" dy="0">0</tspan></text>
+  <text x="120" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="120" dy="0">1</tspan></text>
+  <text x="158" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="158" dy="0">ω</tspan></text>
+  <text x="82" y="134" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="82" dy="0">1</tspan></text>
+  <text x="120" y="134" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="120" dy="0">ω</tspan></text>
+  <text x="158" y="134" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="158" dy="0">ω</tspan></text>
+  <text x="82" y="168" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="82" dy="0">ω</tspan></text>
+  <text x="120" y="168" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="120" dy="0">ω</tspan></text>
+  <text x="158" y="168" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="158" dy="0">ω</tspan></text>
+  <path d="M111.3 120.1 Q115.1 115.7 118.1 114.9 Q121 114.1 124 114.1 Q126.9 114.2 129.7 115.3 Q132.4 116.3 134.5 118.3 Q136.5 120.2 138 122.5 Q139.5 124.9 139.8 127.7 Q140.2 130.5 138.8 133 Q137.4 135.4 136.1 137.8 Q134.7 140.2 132.3 142 Q129.9 143.8 126.8 143.9 Q123.8 143.9 120.7 143.7 Q117.7 143.6 115.6 141.5 Q113.5 139.5 111.6 137.4 Q109.8 135.3 109.3 132.7 Q108.8 130 108.8 127.3 Q108.9 124.6 110.3 122.2 Q111.7 119.8 114 118.2" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="70" y="234" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="13.5" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 70 234)"><tspan x="70" dy="0">use it twice:</tspan><tspan x="70" dy="16.9">no longer linear</tspan></text>
+  <text x="238" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="238" dy="0">×</tspan></text>
+  <text x="282" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="282" dy="0">0</tspan></text>
+  <text x="240" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="240" dy="0">0</tspan></text>
+  <text x="320" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="320" dy="0">1</tspan></text>
+  <text x="240" y="134" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="240" dy="0">1</tspan></text>
+  <text x="358" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="358" dy="0">ω</tspan></text>
+  <text x="240" y="168" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="240" dy="0">ω</tspan></text>
+  <path d="M265 43.4 C263.4 87.3 265.1 148.9 265.2 190.6" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M231.4 70.9 C274.7 71.4 337.5 72.3 379 70.8" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="282" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="282" dy="0">0</tspan></text>
+  <text x="320" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="320" dy="0">0</tspan></text>
+  <text x="358" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="358" dy="0">0</tspan></text>
+  <text x="282" y="134" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="282" dy="0">0</tspan></text>
+  <text x="320" y="134" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="320" dy="0">1</tspan></text>
+  <text x="358" y="134" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="358" dy="0">ω</tspan></text>
+  <text x="282" y="168" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="282" dy="0">0</tspan></text>
+  <text x="320" y="168" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="320" dy="0">ω</tspan></text>
+  <text x="358" y="168" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="358" dy="0">ω</tspan></text>
+  <path d="M302.1 139.5 Q299.9 158.9 297.9 166.1 Q295.9 173.4 293.5 178.4 Q291.1 183.5 288.4 184.1 Q285.6 184.7 282.9 183.7 Q280.2 182.6 277.9 176.9 Q275.6 171.2 273.7 163.8 Q271.8 156.3 270.6 146.6 Q269.3 136.9 270 126.5 Q270.7 116.2 271.8 106.7 Q272.9 97.3 274.6 88.6 Q276.4 79.9 279.3 78.5 Q282.3 77 285 73.5 Q287.8 70 290.6 72.9 Q293.5 75.8 295.7 83 Q297.9 90.1 299.2 99.3 Q300.5 108.5 301.1 118.4 Q301.8 128.3 301.8 138.9" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="272" y="234" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="13.5" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1.5 272 234)"><tspan x="272" dy="0">inside a proof,</tspan><tspan x="272" dy="16.9">everything costs 0</tspan></text>
+  <text x="570" y="66" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="22" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="570" dy="0">ω</tspan></text>
+  <text x="510" y="186" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="22" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="510" dy="0">0</tspan></text>
+  <text x="630" y="186" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="22" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="630" dy="0">1</tspan></text>
+  <path d="M564.7 75.8 C550.1 101.7 532.9 138.2 522 163.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M563.1 75.2 C550.2 102.5 533 138.8 522.7 164.6" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M583.4 76 C597.1 103.1 616.2 138.8 629 163.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M585 75.4 C598.8 102.8 617.4 139.8 629.5 163" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M532.6 179.7 C557.4 181.1 594.6 180.5 619 179.3" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+  <path d="M570.6 175 C574.3 177.5 578.9 182.3 581 185" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M581.3 174.1 C577.5 177.9 573 182.4 570.9 185.6" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="486" y="236" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 486 236)"><tspan x="486" dy="0">0 and 1 don't fit</tspan><tspan x="486" dy="17.5">inside each other</tspan></text>
 </svg>

@@ -1,60 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 242" role="img" aria-labelledby="title desc">
-  <title id="title">An equality proof as a continuous path from the interval I into a type A</title>
-  <desc id="desc">Top shows the abstract interval I with endpoints 0 and 1. Bottom shows a path p mapping 0 to a and 1 to b inside type A, alongside refl (i => a) as a constant path that stays on point a.</desc>
-  <defs>
-    <marker id="arr-s7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-t7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="234" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left panel: Path p -->
-  <rect x="22" y="20" width="430" height="202" rx="9" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
-  <text x="237" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">p : Path(_ =&gt; A, a, b)</text>
-
-  <!-- Interval I -->
-  <text x="58" y="81" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#264b68">I :</text>
-  <line x1="100" y1="77" x2="390" y2="77" stroke="#36668a" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="100" cy="77" r="6" fill="#eef5fa" stroke="#36668a" stroke-width="2"/>
-  <circle cx="390" cy="77" r="6" fill="#eef5fa" stroke="#36668a" stroke-width="2"/>
-  <circle cx="245" cy="77" r="4.5" fill="#c25533"/>
-  <text x="100" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">0</text>
-  <text x="245" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#9c3f21">i</text>
-  <text x="390" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">1</text>
-
-  <!-- Mapping arrows down -->
-  <line x1="100" y1="88" x2="100" y2="146" stroke="#36668a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-s7a)"/>
-  <line x1="245" y1="88" x2="245" y2="132" stroke="#c25533" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-t7a)"/>
-  <line x1="390" y1="88" x2="390" y2="146" stroke="#36668a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-s7a)"/>
-
-  <!-- Space A -->
-  <rect x="44" y="128" width="386" height="80" rx="18" fill="#eef5fa" stroke="#9ab8cf" stroke-width="1.4"/>
-  <text x="64" y="148" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#264b68">Type A</text>
-  <path d="M 100 162 C 175 136, 300 186, 390 162" fill="none" stroke="#c25533" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="100" cy="162" r="6" fill="#2c593e"/>
-  <circle cx="245" cy="160" r="5" fill="#c25533"/>
-  <circle cx="390" cy="162" r="6" fill="#2c593e"/>
-  <text x="100" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">p @ 0 = a</text>
-  <text x="245" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">p @ i</text>
-  <text x="390" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">p @ 1 = b</text>
-
-  <!-- Right panel: refl -->
-  <rect x="468" y="20" width="230" height="202" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="583" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">refl = &lt;i&gt; a</text>
-  <text x="583" y="64" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2c593e">The constant path</text>
-
-  <rect x="492" y="84" width="182" height="82" rx="14" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.3"/>
-  <line x1="522" y1="126" x2="644" y2="126" stroke="#3f7856" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="522" cy="126" r="6" fill="#3f7856"/>
-  <circle cx="644" cy="126" r="6" fill="#3f7856"/>
-  <text x="522" y="149" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">a</text>
-  <text x="583" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">ignores i</text>
-  <text x="644" y="149" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">a</text>
-
-  <text x="583" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">(&lt;i&gt; a) @ 0 = a</text>
-  <text x="583" y="207" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">(&lt;i&gt; a) @ 1 = a</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch07-interval-path-title ch07-interval-path-desc">
+  <title id="ch07-interval-path-title">A path is a function out of the interval</title>
+  <desc id="ch07-interval-path-desc">Left: the interval I drawn as a short segment from 0 to 1 with a point i on it. An arrow labelled p maps it onto a curve inside a blob labelled A, starting at a when i is 0 and ending at b when i is 1. Right: refl, the constant path, drawn as a single dot at a that never moves.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <path d="M39.2 210.3 C84.9 207.5 148.1 205.5 189.2 207" fill="none" stroke="#27231e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41.1 209.6 C85.6 207.1 147.6 206 189.8 206.1" fill="none" stroke="#27231e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <circle cx="39.7" cy="210.2" r="3.6" fill="#27231e"/>
+  <circle cx="189.8" cy="205.8" r="3.6" fill="#27231e"/>
+  <text x="34" y="236" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="34" dy="0">0</tspan></text>
+  <text x="186" y="232" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="186" dy="0">1</tspan></text>
+  <circle cx="125.9" cy="208.3" r="3" fill="#b4402a"/>
+  <text x="120" y="192" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="120" dy="0">i</tspan></text>
+  <text x="100" y="274" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="100" dy="0">I</tspan></text>
+  <path d="M149.1 179.9 Q209 119.6 261.5 112.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261.5 112.3 C260.1 113.2 256.9 114.8 254.9 116.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262.5 112.3 C258.8 111.1 254.8 110 252.6 109.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="176" y="124" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.3 176 124)"><tspan x="176" dy="0">p</tspan></text>
+  <path d="M504.4 98.1 Q503.7 131.4 505.9 148.9 Q508.2 166.4 494.7 180.3 Q481.2 194.3 463.5 204.1 Q445.8 214 425.4 220.2 Q405 226.4 383.4 224.2 Q361.7 222 344.1 212.7 Q326.6 203.4 312 192.5 Q297.5 181.5 284.5 168.1 Q271.5 154.7 269.7 137.6 Q267.9 120.5 274.1 104.1 Q280.2 87.7 295.2 75.7 Q310.3 63.7 326.4 52.6 Q342.6 41.5 364 40.1 Q385.4 38.8 407.5 37.4 Q429.6 36 448.4 45.4 Q467.2 54.8 480.6 68.2 Q494 81.7 504.4 97.1" fill="none" stroke="#6f665b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M344 211.7 Q307 194.8 296.3 180.3 Q285.7 165.7 276.8 149.8 Q268 133.9 270.6 116.2 Q273.1 98.5 284.1 82.7 Q295.1 67 315.4 59.2 Q335.7 51.4 355.2 42.3 Q374.6 33.3 396.8 36.8 Q419 40.3 438.4 47.9 Q457.9 55.4 476.8 65.7 Q495.6 75.9 504.2 92.8 Q512.8 109.7 513.8 128 Q514.8 146.2 504.2 162.2 Q493.5 178.2 480.3 192.7 Q467 207.2 446.6 215.9 Q426.2 224.6 403.2 224.5 Q380.3 224.4 359.6 218.3 Q339 212.2 320.4 203" fill="none" stroke="#6f665b" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="320" y="60" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="320" dy="0">A</tspan></text>
+  <path d="M311.1 170 Q338.9 100.9 379.1 135 Q419.2 169.1 469 91.5" fill="none" stroke="#b4402a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="310.2" cy="170" r="3.6" fill="#27231e"/>
+  <circle cx="470" cy="91.7" r="3.6" fill="#27231e"/>
+  <text x="280" y="196" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="280" dy="0">a = p @ 0</tspan></text>
+  <text x="440" y="78" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">b = p @ 1</tspan></text>
+  <text x="560" y="60" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="560" dy="0">refl</tspan></text>
+  <path d="M592.9 94.8 Q619.1 92.3 631.1 95.8 Q643.1 99.3 654.1 103.7 Q665.1 108.2 672.7 116 Q680.4 123.8 685 133.1 Q689.7 142.5 690.5 152.8 Q691.3 163.2 684.7 172.2 Q678.2 181.1 669.7 188.7 Q661.2 196.3 649.2 199.4 Q637.2 202.5 625 203.9 Q612.7 205.4 600.1 203.5 Q587.5 201.6 577 195.3 Q566.6 189.1 562.4 179.4 Q558.2 169.7 555.9 160.3 Q553.5 150.9 553.6 140.9 Q553.8 131 559.2 121.5 Q564.6 112.1 575.3 106.3 Q586 100.4 598 96.6" fill="none" stroke="#6f665b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M602.2 96.6 Q628.1 91.8 641 95 Q653.9 98.1 664 105.2 Q674.1 112.3 679.4 121.8 Q684.8 131.3 686.3 141.4 Q687.8 151.4 685.4 161.3 Q682.9 171.1 675.2 178.9 Q667.4 186.7 658.5 194.2 Q649.6 201.6 636.9 205.2 Q624.3 208.8 611.2 206.5 Q598 204.3 586.7 199 Q575.3 193.7 567.2 185.7 Q559 177.6 554.2 167.8 Q549.4 158.1 552.4 148 Q555.3 137.9 558 127.7 Q560.6 117.5 570.8 110.9 Q581 104.3 592.5 99.3 Q603.9 94.3 617.2 93.5" fill="none" stroke="#6f665b" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <circle cx="619.7" cy="149.7" r="4.2" fill="#b4402a"/>
+  <text x="632" y="146" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="632" dy="0">a</tspan></text>
+  <text x="560" y="240" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 560 240)"><tspan x="560" dy="0">&lt;i&gt; a</tspan><tspan x="560" dy="17.5">never moves</tspan></text>
 </svg>

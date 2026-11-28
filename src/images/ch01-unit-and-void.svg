@@ -1,39 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" role="img" aria-labelledby="title desc">
-  <title id="title">The Unit type has one value and the Void type has zero values</title>
-  <desc id="desc">Left side depicts Unit () as a box with one single value inside representing trivial truth. Right side depicts Void as a sealed box with zero values and an empty match checklist that is already exhaustively complete.</desc>
-
-  <rect x="4" y="4" width="712" height="242" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: Unit () -->
-  <rect x="28" y="24" width="316" height="202" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="186" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Unit: ()  —  1 inhabitant</text>
-  <text x="186" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#3f7856">Always trivially true (⊤)</text>
-
-  <!-- Box with one pebble -->
-  <rect x="116" y="88" width="140" height="72" rx="10" fill="#fffdf8" stroke="#3f7856" stroke-width="1.6"/>
-  <circle cx="186" cy="124" r="22" fill="#d7e8dd" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="186" y="129" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="bold" fill="#24201b">()</text>
-
-  <text x="186" y="185" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#24201b">You can always make one for free.</text>
-  <text x="186" y="204" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#6b6257">Receiving () tells you nothing new.</text>
-
-  <!-- Right: Void -->
-  <rect x="376" y="24" width="316" height="202" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
-  <text x="534" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Void: enum Void {}  —  0 inhabitants</text>
-  <text x="534" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#9c3f21">Contradiction / falsehood (⊥)</text>
-
-  <!-- Empty box -->
-  <rect x="398" y="88" width="122" height="72" rx="10" fill="#fffdf8" stroke="#c25533" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <text x="459" y="120" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#9c3f21">(nothing</text>
-  <text x="459" y="137" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#9c3f21">lives here)</text>
-
-  <!-- Empty match checklist -->
-  <rect x="538" y="88" width="132" height="72" rx="8" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
-  <text x="604" y="109" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#24201b">match x {}</text>
-  <line x1="552" y1="118" x2="656" y2="118" stroke="#dfd6c5" stroke-width="1"/>
-  <text x="604" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#3f7856">0 arms to check</text>
-  <text x="604" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#3f7856">✓ Exhaustive!</text>
-
-  <text x="534" y="185" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#24201b">If someone hands you a Void,</text>
-  <text x="534" y="204" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#6b6257">you can return any type T you like.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-labelledby="ch01-unit-and-void-title ch01-unit-and-void-desc">
+  <title id="ch01-unit-and-void-title">Unit has one value, Void has none</title>
+  <desc id="ch01-unit-and-void-desc">Left: a circle around a single dot labelled (), the only value of unit. Right: an empty dashed circle labelled Void with the note nothing in here, and below it match v with no arms, marked done.</desc>
+  
+  <rect width="640" height="260" fill="#fbf7ee"/>
+  <text x="60" y="40" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="18" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="60" dy="0">()</tspan></text>
+  <path d="M166.1 56 Q186.6 68 196.6 73.8 Q206.5 79.6 211.7 88.7 Q216.9 97.7 217.9 107.6 Q218.8 117.5 214.9 126.9 Q211 136.2 204.9 145.1 Q198.7 154 188 159.7 Q177.2 165.4 164.5 166.9 Q151.9 168.4 139.7 166 Q127.6 163.6 115.5 160.1 Q103.5 156.6 94.5 148.9 Q85.5 141.2 81.7 131 Q77.9 120.9 78.4 110.4 Q78.8 100 83.9 90.4 Q88.9 80.7 99.7 75.1 Q110.4 69.5 120.8 64.6 Q131.2 59.7 143.6 56.5 Q156 53.4 167.9 57.5" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183.9 64.5 Q205.8 75 209.6 84.8 Q213.4 94.5 215.1 104 Q216.9 113.5 215.1 123.1 Q213.3 132.8 208.7 142.5 Q204.1 152.3 193.3 158.2 Q182.4 164.1 169.8 166.1 Q157.2 168.2 144.3 168.3 Q131.3 168.4 120.2 163.3 Q109 158.1 100.6 150.6 Q92.2 143.1 88.4 133.7 Q84.7 124.3 80.8 114.4 Q76.9 104.4 83 95.3 Q89.2 86.1 97.7 79.2 Q106.2 72.3 115.7 65.8 Q125.1 59.3 137.5 56.3 Q149.9 53.2 162.5 55.8 Q175.1 58.4 185.6 64.1" fill="none" stroke="#27231e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <circle cx="146.1" cy="114.2" r="4.4" fill="#27231e"/>
+  <text x="158" y="104" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="158" dy="0">()</tspan></text>
+  <text x="60" y="206" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 60 206)"><tspan x="60" dy="0">one value. free to make,</tspan><tspan x="60" dy="17.5">so it tells you nothing</tspan></text>
+  <text x="380" y="40" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="18" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="380" dy="0">Void</tspan></text>
+  <path d="M495.5 163.9 Q471.1 171 458.1 169.3 Q445.1 167.7 434.6 161.5 Q424.2 155.3 416.8 147.1 Q409.5 139 404.4 129.7 Q399.4 120.5 402.2 110.7 Q405.1 100.9 406.4 90.5 Q407.6 80.1 418.1 73.9 Q428.6 67.7 439.8 63.8 Q451 59.8 463.1 58.4 Q475.2 57 488 58.1 Q500.7 59.3 510.7 65.7 Q520.8 72.1 527.9 80.5 Q535 89 539.3 98.8 Q543.5 108.6 539.8 118.5 Q536.1 128.5 529.2 136.4 Q522.2 144.4 514.8 152.6 Q507.4 160.7 495.4 164.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="436" y="108" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(4 436 108)"><tspan x="436" dy="0">nothing</tspan><tspan x="436" dy="18.8">in here</tspan></text>
+  <text x="390" y="204" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="390" dy="0">match v {}</tspan></text>
+  <text x="392" y="238" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 392 238)"><tspan x="392" dy="0">zero arms covers every case</tspan></text>
 </svg>

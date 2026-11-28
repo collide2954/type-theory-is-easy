@@ -1,60 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" role="img" aria-labelledby="title desc">
-  <title id="title">Ordinary tuple versus dependent Sigma pair</title>
-  <desc id="desc">Left side shows an ordinary Rust tuple (usize, Vec of u8) where the two slots are walled off from each other so an invalid index 999 fits next to a 2-byte vector. Right side shows a dependent Sigma pair where slot .0 passes its value into the type label of slot .1.</desc>
-  <defs>
-    <marker id="arr-g4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="278" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: Ordinary Tuple -->
-  <rect x="24" y="24" width="318" height="238" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
-  <text x="183" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Ordinary tuple: (A, B)</text>
-  <text x="183" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#36668a">Two slots that cannot see each other</text>
-
-  <!-- Tuple box -->
-  <rect x="42" y="88" width="132" height="106" rx="7" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
-  <text x="108" y="109" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">slot .0 : usize</text>
-  <line x1="56" y1="118" x2="160" y2="118" stroke="#dfd6c5" stroke-width="1"/>
-  <text x="108" y="152" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#c25533">999</text>
-  <text x="108" y="177" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">any usize</text>
-
-  <!-- Solid wall between slots -->
-  <line x1="183" y1="90" x2="183" y2="192" stroke="#c25533" stroke-width="2.2" stroke-dasharray="4 3"/>
-
-  <rect x="192" y="88" width="132" height="106" rx="7" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
-  <text x="258" y="109" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">slot .1 : Vec&lt;u8&gt;</text>
-  <line x1="206" y1="118" x2="310" y2="118" stroke="#dfd6c5" stroke-width="1"/>
-  <text x="258" y="152" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#24201b">[10, 20]</text>
-  <text x="258" y="177" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">length is 2</text>
-
-  <rect x="52" y="210" width="262" height="36" rx="6" fill="#fbeae3" stroke="#e3a895" stroke-width="1.2"/>
-  <text x="183" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#9c3f21">Compiles fine — crashes on index</text>
-
-  <!-- Right: Dependent Pair -->
-  <rect x="366" y="24" width="330" height="238" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="531" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#24201b">Dependent pair: Sigma(x: A, B(x))</text>
-  <text x="531" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#3f7856">Slot .0's value names slot .1's type</text>
-
-  <!-- Slot 0 -->
-  <rect x="384" y="102" width="126" height="92" rx="7" fill="#fffdf8" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="447" y="123" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#3f7856">slot .0 (n: Nat)</text>
-  <line x1="398" y1="132" x2="496" y2="132" stroke="#dfd6c5" stroke-width="1"/>
-  <text x="447" y="164" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#24201b">n = 3</text>
-
-  <!-- Dependency bridge arrow from n = 3 into B(n) -->
-  <path d="M 447 100 C 447 78, 608 78, 608 98" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g4a)"/>
-  <rect x="492" y="75" width="76" height="19" rx="9" fill="#edf7f0" stroke="#8ab89c" stroke-width="1"/>
-  <text x="530" y="88" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#2c593e">feeds n = 3</text>
-
-  <!-- Slot 1 -->
-  <rect x="536" y="102" width="142" height="92" rx="7" fill="#fffdf8" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="607" y="123" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#3f7856">slot .1 : [u8; 3]</text>
-  <line x1="550" y1="132" x2="664" y2="132" stroke="#dfd6c5" stroke-width="1"/>
-  <text x="607" y="164" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#24201b">[7, 8, 9]</text>
-
-  <rect x="394" y="210" width="274" height="36" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
-  <text x="531" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#2c593e">Mismatch is a compile-time type error</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch04-tuple-vs-sigma-title ch04-tuple-vs-sigma-desc">
+  <title id="ch04-tuple-vs-sigma-title">A tuple walls its fields apart, a dependent pair does not</title>
+  <desc id="ch04-tuple-vs-sigma-desc">Left: the tuple (usize, Vec&lt;u8&gt;) holding 999 next to a two-element vector, with a thick wall between the slots and the note compiles, still wrong. Right: a dependent pair where the 3 in slot .0 is drawn flowing into the type [u8; 3] of slot .1.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <text x="30" y="40" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">(usize, Vec&lt;u8&gt;)</tspan></text>
+  <path d="M39.6 80.5 C66.9 81.4 106.3 80.9 132.5 79.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 79 C67.2 77.7 106.5 79.3 131.9 79.1" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M130.4 77.6 C130.7 95.4 130 120.7 130.8 138.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M129.9 78.8 C129.9 95.7 130.3 121 129.8 138.1" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M132.3 135.3 C104.3 137.2 63.9 136.4 37.4 135.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134.2 135.8 C104.6 137 63.7 137 35.5 135" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M39.6 139.6 C40.3 121 40.4 95.4 39.8 77.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40.2 139.9 C39.7 120.8 40.1 95.3 39.3 78.6" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M146.6 81.2 C193.9 80.4 258.3 81.7 302.5 80.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146.8 79.5 C192.5 84 257.8 81.5 302.6 81.3" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M300.1 76.3 C299.5 95.6 299.9 122 300.8 139.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300.2 135.5 C254.4 137.7 192.7 136.7 149.2 134.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300.6 135.9 C254.4 137.1 191.9 137.7 149 136.4" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M149.2 139.2 C150 120.1 150 94.2 150.9 76.6" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150.4 139.1 C149.1 120.6 149.2 94.2 150.2 76.2" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M140.5 71.9 C139.2 93.6 139.2 125.9 139.3 145.1" fill="none" stroke="#27231e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M139.6 72.1 C137.9 94.4 139.7 125.7 139.5 145.9" fill="none" stroke="#27231e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="66" y="114" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="66" dy="0">999</tspan></text>
+  <text x="164" y="114" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="164" dy="0">vec![10, 20]</tspan></text>
+  <text x="56" y="190" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="16" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 56 190)"><tspan x="56" dy="0">compiles.</tspan><tspan x="56" dy="20">still wrong.</tspan></text>
+  <text x="176" y="178" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1 176 178)"><tspan x="176" dy="0">slot .1 can't see</tspan><tspan x="176" dy="17.5">slot .0</tspan></text>
+  <path d="M356.4 29.4 C353.1 103.5 353.5 210.3 352.6 281.7" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+  <text x="392" y="40" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="392" dy="0">Sigma(1 n: usize, [u8; n])</tspan></text>
+  <path d="M397 79.8 C419.8 80.4 449.8 79.5 470.2 80.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M397.5 79.8 C420 81 449.7 81.6 470.8 79.2" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M470.3 78.2 C471.1 96.2 470.3 121.1 469.5 138.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M470.6 78.1 C471.8 96.7 471.5 121.5 470.4 139.4" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M472.1 136.9 C448.3 136.6 416.8 136.5 397.3 135.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400.3 138.4 C399.3 120.4 400.4 95.3 399.3 77.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M497.9 80.5 C549.5 81 624.8 81.5 672 79.6" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M496.3 79.9 C550.3 78.2 623.6 78.9 673.3 81.1" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M670.2 76.8 C668.7 95 669.6 120 670.4 138" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M670.7 76 C671 94.3 670.7 121.1 670.7 137" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M671.4 136.7 C620.1 136.7 546.6 137.7 496.8 136.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M674.1 137 C619.5 139.7 548.1 137.4 498.6 136.2" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M500.7 138.3 C501.7 118.8 501.2 92.6 499.7 76.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500.7 137.4 C501.3 119 500.4 93 500.1 76.8" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="428" y="114" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="18" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="428" dy="0">3</tspan></text>
+  <text x="514" y="114" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="514" dy="0">[7, 8, 9]</tspan></text>
+  <text x="536" y="172" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="536" dy="0">[u8; 3]</tspan></text>
+  <path d="M440.9 140.9 Q470 185.7 528.3 171.8" fill="none" stroke="#2e5f8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M528.3 172.1 C525.8 173.3 522.2 176.3 520.1 178.3" fill="none" stroke="#2e5f8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M528.1 171.8 C525.7 171.8 522 171.2 520.1 169.8" fill="none" stroke="#2e5f8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M581 159.5 Q583.5 150.5 581.2 141.1" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M581.5 140.1 C583.8 142.3 586 145 588.1 147" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M581.5 140.3 C581.5 142.5 580.1 146.5 579.1 149.2" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="410" y="240" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 410 240)"><tspan x="410" dy="0">the value in .0 names</tspan><tspan x="410" dy="18.8">the type of .1</tspan></text>
 </svg>

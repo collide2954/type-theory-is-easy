@@ -1,51 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
-  <title id="title">Double negation works one way, not both</title>
-  <desc id="desc">Top lane shows double_neg feeding a value of A into a function A to Void to produce Void. Bottom lane shows why the reverse direction fails: knowing A cannot be refuted gives you no concrete A to hand back.</desc>
-  <defs>
-    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="252" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Top lane: A -> ((A -> Void) -> Void) -->
-  <rect x="24" y="22" width="672" height="102" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.5"/>
-  <text x="42" y="44" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f7856">✓  A  implies  ¬¬A   (easy: just call the function)</text>
-
-  <rect x="42" y="58" width="110" height="44" rx="7" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
-  <text x="97" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#24201b">a : A</text>
-
-  <path d="M 156 80 L 242 80" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-s)"/>
-
-  <rect x="250" y="54" width="218" height="52" rx="8" fill="#fffdf8" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="359" y="76" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#24201b">not_a(a)</text>
-  <text x="359" y="95" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">FnOnce(A) -&gt; Void</text>
-
-  <path d="M 472 80 L 558 80" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-s)"/>
-
-  <rect x="566" y="58" width="110" height="44" rx="7" fill="#fbeae3" stroke="#c25533" stroke-width="1.4"/>
-  <text x="621" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#9c3f21">Void</text>
-
-  <!-- Bottom lane: ((A -> Void) -> Void) -> A -->
-  <rect x="24" y="138" width="672" height="100" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.5"/>
-  <text x="42" y="160" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9c3f21">✗  ¬¬A  implies  A   (stuck: where does an A come from?)</text>
-
-  <rect x="42" y="174" width="210" height="46" rx="7" fill="#fffdf8" stroke="#c25533" stroke-width="1.4"/>
-  <text x="147" y="194" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#24201b">not_not_a</text>
-  <text x="147" y="211" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#6b6257">((A -&gt; Void) -&gt; Void)</text>
-
-  <path d="M 256 197 L 320 197" fill="none" stroke="#c25533" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-r)"/>
-
-  <rect x="328" y="174" width="192" height="46" rx="8" fill="#fffdf8" stroke="#c25533" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <text x="424" y="194" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#c25533">? ? ?</text>
-  <text x="424" y="211" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">only produces Void, never A</text>
-
-  <path d="M 524 197 L 558 197" fill="none" stroke="#c25533" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-r)"/>
-
-  <rect x="566" y="174" width="110" height="46" rx="7" fill="#fffdf8" stroke="#36668a" stroke-width="1.4"/>
-  <text x="621" y="201" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#24201b">? : A</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" role="img" aria-labelledby="ch01-double-negation-title ch01-double-negation-desc">
+  <title id="ch01-double-negation-title">Double negation goes one way only</title>
+  <desc id="ch01-double-negation-desc">Top: a value a of type A goes into not_a and comes out as Void, which works. Bottom: starting from a function of type (A to Void) to Void there is no road back to a value of A; the arrow ends in a red question mark.</desc>
+  
+  <rect width="700" height="270" fill="#fbf7ee"/>
+  <text x="40" y="66" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">a : A</tspan></text>
+  <path d="M112.7 58.8 Q160.5 50.8 204.6 59.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M204.4 59.7 C201.7 60.3 197.5 61.3 195 61.6" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203.7 60.2 C201.6 58.7 198.4 56.8 196.1 54.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M209.6 36.6 C253.3 37.9 312.9 38.1 352.7 38.6" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M209.2 38.3 C253.3 36.3 312.7 37 354.5 36.7" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M349.9 36.7 C349.3 48.8 349.2 67.3 350.3 79.3" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M349.6 36.6 C350.2 49.8 349.4 67.4 350.3 78.7" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M353.2 75 C311.2 73 248.4 73.5 208.8 75.3" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M353.7 77 C311.2 76.3 250.2 75.8 207 76.1" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M211.3 79.8 C213 66.5 212.5 49 212.1 37.1" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="226" y="62" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="226" dy="0">not_a(a)</tspan></text>
+  <path d="M358.8 58.1 Q404 50.3 446.5 58.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M446.1 58.1 C442.8 58.8 439.1 60.4 435.7 60.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M445.9 58.2 C444.1 56.6 440.6 53.7 438.5 52.6" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="456" y="64" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="456" dy="0">Void</tspan></text>
+  <text x="530" y="58" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 530 58)"><tspan x="530" dy="0">fine. we built it</tspan></text>
+  <path d="M41.4 118.6 C225 119.7 487.2 117 660.7 116.9" fill="none" stroke="#6f665b" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
+  <text x="40" y="182" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">(A -&gt; Void) -&gt; Void</tspan></text>
+  <path d="M253.7 175.5 Q319.8 159.9 382.9 178.3" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+  <path d="M381.7 178.1 C379.2 178.4 375.9 179.1 373.2 179.8" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M382.2 177.5 C379.8 176.2 377 173.7 375.5 171.2" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="398" y="194" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="40" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1 398 194)"><tspan x="398" dy="0">?</tspan></text>
+  <text x="440" y="184" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">a : A</tspan></text>
+  <path d="M435.7 177 C455 177.6 482.7 178.3 500.2 177.7" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M439.1 180 C457 180.2 481.9 177.8 498 177" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="236" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1.5 320 236)"><tspan x="320" dy="0">nothing to build an A from</tspan></text>
 </svg>

@@ -1,43 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 218" role="img" aria-labelledby="title desc">
-  <title id="title">Integrating an Apollo-extracted Rust module into a standard Cargo project</title>
-  <desc id="desc">Left shows a verified Apollo file math.ap built with apollo build into src/verified.rs. Middle shows a standard Rust Cargo project importing verified::sum_upair from main.rs. Right shows cargo test and cargo clippy succeeding with zero warnings and zero unsafe code.</desc>
-  <defs>
-    <marker id="arr-cg10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="210" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: apollo CLI -->
-  <rect x="24" y="34" width="196" height="148" rx="10" fill="#ffffff" stroke="#36668a" stroke-width="1.6"/>
-  <rect x="24" y="34" width="196" height="28" rx="10" fill="#eef5fa" stroke="#36668a" stroke-width="1.2"/>
-  <text x="122" y="52" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">1. Build with Apollo</text>
-  <text x="36" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">apollo build</text>
-  <text x="36" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">  specs/hits.ap</text>
-  <text x="36" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#c25533">  &gt; src/verified.rs</text>
-  <text x="122" y="162" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#6b6257">or copy from Playground</text>
-
-  <line x1="224" y1="108" x2="254" y2="108" stroke="#c25533" stroke-width="2.4" marker-end="url(#arr-cg10)"/>
-
-  <!-- Middle: Cargo crate -->
-  <rect x="260" y="34" width="218" height="148" rx="10" fill="#ffffff" stroke="#b87d1e" stroke-width="1.6"/>
-  <rect x="260" y="34" width="218" height="28" rx="10" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.2"/>
-  <text x="369" y="52" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7d5310">2. Call from Rust</text>
-  <text x="272" y="84" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">mod verified;</text>
-  <text x="272" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">use verified::UPair;</text>
-  <text x="272" y="128" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">let p = UPair::Pair(3, 4);</text>
-  <text x="272" y="146" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">assert_eq!(sum_upair(p), 7);</text>
-  <text x="369" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="#6b6257">works in std, no_std, or WASM</text>
-
-  <line x1="482" y1="108" x2="512" y2="108" stroke="#c25533" stroke-width="2.4" marker-end="url(#arr-cg10)"/>
-
-  <!-- Right: Shipped binary -->
-  <rect x="518" y="34" width="178" height="148" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.8"/>
-  <text x="607" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#2c593e">3. Ship Sound Code</text>
-  <text x="607" y="94" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">cargo test</text>
-  <text x="607" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">rustc -D warnings</text>
-  <line x1="538" y1="130" x2="676" y2="130" stroke="#b9d6c2" stroke-width="1"/>
-  <text x="607" y="152" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#2c593e">Zero runtime overhead.</text>
-  <text x="607" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#2c593e">Zero unsafe blocks.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="ch10-cargo-integration-title ch10-cargo-integration-desc">
+  <title id="ch10-cargo-integration-title">Dropping extracted code into a Cargo workspace</title>
+  <desc id="ch10-cargo-integration-desc">specs/hits.ap goes through apollo check and apollo build into my-verified-core/src/lib.rs, a small no_std crate. The application crate depends on it by path and calls sum_upair(swapped_pair(3, 4)), which returns 7.</desc>
+  
+  <rect width="720" height="280" fill="#fbf7ee"/>
+  <text x="30" y="60" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">specs/hits.ap</tspan></text>
+  <path d="M166.5 53 Q200.4 43 236.1 54" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M235.6 54 C233.4 54.8 229.2 55.3 226.3 55.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M235.8 53.6 C234.6 52 231.1 49.3 229.4 47.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="170" y="32" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="13" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(0.6 170 32)"><tspan x="170" dy="0">apollo build</tspan></text>
+  <path d="M242.6 30.1 C304.7 27.7 394.9 30 454.1 30.4" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M241.9 30.2 C305.6 30.5 395 30.5 455.6 29.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M453.6 27.7 C453 44.5 452.5 69.8 454.6 87" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M455.1 87.2 C390.9 87.4 301.7 87.6 241.6 85.9" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M457 86.3 C392.1 88.5 301.8 88.1 239.4 86.2" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M244 89.8 C245.1 71.7 244.8 45.2 244 28.2" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244.5 90.1 C245.6 71.5 245.5 46 244.4 28.4" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="256" y="54" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="256" dy="0">my-verified-core/</tspan></text>
+  <text x="270" y="76" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="270" dy="0">src/lib.rs</tspan></text>
+  <text x="474" y="52" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 474 52)"><tspan x="474" dy="0">no_std, no unsafe,</tspan><tspan x="474" dy="17.5">left as generated</tspan></text>
+  <path d="M350 93.4 Q351.9 128.9 345.9 160.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 159.7 C345.3 157.9 344.1 153.7 343.6 151.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346.2 159.8 C347.4 158.3 349.8 155.9 351 153.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="366" y="132" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="13" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-0.3 366 132)"><tspan x="366" dy="0">path dependency</tspan></text>
+  <path d="M242.4 165.1 C318.7 166.7 424 167.8 495.2 166.1" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240.1 165.8 C317.1 165.4 425.3 166.3 494.8 166.5" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M494.2 161.9 C493.5 181.2 494.3 208 493.8 225.5" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M493.8 162.1 C492.3 180.8 493.7 207.6 494.6 224.7" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M496.9 220.9 C418.6 223.2 312.2 224 239.6 221" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M495.5 220.8 C419.6 219.7 311.2 219.7 241 222.1" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M244 223.5 C244.5 206.5 243.7 182.1 243.6 165.8" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M243.6 224.7 C242.6 205.7 242.3 182 244.3 164.8" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="256" y="190" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="256" dy="0">app/src/main.rs</tspan></text>
+  <text x="256" y="212" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="256" dy="0">sum_upair(swapped_pair(3, 4))</tspan></text>
+  <text x="510" y="206" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="18" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 510 206)"><tspan x="510" dy="0">== 7</tspan></text>
 </svg>

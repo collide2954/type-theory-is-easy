@@ -1,55 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" role="img" aria-labelledby="title desc">
-  <title id="title">Congruence (ap) and function extensionality (funext) as one-line path operations</title>
-  <desc id="desc">Left panel shows ap applying a function f point-by-point along a path p to produce a path from f(a) to f(b). Right panel shows funext transposing a grid indexed by x and i so pointwise paths h(x) @ i become a single path of functions.</desc>
-  <defs>
-    <marker id="arr-s7b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-g7b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="240" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left panel: ap -->
-  <rect x="22" y="20" width="328" height="208" rx="9" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
-  <text x="186" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">ap = &lt;i&gt; f(p @ i)</text>
-  <text x="186" y="63" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Apply f to every point along p</text>
-
-  <rect x="44" y="78" width="284" height="44" rx="10" fill="#eef5fa" stroke="#9ab8cf" stroke-width="1.2"/>
-  <line x1="90" y1="100" x2="282" y2="100" stroke="#36668a" stroke-width="2.6"/>
-  <circle cx="90" cy="100" r="5" fill="#36668a"/>
-  <circle cx="186" cy="100" r="4.5" fill="#c25533"/>
-  <circle cx="282" cy="100" r="5" fill="#36668a"/>
-  <text x="64" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">a</text>
-  <text x="186" y="92" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#9c3f21">p @ i</text>
-  <text x="304" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">b</text>
-
-  <line x1="186" y1="126" x2="186" y2="152" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-s7b)"/>
-  <text x="200" y="143" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">f</text>
-
-  <rect x="44" y="158" width="284" height="52" rx="10" fill="#edf7f0" stroke="#8ab89c" stroke-width="1.2"/>
-  <line x1="90" y1="182" x2="282" y2="182" stroke="#3f7856" stroke-width="2.6"/>
-  <circle cx="90" cy="182" r="5" fill="#3f7856"/>
-  <circle cx="186" cy="182" r="4.5" fill="#c25533"/>
-  <circle cx="282" cy="182" r="5" fill="#3f7856"/>
-  <text x="90" y="201" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">f(a)</text>
-  <text x="186" y="174" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#9c3f21">f(p @ i)</text>
-  <text x="282" y="201" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">f(b)</text>
-
-  <!-- Right panel: funext -->
-  <rect x="370" y="20" width="328" height="208" rx="9" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.6"/>
-  <text x="534" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">funext = &lt;i&gt; |x| h(x) @ i</text>
-  <text x="534" y="63" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#7d5310">Just flip the order of x and i!</text>
-
-  <rect x="394" y="80" width="280" height="52" rx="7" fill="#fffdf8" stroke="#d9c698" stroke-width="1.2"/>
-  <text x="534" y="101" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">Input h : (x: A) -&gt; Path(B, f(x), g(x))</text>
-  <text x="534" y="121" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Pick x first, then walk along i</text>
-
-  <line x1="534" y1="136" x2="534" y2="156" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g7b)"/>
-
-  <rect x="394" y="160" width="280" height="54" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.3"/>
-  <text x="534" y="181" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">Output : Path((A -&gt; B), f, g)</text>
-  <text x="534" y="201" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2c593e">Walk along i first, then apply to x</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch07-ap-and-funext-title ch07-ap-and-funext-desc">
+  <title id="ch07-ap-and-funext-title">ap pushes a path through f, funext swaps two arguments</title>
+  <desc id="ch07-ap-and-funext-desc">Left: a path p from a to b inside A, an arrow labelled f, and the matching path from f(a) to f(b) inside B, labelled &lt;i&gt; f(p @ i). Right: h(x) @ i written as x first then i, an arrow, and &lt;i&gt; |x| h(x) @ i with i first then x.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <path d="M38.3 77.4 Q62 69.2 72.7 63.1 Q83.4 57 95.5 60 Q107.7 63 117.6 68.9 Q127.5 74.7 136 82 Q144.4 89.3 150.8 98.9 Q157.2 108.5 157.6 120 Q157.9 131.5 151.9 141.5 Q145.9 151.4 137.8 159.7 Q129.7 167.9 119.3 174.2 Q108.9 180.5 96.2 181.1 Q83.6 181.7 72.4 177.1 Q61.2 172.4 51.1 166.4 Q41.1 160.3 33.4 151.4 Q25.6 142.5 23.3 131.2 Q20.9 119.8 25.1 109.1 Q29.2 98.4 35.3 88.9 Q41.4 79.4 51.9 74.2" fill="none" stroke="#6f665b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.9 119.4 Q30.7 98.8 36.4 89.6 Q42.1 80.3 52 74.9 Q61.9 69.5 72.4 64 Q83 58.4 95.4 58.9 Q107.8 59.4 118.9 64.5 Q129.9 69.7 138.6 77.7 Q147.3 85.8 152.6 96.1 Q157.8 106.4 158 117.8 Q158.1 129.2 153.9 139.9 Q149.7 150.5 140.8 158.2 Q132 165.8 121.5 170.8 Q111 175.8 99.3 179.4 Q87.6 183 75.9 179.3 Q64.2 175.6 54 169.8 Q43.7 163.9 36.2 155.2 Q28.7 146.4 24.8 135.7 Q20.8 124.9 25 114.3" fill="none" stroke="#6f665b" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M57.1 140 Q90.6 89 126.2 110" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="160" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="36" dy="0">a</tspan></text>
+  <text x="126" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="126" dy="0">b</tspan></text>
+  <text x="70" y="44" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="70" dy="0">A</tspan></text>
+  <path d="M164.2 115 Q195.6 104.8 227 115.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M228.4 115.8 C224.7 116.6 221 116.6 218 117.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M227.6 116 C225.8 114.3 223.7 112.3 221.3 109.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="186" y="96" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="186" dy="0">f</tspan></text>
+  <path d="M288.1 57.6 Q312.8 61.9 323.3 66.8 Q333.8 71.8 344.9 77.2 Q356 82.6 360.7 93.2 Q365.4 103.9 365.1 115 Q364.9 126.2 363.3 137.5 Q361.8 148.8 352.4 156.4 Q343.1 164 332.8 169.2 Q322.5 174.5 310.9 176.9 Q299.3 179.4 286.7 179 Q274.2 178.7 264.4 171.5 Q254.5 164.4 248.3 155 Q242 145.6 238.3 135.2 Q234.6 124.9 233.9 113.5 Q233.1 102.1 241.5 93.5 Q249.8 84.9 258 77.1 Q266.2 69.3 277.3 65 Q288.4 60.7 300.3 61.8" fill="none" stroke="#6f665b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M234.7 123.3 Q233.9 101 240.7 91.7 Q247.6 82.3 257.3 76.1 Q267 69.9 278 67.2 Q289 64.5 300.3 63.5 Q311.7 62.6 323.1 65.4 Q334.5 68.2 342.7 76 Q350.9 83.8 355.2 93.5 Q359.5 103.1 361.8 113.3 Q364.1 123.5 361 133.5 Q357.8 143.6 353.4 154 Q349 164.4 338.6 170.5 Q328.2 176.7 316.3 179.5 Q304.4 182.3 293 178.4 Q281.6 174.5 270.6 170.9 Q259.6 167.2 250.9 159.7 Q242.2 152.1 237.8 141.8 Q233.4 131.4 236.1 120.8" fill="none" stroke="#6f665b" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M263.9 145.2 Q299 93.8 336.9 112.3" fill="none" stroke="#b4402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="236" y="170" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="236" dy="0">f(a)</tspan></text>
+  <text x="330" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="330" dy="0">f(b)</tspan></text>
+  <text x="286" y="44" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="286" dy="0">B</tspan></text>
+  <text x="70" y="230" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="70" dy="0">&lt;i&gt; f(p @ i)</tspan></text>
+  <text x="70" y="268" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 70 268)"><tspan x="70" dy="0">that's all ap is</tspan></text>
+  <path d="M396.3 28.3 C396.3 103 393.7 210.5 391.7 282.6" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+  <text x="420" y="70" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="420" dy="0">h(x) @ i</tspan></text>
+  <text x="430" y="104" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(0.3 430 104)"><tspan x="430" dy="0">x first, then i</tspan></text>
+  <path d="M498.8 120.9 Q511.2 148.7 500.7 170.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M499.6 170.1 C500 166.7 500.2 163 500.4 159.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M499.9 170.2 C502.5 167.7 505.2 165 507.4 163.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="420" y="206" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="17" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="420" dy="0">&lt;i&gt; |x| h(x) @ i</tspan></text>
+  <text x="430" y="240" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-0.8 430 240)"><tspan x="430" dy="0">i first, then x</tspan></text>
+  <text x="520" y="280" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="16" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 520 280)"><tspan x="520" dy="0">funext. no axiom</tspan></text>
 </svg>

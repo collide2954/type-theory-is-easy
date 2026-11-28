@@ -1,42 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" role="img" aria-labelledby="title desc">
-  <title id="title">How Apollo computes universe levels for functions and structs</title>
-  <desc id="desc">Three cards showing universe rules: Option(0 A: Type 0) stays in Type 0 because its fields fit in Type 0; polymorphic id's function type lives in Type 1 because max(1, 0) equals 1; and a struct storing a Type 0 field must live in Type 1.</desc>
-
-  <rect x="4" y="4" width="712" height="254" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Card 1: Option(A) -->
-  <rect x="24" y="24" width="212" height="214" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.5"/>
-  <text x="130" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Generic Data</text>
-  <text x="130" y="67" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">lives in Type 0</text>
-  <rect x="38" y="84" width="184" height="72" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
-  <text x="48" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">enum Option(0 A: Type 0)</text>
-  <text x="48" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">  None,</text>
-  <text x="48" y="140" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">  Some(1 val: A)</text>
-  <text x="130" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Parameter A is external;</text>
-  <text x="130" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">field val: A fits in Type 0.</text>
-  <text x="130" y="222" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">✓ Option(Nat) : Type 0</text>
-
-  <!-- Card 2: Pi max rule -->
-  <rect x="254" y="24" width="212" height="214" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
-  <text x="360" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Polymorphic Pi</text>
-  <text x="360" y="67" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#264b68">max(dom, cod)</text>
-  <rect x="268" y="84" width="184" height="72" rx="6" fill="#fffdf8" stroke="#9ab6cb" stroke-width="1.2"/>
-  <text x="278" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">(0 A: Type 0,</text>
-  <text x="278" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b"> 1 x: A) -&gt; A</text>
-  <text x="278" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#36668a">max(1, 0) = 1</text>
-  <text x="360" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Type 0 lives in Type 1,</text>
-  <text x="360" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">so quantifiers step up 1.</text>
-  <text x="360" y="222" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#264b68">✓ typeof(id) : Type 1</text>
-
-  <!-- Card 3: Storing Type 0 -->
-  <rect x="484" y="24" width="212" height="214" rx="9" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.5"/>
-  <text x="590" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Storing a Type</text>
-  <text x="590" y="67" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#8a5b0d">fields ≤ struct level</text>
-  <rect x="498" y="84" width="184" height="72" rx="6" fill="#fffdf8" stroke="#dec083" stroke-width="1.2"/>
-  <text x="508" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">struct BoxedType : Type 1</text>
-  <text x="508" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">{ 0 T: Type 0 }</text>
-  <text x="508" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#c25533">Type 0 fails here!</text>
-  <text x="590" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">A Type 0 field sits in</text>
-  <text x="590" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Type 1, so bump to Type 1.</text>
-  <text x="590" y="222" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#8a5b0d">✓ BoxedType : Type 1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch05-cumulativity-rules-title ch05-cumulativity-rules-desc">
+  <title id="ch05-cumulativity-rules-title">Which floor a type lives on</title>
+  <desc id="ch05-cumulativity-rules-desc">Three cards. Option(0 A: Type 0) stays in Type 0 because its field val: A lives in Type 0. The type of the polymorphic id lives in Type 1 because max(1, 0) is 1. struct BoxedType stores a field of type Type 0, so it must be declared : Type 1.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <path d="M21.6 49.6 C85.9 51 173.4 50.4 231.3 48.4" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M228.5 46.7 C229.1 101.6 230.3 174.5 229.6 223.8" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M229.8 48.5 C233.3 101.2 232.1 174.2 228.6 224.4" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M231.1 219.3 C167.2 223.5 79.3 223 20.9 221" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M230 219.4 C169.1 220.5 80.8 221.9 20.3 220.5" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M22.4 223.1 C21.7 171 23.2 95.8 23.9 45.9" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="78" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="34" dy="0">Option(0 A: Type 0)</tspan></text>
+  <text x="38" y="128" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 38 128)"><tspan x="38" dy="0">field val: A</tspan><tspan x="38" dy="17.5">is in Type 0</tspan></text>
+  <text x="42" y="196" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="20" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 42 196)"><tspan x="42" dy="0">: Type 0</tspan></text>
+  <path d="M258.1 49.6 C318.5 47.6 406.8 49.7 465 50.7" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M257 49.2 C318.9 53.5 405.8 51.4 464.4 49.3" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M465.4 45.3 C466.1 98.8 465.5 172.2 462.9 223.9" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M464.9 47.2 C466.2 100.8 465.4 172.9 464.3 222.9" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M464.6 220.7 C403.1 218.4 315.4 219.8 255.6 219.4" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256.8 223 C260.6 170.5 259 97.4 257.1 47.4" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="268" y="78" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="12.5" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="268" dy="0">(0 A: Type 0, 1 x: A) -&gt; A</tspan></text>
+  <text x="272" y="128" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 272 128)"><tspan x="272" dy="0">max(1, 0) = 1</tspan></text>
+  <text x="276" y="196" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="20" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 276 196)"><tspan x="276" dy="0">: Type 1</tspan></text>
+  <path d="M489.7 49.3 C555.2 47.1 642.1 48 702.9 48.6" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490.6 49.8 C553.9 49.1 643.3 49.2 702.1 49.8" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M697.8 46.8 C698.2 99.3 698.1 171.8 697.1 222.2" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M698.1 44.7 C700.7 98.8 699.5 172.1 698 221.5" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M699.1 219.6 C637 220.4 546.7 220.8 487.4 220" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M698.7 218.7 C636 220.3 548 221.7 489.3 221.1" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M491.6 221 C493 169.3 492.1 95.2 491 47.7" fill="none" stroke="#27231e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="502" y="78" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="502" dy="0">struct BoxedType</tspan></text>
+  <text x="506" y="128" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 506 128)"><tspan x="506" dy="0">stores 0 T: Type 0</tspan></text>
+  <text x="510" y="196" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="20" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 510 196)"><tspan x="510" dy="0">: Type 1</tspan></text>
+  <text x="70" y="270" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(0.5 70 270)"><tspan x="70" dy="0">parameters don't push you up a floor; stored types do</tspan></text>
 </svg>

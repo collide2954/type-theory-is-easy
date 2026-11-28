@@ -1,65 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 275" role="img" aria-labelledby="title desc">
-  <title id="title">Modus tollens as plumbing and distribute as a clean move</title>
-  <desc id="desc">Top diagram wires a value of A through f to get B, then through not_b to get Void. Bottom diagram shows distribute moving a into whichever Left or Right branch runs, without needing Clone.</desc>
-  <defs>
-    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="267" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Top: Modus Tollens pipeline -->
-  <text x="36" y="34" font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#24201b">1. Modus tollens: follow the types like pipe fittings</text>
-
-  <rect x="34" y="54" width="84" height="44" rx="7" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
-  <text x="76" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#24201b">a : A</text>
-
-  <path d="M 122 76 L 166 76" fill="none" stroke="#36668a" stroke-width="2" marker-end="url(#arr-ink)"/>
-
-  <rect x="174" y="50" width="146" height="52" rx="8" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
-  <text x="247" y="72" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">a_implies_b</text>
-  <text x="247" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">A -&gt; B</text>
-
-  <path d="M 324 76 L 388 76" fill="none" stroke="#36668a" stroke-width="2" marker-end="url(#arr-ink)"/>
-  <text x="356" y="68" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#36668a">B</text>
-
-  <rect x="396" y="50" width="146" height="52" rx="8" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
-  <text x="469" y="72" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">not_b</text>
-  <text x="469" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">B -&gt; Void</text>
-
-  <path d="M 546 76 L 594 76" fill="none" stroke="#36668a" stroke-width="2" marker-end="url(#arr-ink)"/>
-
-  <rect x="602" y="54" width="84" height="44" rx="7" fill="#fbeae3" stroke="#c25533" stroke-width="1.5"/>
-  <text x="644" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#9c3f21">Void</text>
-
-  <line x1="28" y1="124" x2="692" y2="124" stroke="#e5dccb" stroke-width="1.2" stroke-dasharray="4 4"/>
-
-  <!-- Bottom: Distribute fork -->
-  <text x="36" y="152" font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#24201b">2. Distribute: one move, zero Clone bounds</text>
-
-  <rect x="34" y="182" width="142" height="50" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
-  <text x="105" y="203" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#24201b">(a, b_or_c)</text>
-  <text x="105" y="220" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#36668a">a lives in one place</text>
-
-  <path d="M 180 207 L 236 207" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g2)"/>
-
-  <polygon points="294,174 348,207 294,240 240,207" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.5"/>
-  <text x="294" y="204" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#8a5b0d">match</text>
-  <text x="294" y="218" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#8a5b0d">b_or_c</text>
-
-  <!-- Upper branch -->
-  <path d="M 342 198 C 378 182, 404 176, 446 176" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g2)"/>
-  <text x="394" y="172" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#3f7856">Left(b)</text>
-  <rect x="454" y="158" width="232" height="34" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="570" y="179" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#24201b">Either::Left((a, b))</text>
-
-  <!-- Lower branch -->
-  <path d="M 342 216 C 378 232, 404 238, 446 238" fill="none" stroke="#3f7856" stroke-width="1.8" marker-end="url(#arr-g2)"/>
-  <text x="394" y="250" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#3f7856">Right(c)</text>
-  <rect x="454" y="220" width="232" height="34" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="570" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#24201b">Either::Right((a, c))</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="ch02-curry-howard-pipes-title ch02-curry-howard-pipes-desc">
+  <title id="ch02-curry-howard-pipes-title">Wiring proofs by matching types</title>
+  <desc id="ch02-curry-howard-pipes-desc">Top: modus tollens drawn as pipe fittings. a of type A goes into a_implies_b, out comes a B, which goes into not_b, out comes Void. Bottom: distribute sends the value a down whichever arm of the match runs, Left or Right, so a is used once and needs no Clone.</desc>
+  
+  <rect width="720" height="320" fill="#fbf7ee"/>
+  <text x="26" y="34" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 26 34)"><tspan x="26" dy="0">modus tollens</tspan></text>
+  <text x="30" y="86" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">a : A</tspan></text>
+  <path d="M86 79.8 Q111.4 74.4 138.1 81.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137.9 79.5 C135.2 80 132 80.9 129.5 81.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137.6 80.3 C136 78.3 132.9 76.6 131.1 74.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M143.8 57.5 C182.9 58.8 239.2 58.8 277.6 57.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M143.8 57.5 C182.5 58.3 239.3 58.2 276.7 58.7" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M273.4 53.6 C272.9 67.5 273.3 84.6 274.7 97.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M274.3 54 C274.5 67 275 84.6 274.7 97.5" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M276.7 94.1 C238.9 93.3 181.5 93.2 146 94.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146.2 94.3 C146.2 83.2 145.9 66.7 145.5 55.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145.4 94.7 C145.1 83 146 66.8 146.6 56.2" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="158" y="81" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="158" dy="0">a_implies_b</tspan></text>
+  <path d="M279.7 77.6 Q303.4 70.9 327.1 79.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M328.4 78.3 C325.1 78.9 321.2 79.9 319 80.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M328.4 77.6 C326.5 76.6 323.5 73.7 322.4 72.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="336" y="84" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="336" dy="0">B</tspan></text>
+  <path d="M354.6 78.2 Q379.2 72.6 402.2 78.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M401.9 77.7 C399.4 78.5 395.7 79.2 393.7 79.6" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M402.3 77.5 C400.4 76 396.8 74 395.3 72.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M405.1 57.2 C434.4 59.1 474.2 58.3 500.8 57.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M406.2 57.4 C434.6 56.4 472.9 57.6 499.9 58.3" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M498.1 56.1 C498.7 68.3 498.5 83.7 497.5 95.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M498.4 55.8 C497.6 67.5 498.4 84 497.6 95.5" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M499.6 95 C470.7 95 433.2 95.5 408 93.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M410.7 95.4 C410.1 83.4 410.8 67.3 410.1 54.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M409.7 96.1 C410.7 83.5 409.8 67.3 410.3 55.6" fill="none" stroke="#27231e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <text x="424" y="81" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="13" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="424" dy="0">not_b</tspan></text>
+  <path d="M504.3 78.6 Q528.5 71.5 552.8 77.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M552.4 78.5 C549 78.5 545.1 79.4 542.5 79.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M552.2 77.9 C549.6 76.3 546.8 73.9 545.5 72.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="84" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="16" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="560" dy="0">Void</tspan></text>
+  <text x="460" y="128" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 460 128)"><tspan x="460" dy="0">only one way the</tspan><tspan x="460" dy="17.5">shapes fit together</tspan></text>
+  <path d="M28.9 161.1 C227.4 157.9 505.2 157.6 690.7 156.7" fill="none" stroke="#6f665b" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
+  <text x="26" y="192" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 26 192)"><tspan x="26" dy="0">distribute</tspan></text>
+  <text x="30" y="244" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">(a, b_or_c)</tspan></text>
+  <path d="M140.5 237 Q190.2 212 245.7 205.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M245.8 205.7 C243.8 207.9 239.9 209.7 238.1 211.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M245.5 206 C243.6 205.3 239.6 203.3 237.1 202.5" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M139.5 244.5 Q189.4 270.9 246.9 275" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246.1 275.9 C243.4 277.2 239.2 278.7 236.4 280.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246.1 275.9 C244 274.6 240.7 272.6 238.3 271.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="212" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="256" dy="0">Left((a, b))</tspan></text>
+  <text x="256" y="282" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="256" dy="0">Right((a, c))</tspan></text>
+  <path d="M309.5 218.9 Q305.5 218.1 303.6 216.9 Q301.8 215.8 301.1 213.7 Q300.4 211.5 300.2 209.4 Q300 207.3 300 205.1 Q300.1 202.8 301.2 200.9 Q302.3 199 304.1 197.7 Q305.8 196.4 307.9 195.8 Q310 195.3 312.1 195.4 Q314.3 195.5 316 196.9 Q317.8 198.3 319 200.1 Q320.3 201.8 321 203.9 Q321.7 205.9 321.9 208.2 Q322.1 210.5 321.2 212.6 Q320.3 214.7 318.6 216.2 Q316.9 217.6 314.9 218.3 Q312.9 219 310.8 219.2 Q308.8 219.3 306.7 218.8" fill="none" stroke="#2e5f8f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M318.4 265.5 Q322.5 265.7 324.3 266.8 Q326.1 267.8 327.5 269.4 Q328.9 271 329.5 273.1 Q330.1 275.2 329.9 277.3 Q329.8 279.4 329.5 281.5 Q329.2 283.7 327.6 285 Q326 286.4 324.3 287.5 Q322.7 288.6 320.7 289 Q318.8 289.4 316.8 289.1 Q314.8 288.7 313 287.6 Q311.3 286.6 310.2 284.8 Q309.2 282.9 308.4 281 Q307.6 279 307.8 276.8 Q307.9 274.7 308.9 272.8 Q309.8 270.9 311.2 269.4 Q312.5 267.8 314.3 266.9 Q316.1 266 318.1 266.1" fill="none" stroke="#2e5f8f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="410" y="250" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1.5 410 250)"><tspan x="410" dy="0">a goes down whichever</tspan><tspan x="410" dy="17.5">arm runs. once. no Clone</tspan></text>
 </svg>

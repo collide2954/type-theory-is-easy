@@ -1,47 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" role="img" aria-labelledby="title desc">
-  <title id="title">How Apollo extracts linear and unrestricted higher-order functions to Rust</title>
-  <desc id="desc">Top row shows Apollo's linear apply with 1 f extracting to impl FnOnce(A) to B. Bottom row shows Apollo's unrestricted twice with omega f extracting to impl Fn(A) to A, both verified by rustc with deny warnings.</desc>
-  <defs>
-    <marker id="arr-g4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="257" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <text x="360" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="bold" fill="#24201b">Higher-order Pi types straight into idiomatic Rust</text>
-
-  <!-- Row 1: apply (1 f -> FnOnce) -->
-  <rect x="24" y="50" width="284" height="82" rx="8" fill="#fffdf8" stroke="#36668a" stroke-width="1.5"/>
-  <text x="38" y="70" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#36668a">APOLLO  (1 = CALLED ONCE)</text>
-  <text x="38" y="92" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">fn apply(0 A, 0 B,</text>
-  <text x="38" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c25533">  1 f: (1 _: A) -&gt; B, 1 x: A)</text>
-  <text x="38" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">  -&gt; B { f(x) }</text>
-
-  <path d="M 312 91 L 376 91" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g4)"/>
-  <text x="344" y="82" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#3f7856">build</text>
-
-  <rect x="384" y="50" width="312" height="82" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="398" y="70" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#3f7856">RUST  (#![no_std])</text>
-  <text x="398" y="93" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">pub fn apply&lt;A, B&gt;(</text>
-  <text x="398" y="111" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">  f: impl FnOnce(A) -&gt; B, x: A</text>
-  <text x="398" y="125" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">) -&gt; B { f(x) }</text>
-
-  <!-- Row 2: twice (ω f -> Fn) -->
-  <rect x="24" y="148" width="284" height="82" rx="8" fill="#fffdf8" stroke="#b87d1e" stroke-width="1.5"/>
-  <text x="38" y="168" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#8a5b0d">APOLLO  (ω = CALLED MANY TIMES)</text>
-  <text x="38" y="190" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">fn twice(0 A: Type 0,</text>
-  <text x="38" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#8a5b0d">  ω f: (1 _: A) -&gt; A, 1 x: A)</text>
-  <text x="38" y="222" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">  -&gt; A { f(f(x)) }</text>
-
-  <path d="M 312 189 L 376 189" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g4)"/>
-  <text x="344" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#3f7856">build</text>
-
-  <rect x="384" y="148" width="312" height="82" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="398" y="168" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#3f7856">RUST  (#![no_std])</text>
-  <text x="398" y="191" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">pub fn twice&lt;A&gt;(</text>
-  <text x="398" y="209" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">  f: impl Fn(A) -&gt; A, x: A</text>
-  <text x="398" y="223" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">) -&gt; A { f(f(x)) }</text>
-
-  <text x="360" y="250" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#6b6257">No Clone bound on A, because x moves cleanly through f(x) into the outer f.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch03-apollo-build-pipeline-title ch03-apollo-build-pipeline-desc">
+  <title id="ch03-apollo-build-pipeline-title">How multiplicities pick the Rust closure trait</title>
+  <desc id="ch03-apollo-build-pipeline-desc">Top: apply takes 1 f, a function used once, and extracts to f: impl FnOnce(A) -&gt; B. Bottom: twice takes ω f, a function called twice, and extracts to f: impl Fn(A) -&gt; A. The type parameters become plain Rust generics.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <text x="30" y="70" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">fn apply(0 A, 0 B, 1 f, 1 x)</tspan></text>
+  <path d="M222.8 66.5 Q220.9 71 218.5 72.7 Q216.2 74.5 213 75.5 Q209.8 76.6 206.3 77.2 Q202.8 77.8 199.4 77.1 Q196 76.3 192.9 75.4 Q189.7 74.5 187.4 72.9 Q185.2 71.2 183.6 69.2 Q182 67.2 182.3 65 Q182.6 62.8 184 60.7 Q185.5 58.7 187.9 57 Q190.2 55.2 193.8 54.7 Q197.4 54.1 201 53.7 Q204.5 53.3 208.2 53.8 Q211.8 54.4 214.5 55.9 Q217.2 57.4 218.4 59.5 Q219.6 61.5 221.2 63.6 Q222.7 65.6 222.1 67.8" fill="none" stroke="#2e5f8f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M331.1 64 Q360 56.8 393.2 65" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M392.5 66.2 C389.5 66.6 385.5 67.3 383.4 66.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M392.3 65.8 C390.4 64.8 387.2 62.5 385.7 61" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="70" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="400" dy="0">f: impl FnOnce(A) -&gt; B</tspan></text>
+  <text x="410" y="104" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 410 104)"><tspan x="410" dy="0">called once, may move</tspan></text>
+  <text x="30" y="186" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">fn twice(0 A, ω f, 1 x)</tspan></text>
+  <path d="M177.9 186.2 Q173.8 189.5 171.1 190.8 Q168.5 192.1 165.1 192.5 Q161.8 192.9 158.3 193 Q154.9 193 151.7 192.1 Q148.6 191.1 146.3 189.5 Q144.1 187.9 142.6 186 Q141.1 184.1 140.4 182 Q139.7 179.8 141.7 178 Q143.7 176.1 145.7 174.5 Q147.6 172.8 150.4 171.5 Q153.2 170.2 156.7 170.2 Q160.2 170.3 163.4 170.6 Q166.6 171 169.8 171.8 Q172.9 172.6 175.1 174.3 Q177.2 175.9 178 177.9 Q178.9 179.9 179.7 182.1 Q180.4 184.2 178.1 185.9" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M330.4 180.1 Q359.2 174.3 393.1 183" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M392 181.9 C389.5 182.7 386.1 183.1 383.5 184.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M391.8 182.1 C390.5 180.7 387.9 177.7 386.4 176.7" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="186" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="400" dy="0">f: impl Fn(A) -&gt; A</tspan></text>
+  <text x="410" y="220" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1 410 220)"><tspan x="410" dy="0">called twice, must be repeatable</tspan></text>
+  <text x="40" y="272" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 40 272)"><tspan x="40" dy="0">the 0 A, 0 B become &lt;A, B&gt;</tspan></text>
 </svg>

@@ -1,41 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" role="img" aria-labelledby="title desc">
-  <title id="title">Quotient HITs erase path constructors into plain zero-overhead Rust enums</title>
-  <desc id="desc">Left shows Apollo source with UPair point constructor Pair, path constructor Swap, and match arm proving symmetry via add_comm. Middle shows the compile-time erasure boundary removing Swap and all proof branches. Right shows clean no_std Rust with only pub enum UPair containing Pair(A, A) and a single match arm.</desc>
-  <defs>
-    <marker id="arr-er9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="218" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: Apollo HIT -->
-  <rect x="24" y="26" width="268" height="174" rx="10" fill="#ffffff" stroke="#36668a" stroke-width="1.6"/>
-  <rect x="24" y="26" width="268" height="28" rx="10" fill="#eef5fa" stroke="#36668a" stroke-width="1.2"/>
-  <text x="158" y="44" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">Apollo (checked at compile time)</text>
-  <text x="36" y="74" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">enum UPair(0 A: Type 0) {</text>
-  <text x="36" y="92" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">  Pair(1 a: A, 1 b: A),</text>
-  <text x="36" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#9c3f21">  Swap(a, b, &lt;i&gt;) = Pair..Pair,</text>
-  <text x="36" y="128" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">}</text>
-  <text x="36" y="152" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">Pair(a, b)    =&gt; add(a, b)</text>
-  <text x="36" y="170" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#9c3f21">Swap(a, b, i) =&gt; add_comm(a,b)@i</text>
-
-  <!-- Erasure arrow -->
-  <line x1="298" y1="114" x2="414" y2="114" stroke="#c25533" stroke-width="2.6" marker-end="url(#arr-er9)"/>
-  <rect x="304" y="78" width="106" height="26" rx="13" fill="#fbeae3" stroke="#c25533" stroke-width="1.2"/>
-  <text x="357" y="95" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c3f21">erase paths</text>
-  <text x="357" y="136" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#6b6257">Swap &amp; add_comm</text>
-  <text x="357" y="152" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#6b6257">vanish completely</text>
-
-  <!-- Right: Extracted Rust -->
-  <rect x="422" y="26" width="274" height="174" rx="10" fill="#ffffff" stroke="#3f7856" stroke-width="1.6"/>
-  <rect x="422" y="26" width="274" height="28" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.2"/>
-  <text x="559" y="44" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">Rust (#![no_std] runtime)</text>
-  <text x="434" y="74" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">pub enum UPair&lt;A&gt; {</text>
-  <text x="434" y="92" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">    Pair(A, A),</text>
-  <text x="434" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">}</text>
-  <text x="434" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">pub fn sum_upair(p: UPair&lt;u128&gt;) {</text>
-  <text x="434" y="154" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">    match p {</text>
-  <text x="434" y="172" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">        UPair::Pair(a, b) =&gt; add(a, b),</text>
-  <text x="434" y="190" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">    }</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="ch09-quotient-erasure-title ch09-quotient-erasure-desc">
+  <title id="ch09-quotient-erasure-title">Path constructors vanish in Rust</title>
+  <desc id="ch09-quotient-erasure-desc">Left: the Apollo declarations of S1 and UPair, with the path constructors Loop and Swap crossed out. Right: the Rust enums that come out, enum S1 with only Base and enum UPair&lt;A&gt; with only Pair(A, A).</desc>
+  
+  <rect width="720" height="280" fill="#fbf7ee"/>
+  <text x="30" y="50" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">enum S1 {</tspan></text>
+  <text x="50" y="74" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">Base,</tspan></text>
+  <text x="50" y="98" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">Loop(&lt;i&gt;) = ..,</tspan></text>
+  <text x="30" y="122" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">}</tspan></text>
+  <path d="M47.9 92.2 C87.3 95.7 141.2 95.4 177.2 94.5" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51.2 95.3 C88.1 94.6 141.8 92.4 176.3 90.7" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="170" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">enum UPair(0 A) {</tspan></text>
+  <text x="50" y="194" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">Pair(a, b),</tspan></text>
+  <text x="50" y="218" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">Swap(a, b, &lt;i&gt;) = ..,</tspan></text>
+  <text x="30" y="242" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">}</tspan></text>
+  <path d="M46.5 210.5 C102 212.9 176.8 214 229 215.5" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50.2 216.8 C102.8 216.2 176.3 213.4 226 210.9" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M330.6 139.5 Q380.8 127.5 419.5 139.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420.4 140.1 C417.6 140.3 414.4 141 412.6 142" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420.3 139.7 C417.8 137.6 414.9 134.9 413.3 132.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="440" y="74" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">enum S1 { Base }</tspan></text>
+  <text x="440" y="194" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">enum UPair&lt;A&gt; {</tspan></text>
+  <text x="460" y="218" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="460" dy="0">Pair(A, A),</tspan></text>
+  <text x="440" y="242" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">}</tspan></text>
+  <text x="450" y="130" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 450 130)"><tspan x="450" dy="0">checked, then dropped</tspan></text>
 </svg>

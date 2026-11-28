@@ -1,40 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" role="img" aria-labelledby="title desc">
-  <title id="title">What survives into Rust versus what vanishes during proof erasure</title>
-  <desc id="desc">Left green panel lists runtime constructs emitted into Rust: fn declarations, enum and struct point constructors, multiplicity 1 and omega fields, and primitive types Nat, Bool, Unit, and Void. Right terracotta panel lists compile-time constructs erased completely: theorem declarations, multiplicity 0 binders, Path and Sigma proof fields, V-types and coercion, and HIT path constructors.</desc>
-
-  <rect x="4" y="4" width="712" height="256" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: Kept in Rust -->
-  <rect x="24" y="24" width="322" height="216" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.7"/>
-  <text x="185" y="50" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#2c593e">KEPT IN RUST RUNTIME</text>
-  <line x1="42" y1="62" x2="328" y2="62" stroke="#b9d6c2" stroke-width="1.2"/>
-
-  <text x="42" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">fn declarations</text>
-  <text x="42" y="104" font-family="Georgia, serif" font-size="11" fill="#6b6257">extracted as pub fn with clean generics</text>
-
-  <text x="42" y="130" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">enum / struct point constructors</text>
-  <text x="42" y="146" font-family="Georgia, serif" font-size="11" fill="#6b6257">only multiplicity 1 and ω fields survive</text>
-
-  <text x="42" y="172" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">Nat · Bool · Unit · Void</text>
-  <text x="42" y="188" font-family="Georgia, serif" font-size="11" fill="#6b6257">u128 loops · bool · () · core::convert::Infallible</text>
-
-  <text x="42" y="214" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">Higher-order functions</text>
-  <text x="42" y="230" font-family="Georgia, serif" font-size="11" fill="#6b6257">1 =&gt; impl FnOnce · ω =&gt; impl Fn</text>
-
-  <!-- Right: Erased at Compile Time -->
-  <rect x="374" y="24" width="322" height="216" rx="10" fill="#fbeae3" stroke="#c25533" stroke-width="1.7"/>
-  <text x="535" y="50" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#9c3f21">ERASED AT COMPILE TIME</text>
-  <line x1="392" y1="62" x2="678" y2="62" stroke="#e5b8a8" stroke-width="1.2"/>
-
-  <text x="392" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">theorem declarations</text>
-  <text x="392" y="104" font-family="Georgia, serif" font-size="11" fill="#6b6257">zero bytes emitted in output.rs</text>
-
-  <text x="392" y="130" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">0-multiplicity params &amp; proof fields</text>
-  <text x="392" y="146" font-family="Georgia, serif" font-size="11" fill="#6b6257">VerifiedNat { 1 val, 0 ok } =&gt; { val: u128 }</text>
-
-  <text x="392" y="172" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">Path · V · vin · vproj · coe · hcom</text>
-  <text x="392" y="188" font-family="Georgia, serif" font-size="11" fill="#6b6257">normalized away by kernel NbE before codegen</text>
-
-  <text x="392" y="214" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#24201b">HIT path constructors &amp; match arms</text>
-  <text x="392" y="230" font-family="Georgia, serif" font-size="11" fill="#6b6257">UPair::Swap &amp; add_comm checked, then dropped</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch10-erasure-map-title ch10-erasure-map-desc">
+  <title id="ch10-erasure-map-title">What vanishes and what stays</title>
+  <desc id="ch10-erasure-map-desc">Two hand-written lists. Vanishes, crossed out: theorems, 0 parameters, 0 fields, Path, coe, hcom, V, and HIT path constructors. Stays: fn becomes pub fn, Bool becomes bool, Nat becomes u128, enum and struct stay, 1 f becomes impl FnOnce and ω f becomes impl Fn.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <text x="40" y="40" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="18" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 40 40)"><tspan x="40" dy="0">vanishes</tspan></text>
+  <text x="50" y="84" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">theorem ...</tspan></text>
+  <path d="M47.3 79 C79 78.3 122.5 76.8 150.5 76.8" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51.5 82.6 C80.9 79.7 121.8 77.3 149.7 75.4" fill="none" stroke="#b4402a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="124" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">0 A: Type 0</tspan></text>
+  <path d="M47.2 119 C79.7 120.9 122.5 120 151.6 119.5" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50.6 123.3 C80.5 120 120.9 118.5 148.9 115.6" fill="none" stroke="#b4402a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="164" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">0 ok: Path(..)</tspan></text>
+  <path d="M47.2 158.7 C87.1 158.4 140.9 158 178.6 158.8" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52.3 163.6 C88.1 159.6 140.9 157.2 177.1 156.7" fill="none" stroke="#b4402a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="204" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">coe, hcom, V</tspan></text>
+  <path d="M47 198.8 C80.9 198.9 127.7 197.5 160.4 196.6" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49.9 202 C82.8 199.3 127.1 197 158 196.8" fill="none" stroke="#b4402a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="244" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">Loop(&lt;i&gt;), Swap(..)</tspan></text>
+  <path d="M47.9 238.3 C100.5 238.9 174.2 240.5 221.8 239.2" fill="none" stroke="#b4402a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50.4 241.1 C102.6 239.5 174.2 239 220.6 237.3" fill="none" stroke="#b4402a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M329.8 26.5 C328.5 104.1 326.6 211.6 326.4 282.2" fill="none" stroke="#6f665b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+  <text x="360" y="40" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="18" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1 360 40)"><tspan x="360" dy="0">stays</tspan></text>
+  <text x="370" y="84" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="370" dy="0">fn</tspan></text>
+  <path d="M484.2 78.1 Q501.1 75.7 516.6 80" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516.2 79.1 C512.8 79.2 509 79.7 506.8 80.1" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516 79.1 C513.7 76.7 511.1 74.1 508.2 72.5" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="526" y="84" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="526" dy="0">pub fn</tspan></text>
+  <text x="370" y="124" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="370" dy="0">Bool, Nat</tspan></text>
+  <path d="M484.9 119.4 Q500.6 115.1 515.6 118.7" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M515.8 118.8 C513.8 119.2 510.2 119.9 507.6 120.6" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516.3 118.8 C513.7 117.4 511.1 115.3 509 114.4" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="526" y="124" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="526" dy="0">bool, u128</tspan></text>
+  <text x="370" y="164" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="370" dy="0">enum, struct</tspan></text>
+  <path d="M483.2 159.3 Q499 154.3 516.7 158.8" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516.1 158.8 C512.9 159.4 509.8 160.1 506.9 160.7" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516.3 158.6 C513.9 157.4 511.1 155.5 508.9 153.8" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="526" y="164" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="526" dy="0">pub enum, pub struct</tspan></text>
+  <text x="370" y="204" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="370" dy="0">1 f</tspan></text>
+  <path d="M484.7 197.8 Q499.4 195.2 516.8 199.7" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516.3 199 C513.5 199.6 509.1 200.5 507.3 201.3" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516.2 199.3 C513.5 197.3 510.6 194.5 508.2 193.1" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="526" y="204" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="526" dy="0">impl FnOnce</tspan></text>
+  <text x="370" y="244" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="370" dy="0">ω f</tspan></text>
+  <path d="M482.9 239.3 Q499.4 236 517.1 238.9" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516 238.6 C513.3 240 509.1 240.7 505.9 240.9" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M515.9 239 C513.3 237.5 510.6 234.5 507.6 232.5" fill="none" stroke="#6f665b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="526" y="244" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="526" dy="0">impl Fn</tspan></text>
 </svg>

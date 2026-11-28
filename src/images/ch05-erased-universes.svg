@@ -1,41 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" role="img" aria-labelledby="title desc">
-  <title id="title">Universe levels vanish completely during Rust extraction</title>
-  <desc id="desc">Left side shows Apollo source with Type 0, Type 1, and erased type parameters passing through apollo check. Right side shows the extracted Rust code containing only plain generics and machine types with zero runtime representation of universes.</desc>
-  <defs>
-    <marker id="arr-g5d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="218" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <!-- Left: Apollo -->
-  <rect x="24" y="24" width="276" height="178" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
-  <text x="162" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">In Apollo (Compile Time)</text>
-  <rect x="40" y="64" width="244" height="44" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="162" y="83" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">Type 0, Type 1, Type 2 ...</text>
-  <text x="162" y="100" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#9c3f21">multiplicity 0 · proof-checker only</text>
-
-  <rect x="40" y="122" width="244" height="62" rx="6" fill="#fffdf8" stroke="#36668a" stroke-width="1.3"/>
-  <text x="52" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">struct BoxedType : Type 1 {</text>
-  <text x="52" y="162" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#9c3f21">    0 T: Type 0,</text>
-  <text x="52" y="178" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">    1 count: Nat }</text>
-
-  <!-- Arrow -->
-  <path d="M 308 113 L 410 113" fill="none" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g5d)"/>
-  <rect x="318" y="88" width="84" height="20" rx="10" fill="#edf7f0" stroke="#8ab89c" stroke-width="1"/>
-  <text x="360" y="102" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">apollo build</text>
-  <text x="360" y="132" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">erases universes</text>
-
-  <!-- Right: Rust -->
-  <rect x="420" y="24" width="276" height="178" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
-  <text x="558" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">In Rust (Runtime)</text>
-
-  <rect x="436" y="68" width="244" height="72" rx="6" fill="#fffdf8" stroke="#3f7856" stroke-width="1.4"/>
-  <text x="450" y="92" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">#[derive(Clone)]</text>
-  <text x="450" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">pub struct BoxedType {</text>
-  <text x="450" y="128" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">    pub count: u128, }</text>
-
-  <text x="558" y="168" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#2c593e">No universe tags, no runtime types.</text>
-  <text x="558" y="186" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Just one plain u128.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="ch05-erased-universes-title ch05-erased-universes-desc">
+  <title id="ch05-erased-universes-title">Universes weigh nothing in Rust</title>
+  <desc id="ch05-erased-universes-desc">Left: struct BoxedType : Type 1 with fields 0 T: Type 0 and 1 count: Nat. The Type 1 annotation and the T field are crossed out. Right: the Rust output, pub struct BoxedType with only pub count: u128.</desc>
+  
+  <rect width="720" height="260" fill="#fbf7ee"/>
+  <text x="30" y="60" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">struct BoxedType : Type 1 {</tspan></text>
+  <text x="50" y="92" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">0 T: Type 0,</tspan></text>
+  <text x="50" y="124" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="50" dy="0">1 count: Nat,</tspan></text>
+  <text x="30" y="156" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="30" dy="0">}</tspan></text>
+  <path d="M181.5 53.5 C203.4 53.7 235.3 53.9 257.4 53.9" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M184.4 56.7 C204.6 56.1 235.2 54.2 254.1 52.9" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48.1 85.9 C79.4 86.5 121.9 86.5 151.6 85.1" fill="none" stroke="#b4402a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 91.2 C81.1 88 122.2 86.1 148.2 86.3" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M329.9 109.4 Q379 96.7 429.2 108.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M430.1 107.8 C427.2 108.9 423.7 109.7 421.6 111" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M429.9 108.4 C427.7 106.4 425.1 103.8 423.3 102.2" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="334" y="82" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="13" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1.3 334 82)"><tspan x="334" dy="0">apollo build</tspan></text>
+  <text x="440" y="92" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">pub struct BoxedType {</tspan></text>
+  <text x="460" y="120" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="460" dy="0">pub count: u128,</tspan></text>
+  <text x="440" y="148" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="440" dy="0">}</tspan></text>
+  <text x="110" y="226" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 110 226)"><tspan x="110" dy="0">levels keep the logic honest during check,</tspan><tspan x="110" dy="17.5">then they're gone</tspan></text>
 </svg>

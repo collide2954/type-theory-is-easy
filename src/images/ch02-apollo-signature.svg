@@ -1,59 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="title desc">
-  <title id="title">Anatomy of an Apollo function signature</title>
-  <desc id="desc">An annotated diagram of Apollo's modus_tollens signature highlighting erased 0-multiplicity type parameters, linear 1-multiplicity runtime arguments, and the Void return type.</desc>
-  <defs>
-    <marker id="dot-o" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6">
-      <circle cx="4" cy="4" r="3" fill="#b87d1e"/>
-    </marker>
-    <marker id="dot-b" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6">
-      <circle cx="4" cy="4" r="3" fill="#36668a"/>
-    </marker>
-    <marker id="dot-r" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6">
-      <circle cx="4" cy="4" r="3" fill="#c25533"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="262" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <text x="360" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="bold" fill="#24201b">Reading your first Apollo signature</text>
-
-  <!-- Code card on left -->
-  <rect x="28" y="54" width="332" height="190" rx="9" fill="#fffdf8" stroke="#24201b" stroke-width="1.6"/>
-
-  <text x="46" y="82" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">fn modus_tollens(</text>
-
-  <!-- Highlight 0 A / 0 B -->
-  <rect x="54" y="92" width="142" height="44" rx="5" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="64" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#8a5b0d">0 A: Type 0,</text>
-  <text x="64" y="128" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#8a5b0d">0 B: Type 0,</text>
-
-  <!-- Highlight 1 f / 1 not_b / 1 a -->
-  <rect x="54" y="142" width="268" height="62" rx="5" fill="#eef5fa" stroke="#36668a" stroke-width="1.3"/>
-  <text x="64" y="160" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#264b68">1 f: (1 _: A) -&gt; B,</text>
-  <text x="64" y="178" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#264b68">1 not_b: (1 _: B) -&gt; Void,</text>
-  <text x="64" y="196" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#264b68">1 a: A,</text>
-
-  <!-- Return type highlight -->
-  <text x="46" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">)</text>
-  <rect x="60" y="210" width="76" height="24" rx="5" fill="#fbeae3" stroke="#c25533" stroke-width="1.2"/>
-  <text x="68" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#9c3f21">-&gt; Void</text>
-  <text x="142" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#24201b">{ not_b(f(a)) }</text>
-
-  <!-- Callout 1: 0 multiplicity -->
-  <path d="M 198 114 L 404 90" fill="none" stroke="#b87d1e" stroke-width="1.5" marker-start="url(#dot-o)"/>
-  <rect x="404" y="58" width="286" height="58" rx="8" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.3"/>
-  <text x="418" y="80" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#8a5b0d">0 = Erased type parameters</text>
-  <text x="418" y="99" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">Like &lt;A, B&gt; in Rust: vanished at runtime.</text>
-
-  <!-- Callout 2: 1 multiplicity -->
-  <path d="M 324 173 L 404 162" fill="none" stroke="#36668a" stroke-width="1.5" marker-start="url(#dot-b)"/>
-  <rect x="404" y="130" width="286" height="58" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.3"/>
-  <text x="418" y="152" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#264b68">1 = Linear runtime arguments</text>
-  <text x="418" y="171" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">Each one is moved and consumed once.</text>
-
-  <!-- Callout 3: Return type -->
-  <path d="M 138 222 C 250 250, 355 244, 404 224" fill="none" stroke="#c25533" stroke-width="1.5" marker-start="url(#dot-r)"/>
-  <rect x="404" y="200" width="286" height="44" rx="8" fill="#fbeae3" stroke="#c25533" stroke-width="1.3"/>
-  <text x="418" y="220" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9c3f21">Same body, kernel-verified</text>
-  <text x="418" y="236" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">Zero panics, zero loops, guaranteed total.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="ch02-apollo-signature-title ch02-apollo-signature-desc">
+  <title id="ch02-apollo-signature-title">Reading the Apollo modus_tollens signature</title>
+  <desc id="ch02-apollo-signature-desc">The Apollo signature of modus_tollens written out over several lines. The two type parameters with multiplicity 0 are circled and labelled gone in Rust. The three value parameters with multiplicity 1 are underlined and labelled used exactly once. The Void return type is labelled no way out but a real Void.</desc>
+  
+  <rect width="720" height="300" fill="#fbf7ee"/>
+  <text x="40" y="46" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">fn modus_tollens(</tspan></text>
+  <text x="40" y="73" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">    0 A: Type 0,</tspan></text>
+  <text x="40" y="100" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">    0 B: Type 0,</tspan></text>
+  <text x="40" y="127" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">    1 f: (1 _: A) -&gt; B,</tspan></text>
+  <text x="40" y="154" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">    1 not_b: (1 _: B) -&gt; Void,</tspan></text>
+  <text x="40" y="181" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">    1 a: A,</tspan></text>
+  <text x="40" y="208" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">) -&gt; Void {</tspan></text>
+  <text x="40" y="235" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">    not_b(f(a))</tspan></text>
+  <text x="40" y="262" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="40" dy="0">}</tspan></text>
+  <path d="M69.6 65.3 Q76.2 60.6 83.2 58.9 Q90.3 57.1 100.1 56.7 Q110 56.3 119.3 56.1 Q128.6 56 137.3 56.8 Q146.1 57.5 154 58.9 Q161.8 60.2 165.2 62.4 Q168.7 64.6 170.8 66.8 Q172.9 69.1 171.5 71.5 Q170 73.9 162.4 75.5 Q154.8 77 148 78.8 Q141.2 80.6 131.3 81 Q121.4 81.4 111.9 80.8 Q102.3 80.2 93.8 79 Q85.4 77.8 78.8 76 Q72.2 74.1 69.8 71.7 Q67.4 69.3 68.7 66.9 Q70 64.5 75.3 62.5" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M159.2 86.2 Q166.8 90.5 169.3 92.7 Q171.9 94.9 170.7 97.2 Q169.4 99.5 164.5 101.5 Q159.6 103.5 153 105.3 Q146.5 107.1 136.5 107.3 Q126.6 107.5 116.8 107.8 Q107 108.1 98.9 106.7 Q90.8 105.3 83 103.9 Q75.1 102.4 72.9 100 Q70.7 97.7 70.6 95.4 Q70.4 93 72.3 90.6 Q74.1 88.2 82.1 86.8 Q90 85.3 97.8 83.8 Q105.6 82.3 115.5 82.5 Q125.4 82.7 135.2 82.9 Q145 83.2 152.5 84.8 Q159.9 86.4 165.2 88.5" fill="none" stroke="#b4402a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="86" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-2 256 86)"><tspan x="256" dy="0">types. checked,</tspan><tspan x="256" dy="17.5">then gone in Rust</tspan></text>
+  <path d="M73.7 131.7 C78 132.3 83.4 131.9 86.6 131" fill="none" stroke="#2e5f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74.4 159.1 C78 158.6 83 157.6 86.6 158.3" fill="none" stroke="#2e5f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M73.8 186.2 C77.9 185.6 83.8 185.9 86.8 185" fill="none" stroke="#2e5f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M390.9 154 Q359.8 152.9 330.9 149.8" fill="none" stroke="#2e5f8f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M330.1 149.6 C332.2 149.3 335.9 148.2 338.2 147.7" fill="none" stroke="#2e5f8f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M330.2 149.8 C332.2 151.3 335.5 153.3 337.3 154.7" fill="none" stroke="#2e5f8f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="402" y="160" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="15" fill="#2e5f8f" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1 402 160)"><tspan x="402" dy="0">1 = use exactly once</tspan></text>
+  <path d="M82.9 212.3 C94.6 212.9 112 212.1 123.6 212.1" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="220" y="212" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 220 212)"><tspan x="220" dy="0">no way out but a real Void</tspan></text>
 </svg>

@@ -1,43 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 245" role="img" aria-labelledby="title desc">
-  <title id="title">Why excluded middle cannot be implemented without an axiom</title>
-  <desc id="desc">Shows excluded_middle taking zero arguments and an opaque unknown type A, yet being asked to return either a concrete A or a proof that A implies Void.</desc>
-  <defs>
-    <marker id="arr-q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="237" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
-
-  <text x="360" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="bold" fill="#24201b">The empty-handed puzzle: fn excluded_middle&lt;A&gt;()</text>
-
-  <!-- Left: Zero inputs -->
-  <rect x="28" y="64" width="166" height="122" rx="9" fill="#fffdf8" stroke="#b8aea0" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <text x="111" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#6b6257">INPUTS GIVEN</text>
-  <text x="111" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#8b8175">0</text>
-  <text x="111" y="152" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">A is a mystery box:</text>
-  <text x="111" y="169" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#6b6257">()? Void? Goldbach?</text>
-
-  <!-- Center: Function body -->
-  <rect x="242" y="68" width="176" height="114" rx="10" fill="#ece4d4"/>
-  <rect x="238" y="64" width="176" height="114" rx="10" fill="#fbf2de" stroke="#b87d1e" stroke-width="1.7"/>
-  <text x="326" y="94" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#24201b">excluded_middle</text>
-  <text x="326" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#c25533">?</text>
-  <text x="326" y="158" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#8a5b0d">“How do I pick a side?”</text>
-
-  <!-- Arrows out to two branches -->
-  <path d="M 418 102 C 446 92, 464 88, 490 88" fill="none" stroke="#c25533" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-q)"/>
-  <path d="M 418 140 C 446 150, 464 156, 490 156" fill="none" stroke="#c25533" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-q)"/>
-
-  <!-- Right top: Left(A) -->
-  <rect x="498" y="58" width="194" height="58" rx="8" fill="#eef5fa" stroke="#36668a" stroke-width="1.5"/>
-  <text x="595" y="82" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">Either::Left(a)</text>
-  <text x="595" y="102" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">Needs a real value of A!</text>
-
-  <!-- Right bottom: Right(A -> Void) -->
-  <rect x="498" y="128" width="194" height="58" rx="8" fill="#fbeae3" stroke="#c25533" stroke-width="1.5"/>
-  <text x="595" y="152" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#9c3f21">Either::Right(f)</text>
-  <text x="595" y="172" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11.5" fill="#6b6257">Needs a refutation A -&gt; Void!</text>
-
-  <text x="360" y="220" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#6b6257">In constructive type theory, returning Either means your code actually knows which branch holds.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" role="img" aria-labelledby="ch02-excluded-middle-title ch02-excluded-middle-desc">
+  <title id="ch02-excluded-middle-title">Excluded middle has nothing to work with</title>
+  <desc id="ch02-excluded-middle-desc">A function excluded_middle with an empty input slot labelled no arguments and a generic A it cannot look inside. Two possible outputs, Left with a value of A and Right with a function from A to Void, both marked with question marks.</desc>
+  
+  <rect width="700" height="280" fill="#fbf7ee"/>
+  <text x="214" y="142" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="214" dy="0">excluded_middle::&lt;A&gt;()</tspan></text>
+  <path d="M195.2 110.3 C266.4 109.6 368.6 109.9 435.7 111" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M194.5 108.9 C265.6 112.7 367.6 110.3 437.3 110.9" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M431.4 107.1 C432 123.1 432.6 147.3 432.8 163.2" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M433.8 161.4 C362 157.6 261.6 157.9 194.1 161" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M433.7 160.9 C362.1 158.7 262.8 157.2 196.4 159.6" fill="none" stroke="#27231e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M196.6 162.6 C194.5 145.5 194.6 122.5 196.1 105.4" fill="none" stroke="#27231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44.7 116.9 C73.7 115.7 113 115.6 137.7 117.1" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136.6 113.5 C136.9 127.9 135.9 146 135.5 159" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136.9 157.1 C109.6 156 68.3 156.6 41.8 155" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45.3 159.1 C46.6 145.9 46.3 127.5 46.2 114.4" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="186" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#6f665b" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-3 40 186)"><tspan x="40" dy="0">no arguments.</tspan><tspan x="40" dy="17.5">nothing in here</tspan></text>
+  <path d="M138.1 134.4 Q165.1 131.9 190.8 136.7" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <path d="M189.9 136.1 C187.5 136.1 184.1 136.9 181.7 137.8" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190.1 135.8 C188.1 134.2 185.6 132.5 183.6 131" fill="none" stroke="#6f665b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M439.4 119.1 Q488 80.8 530.6 72.3" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M529.7 72.5 C527.8 73.9 524.3 77.2 522.4 78.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M530.3 71.9 C526.9 71.1 523.1 70.1 520.9 69.8" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M439.3 149.1 Q488.5 189.9 529.1 201.9" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M530.5 201.8 C527.4 202.6 524.9 203.4 522.1 204.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M529.7 201.6 C527.8 200.2 524.6 197.4 522.9 195.4" fill="none" stroke="#27231e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="540" y="78" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="540" dy="0">Left(a)</tspan></text>
+  <text x="540" y="208" font-family="ui-monospace, &apos;Cascadia Mono&apos;, Menlo, Consolas, monospace" font-size="15" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre"><tspan x="540" dy="0">Right(|a| ...)</tspan></text>
+  <text x="622" y="82" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="28" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1 622 82)"><tspan x="622" dy="0">?</tspan></text>
+  <text x="672" y="212" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="28" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.1 672 212)"><tspan x="672" dy="0">?</tspan></text>
+  <text x="232" y="64" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#b4402a" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(-1.5 232 64)"><tspan x="232" dy="0">A could be (), Void, or</tspan><tspan x="232" dy="17.5">an open problem in maths</tspan></text>
+  <text x="380" y="256" font-family="&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Chalkboard SE&apos;, &apos;Comic Neue&apos;, &apos;Comic Sans MS&apos;, cursive" font-size="14" fill="#27231e" text-anchor="start" xml:space="preserve" style="white-space:pre" transform="rotate(1 380 256)"><tspan x="380" dy="0">no way to pick a side honestly</tspan></text>
 </svg>
