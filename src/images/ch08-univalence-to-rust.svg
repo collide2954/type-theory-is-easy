@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 214" role="img" aria-labelledby="title desc">
+  <title id="title">Computational univalence reduces to zero-overhead Rust</title>
+  <desc id="desc">Three stages: first, Apollo source coerces a boolean across bool_flip_path built from ua(Bool, Bool, not_equiv). Second, normalization evaluates coe over the V-type directly to not(b). Third, Rust extraction emits a plain if expression with no cubical runtime overhead.</desc>
+  <defs>
+    <marker id="arr-pipe8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="206" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="34" width="206" height="140" rx="10" fill="#ffffff" stroke="#36668a" stroke-width="1.6"/>
+  <rect x="24" y="34" width="206" height="28" rx="10" fill="#eef5fa" stroke="#36668a" stroke-width="1.2"/>
+  <text x="127" y="52" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">1. Apollo source</text>
+  <text x="36" y="86" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">fn flip_ua(1 b: Bool)</text>
+  <text x="36" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">  coe(i =&gt; ua_not @ i,</text>
+  <text x="36" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">      0, 1, b)</text>
+  <text x="127" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#6b6257">uses V-type path</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="234" y1="104" x2="262" y2="104" stroke="#c25533" stroke-width="2.4" marker-end="url(#arr-pipe8)"/>
+
+  <!-- Stage 2 -->
+  <rect x="268" y="34" width="184" height="140" rx="10" fill="#ffffff" stroke="#b87d1e" stroke-width="1.6"/>
+  <rect x="268" y="34" width="184" height="28" rx="10" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.2"/>
+  <text x="360" y="52" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7d5310">2. Kernel NbE</text>
+  <text x="360" y="92" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#24201b">coe_v_line(0 -&gt; 1)</text>
+  <text x="360" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#7d5310">applies fst(not_equiv)</text>
+  <text x="360" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#c25533">not(b)</text>
+  <text x="360" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#6b6257">proofs &amp; cubes gone</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="456" y1="104" x2="484" y2="104" stroke="#c25533" stroke-width="2.4" marker-end="url(#arr-pipe8)"/>
+
+  <!-- Stage 3 -->
+  <rect x="490" y="34" width="206" height="140" rx="10" fill="#ffffff" stroke="#3f7856" stroke-width="1.6"/>
+  <rect x="490" y="34" width="206" height="28" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.2"/>
+  <text x="593" y="52" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">3. Extracted Rust</text>
+  <text x="502" y="86" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">pub fn flip_ua(b: bool)</text>
+  <text x="502" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">  -&gt; bool {</text>
+  <text x="502" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">  if b { false } else { true }</text>
+  <text x="502" y="140" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">}</text>
+  <text x="593" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#6b6257">#![no_std] zero overhead</text>
+</svg>

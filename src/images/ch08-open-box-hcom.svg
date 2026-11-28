@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" role="img" aria-labelledby="title desc">
+  <title id="title">Homogeneous composition (hcom) as filling an open box</title>
+  <desc id="desc">A square over dimensions i (horizontal) and j (vertical). The bottom cap at j = 0 is p @ i from x to y, the left wall at i = 0 is constant x, and the right wall at i = 1 is q @ j from y to z. Homogeneous composition computes the missing top lid at j = 1, giving a path from x to z.</desc>
+  <defs>
+    <marker id="arr-hcom-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-hcom-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-hcom-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="278" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Interior fill of the square -->
+  <rect x="210" y="66" width="260" height="148" fill="#f7efe3" stroke="none"/>
+
+  <!-- Dashed top lid (computed by hcom) -->
+  <line x1="216" y1="66" x2="462" y2="66" stroke="#c25533" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arr-hcom-rust)"/>
+  <rect x="252" y="28" width="176" height="24" rx="12" fill="#fbeae3" stroke="#c25533" stroke-width="1.2"/>
+  <text x="340" y="44" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">top lid: hcom(...) @ i</text>
+
+  <!-- Left wall (i = 0) -->
+  <line x1="210" y1="208" x2="210" y2="74" stroke="#3f7856" stroke-width="2.8" marker-end="url(#arr-hcom-green)"/>
+  <rect x="42" y="122" width="152" height="44" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.3"/>
+  <text x="118" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">i = 0 wall</text>
+  <text x="118" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">&lt;j&gt; x (constant)</text>
+
+  <!-- Right wall (i = 1) -->
+  <line x1="470" y1="208" x2="470" y2="74" stroke="#3f7856" stroke-width="2.8" marker-end="url(#arr-hcom-green)"/>
+  <rect x="486" y="122" width="192" height="44" rx="8" fill="#edf7f0" stroke="#3f7856" stroke-width="1.3"/>
+  <text x="582" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">i = 1 wall</text>
+  <text x="582" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">&lt;j&gt; q @ j (y to z)</text>
+
+  <!-- Bottom cap (j = 0) -->
+  <line x1="216" y1="214" x2="462" y2="214" stroke="#36668a" stroke-width="2.8" marker-end="url(#arr-hcom-blue)"/>
+  <rect x="242" y="228" width="196" height="24" rx="12" fill="#eef5fa" stroke="#36668a" stroke-width="1.2"/>
+  <text x="340" y="244" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">cap (j = 0): p @ i</text>
+
+  <!-- Four corners -->
+  <circle cx="210" cy="214" r="5.5" fill="#24201b"/>
+  <circle cx="470" cy="214" r="5.5" fill="#24201b"/>
+  <circle cx="210" cy="66" r="5.5" fill="#c25533"/>
+  <circle cx="470" cy="66" r="5.5" fill="#c25533"/>
+
+  <text x="194" y="220" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">x</text>
+  <text x="486" y="220" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#24201b">y</text>
+  <text x="194" y="70" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#9c3f21">x</text>
+  <text x="486" y="70" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#9c3f21">z</text>
+
+  <!-- Center label -->
+  <text x="340" y="136" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#6b6257">open box in A</text>
+  <text x="340" y="156" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6b6257">push cap upward from j = 0 to j = 1</text>
+
+  <!-- Mini axes legend -->
+  <line x1="60" y1="252" x2="112" y2="252" stroke="#6b6257" stroke-width="1.6"/>
+  <line x1="60" y1="252" x2="60" y2="206" stroke="#6b6257" stroke-width="1.6"/>
+  <text x="120" y="256" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6b6257">i</text>
+  <text x="60" y="198" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6b6257">j</text>
+</svg>
