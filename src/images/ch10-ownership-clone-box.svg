@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" role="img" aria-labelledby="title desc">
+  <title id="title">How Apollo derives Rust moves, Clone bounds, and conditional Box allocation</title>
+  <desc id="desc">Three cards showing code generation rules: linear multiplicity 1 emits a direct move with no Clone bound; unrestricted multiplicity omega used twice infers A: Clone and inserts .clone() only on non-final uses; recursive point fields wrap in alloc::boxed::Box while non-recursive types omit alloc completely.</desc>
+
+  <rect x="4" y="4" width="712" height="224" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Card 1: Linear move -->
+  <rect x="24" y="26" width="212" height="180" rx="10" fill="#ffffff" stroke="#3f7856" stroke-width="1.6"/>
+  <rect x="24" y="26" width="212" height="28" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.2"/>
+  <text x="130" y="44" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">1 x: A  (Linear Move)</text>
+  <text x="36" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">pub fn id&lt;A&gt;(x: A) -&gt; A {</text>
+  <text x="36" y="96" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">    x</text>
+  <text x="36" y="114" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">}</text>
+  <line x1="36" y1="134" x2="224" y2="134" stroke="#e4ddd0" stroke-width="1"/>
+  <text x="130" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Zero trait bounds.</text>
+  <text x="130" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6b6257">Works for non-Clone types</text>
+  <text x="130" y="192" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6b6257">like File or MutexGuard.</text>
+
+  <!-- Card 2: Unrestricted Clone -->
+  <rect x="254" y="26" width="212" height="180" rx="10" fill="#ffffff" stroke="#b87d1e" stroke-width="1.6"/>
+  <rect x="254" y="26" width="212" height="28" rx="10" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.2"/>
+  <text x="360" y="44" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7d5310">ω x: A  (Precise Clone)</text>
+  <text x="266" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">pub fn dup&lt;A: Clone&gt;(</text>
+  <text x="266" y="96" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">    x: A) -&gt; (A, A) {</text>
+  <text x="266" y="114" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#7d5310">    (x.clone(), x)</text>
+  <text x="266" y="132" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">}</text>
+  <line x1="266" y1="146" x2="454" y2="146" stroke="#e4ddd0" stroke-width="1"/>
+  <text x="360" y="168" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6b6257">Last use moves x directly.</text>
+  <text x="360" y="186" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6b6257">Copy types (bool, u128) skip it.</text>
+
+  <!-- Card 3: Conditional Box -->
+  <rect x="484" y="26" width="212" height="180" rx="10" fill="#ffffff" stroke="#36668a" stroke-width="1.6"/>
+  <rect x="484" y="26" width="212" height="28" rx="10" fill="#eef5fa" stroke="#36668a" stroke-width="1.2"/>
+  <text x="590" y="44" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">Conditional alloc::Box</text>
+  <text x="496" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">pub enum List&lt;A&gt; {</text>
+  <text x="496" y="96" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">    Nil,</text>
+  <text x="496" y="114" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#264b68">    Cons(A, Box&lt;List&lt;A&gt;&gt;),</text>
+  <text x="496" y="132" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">}</text>
+  <line x1="496" y1="146" x2="684" y2="146" stroke="#e4ddd0" stroke-width="1"/>
+  <text x="590" y="168" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6b6257">extern crate alloc emitted</text>
+  <text x="590" y="186" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6b6257">only if runtime ADT recurses.</text>
+</svg>

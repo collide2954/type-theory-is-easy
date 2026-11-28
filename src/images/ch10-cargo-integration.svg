@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 218" role="img" aria-labelledby="title desc">
+  <title id="title">Integrating an Apollo-extracted Rust module into a standard Cargo project</title>
+  <desc id="desc">Left shows a verified Apollo file math.ap built with apollo build into src/verified.rs. Middle shows a standard Rust Cargo project importing verified::sum_upair from main.rs. Right shows cargo test and cargo clippy succeeding with zero warnings and zero unsafe code.</desc>
+  <defs>
+    <marker id="arr-cg10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="210" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Left: apollo CLI -->
+  <rect x="24" y="34" width="196" height="148" rx="10" fill="#ffffff" stroke="#36668a" stroke-width="1.6"/>
+  <rect x="24" y="34" width="196" height="28" rx="10" fill="#eef5fa" stroke="#36668a" stroke-width="1.2"/>
+  <text x="122" y="52" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">1. Build with Apollo</text>
+  <text x="36" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">apollo build</text>
+  <text x="36" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">  specs/hits.ap</text>
+  <text x="36" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#c25533">  &gt; src/verified.rs</text>
+  <text x="122" y="162" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#6b6257">or copy from Playground</text>
+
+  <line x1="224" y1="108" x2="254" y2="108" stroke="#c25533" stroke-width="2.4" marker-end="url(#arr-cg10)"/>
+
+  <!-- Middle: Cargo crate -->
+  <rect x="260" y="34" width="218" height="148" rx="10" fill="#ffffff" stroke="#b87d1e" stroke-width="1.6"/>
+  <rect x="260" y="34" width="218" height="28" rx="10" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.2"/>
+  <text x="369" y="52" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7d5310">2. Call from Rust</text>
+  <text x="272" y="84" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">mod verified;</text>
+  <text x="272" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">use verified::UPair;</text>
+  <text x="272" y="128" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">let p = UPair::Pair(3, 4);</text>
+  <text x="272" y="146" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">assert_eq!(sum_upair(p), 7);</text>
+  <text x="369" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="#6b6257">works in std, no_std, or WASM</text>
+
+  <line x1="482" y1="108" x2="512" y2="108" stroke="#c25533" stroke-width="2.4" marker-end="url(#arr-cg10)"/>
+
+  <!-- Right: Shipped binary -->
+  <rect x="518" y="34" width="178" height="148" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.8"/>
+  <text x="607" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#2c593e">3. Ship Sound Code</text>
+  <text x="607" y="94" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">cargo test</text>
+  <text x="607" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#24201b">rustc -D warnings</text>
+  <line x1="538" y1="130" x2="676" y2="130" stroke="#b9d6c2" stroke-width="1"/>
+  <text x="607" y="152" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#2c593e">Zero runtime overhead.</text>
+  <text x="607" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#2c593e">Zero unsafe blocks.</text>
+</svg>

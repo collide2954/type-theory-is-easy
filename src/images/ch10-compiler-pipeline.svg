@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 206" role="img" aria-labelledby="title desc">
+  <title id="title">The Apollo compilation pipeline from verified proofs to no_std Rust</title>
+  <desc id="desc">Five stages from left to right: Apollo source passes through apollo-syntax, apollo-elab, the zero-dependency trusted apollo-kernel, apollo-codegen proof erasure, and finally rustc compiling clean no_std forbid(unsafe_code) Rust.</desc>
+  <defs>
+    <marker id="arr-p10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="198" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Stage 1: syntax + elab -->
+  <rect x="20" y="46" width="116" height="92" rx="10" fill="#ffffff" stroke="#36668a" stroke-width="1.5"/>
+  <text x="78" y="72" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#264b68">1. Parse</text>
+  <text x="78" y="92" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#24201b">apollo-syntax</text>
+  <text x="78" y="108" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#24201b">apollo-elab</text>
+  <text x="78" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="#6b6257">surface to core</text>
+
+  <line x1="140" y1="92" x2="162" y2="92" stroke="#c25533" stroke-width="2.2" marker-end="url(#arr-p10)"/>
+
+  <!-- Stage 2: Trusted Kernel -->
+  <rect x="168" y="34" width="152" height="116" rx="10" fill="#fbeae3" stroke="#c25533" stroke-width="2"/>
+  <text x="244" y="58" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">2. Trusted Kernel</text>
+  <text x="244" y="78" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#24201b">apollo-kernel</text>
+  <text x="244" y="98" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24201b">QTT multiplicities</text>
+  <text x="244" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24201b">Cubical NbE, V-types, HITs</text>
+  <text x="244" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#9c3f21">0 deps · 0 unsafe</text>
+
+  <line x1="324" y1="92" x2="346" y2="92" stroke="#c25533" stroke-width="2.2" marker-end="url(#arr-p10)"/>
+
+  <!-- Stage 3: Erasure & Codegen -->
+  <rect x="352" y="46" width="156" height="92" rx="10" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.6"/>
+  <text x="430" y="70" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7d5310">3. Erase &amp; Emit</text>
+  <text x="430" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#24201b">apollo-codegen</text>
+  <text x="430" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24201b">drop 0-mode &amp; paths</text>
+  <text x="430" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24201b">infer Clone &amp; Box</text>
+
+  <line x1="512" y1="92" x2="534" y2="92" stroke="#c25533" stroke-width="2.2" marker-end="url(#arr-p10)"/>
+
+  <!-- Stage 4: Sound Rust -->
+  <rect x="540" y="40" width="160" height="104" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.8"/>
+  <text x="620" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">4. Sound Rust</text>
+  <text x="620" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#24201b">#![no_std]</text>
+  <text x="620" y="100" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#24201b">#![forbid(unsafe_code)]</text>
+  <text x="620" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="#2c593e">rustc -D warnings</text>
+
+  <!-- Bottom trust caption -->
+  <text x="360" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#6b6257">Every proof is checked by the small kernel before a single line of Rust is emitted.</text>
+</svg>
