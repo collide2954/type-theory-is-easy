@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" role="img" aria-labelledby="title desc">
+  <title id="title">Rust affine moves compared with Apollo linear and unrestricted bindings</title>
+  <desc id="desc">Three columns comparing how many times a value may be used: Rust non-Copy values allow 0 or 1 uses (affine), Apollo multiplicity 1 requires exactly 1 use (linear), and Apollo multiplicity omega allows any number of uses and inserts Clone before the last move.</desc>
+
+  <rect x="4" y="4" width="712" height="240" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Column 1: Rust Affine -->
+  <rect x="22" y="22" width="214" height="204" rx="9" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.6"/>
+  <text x="129" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Rust Move (Affine)</text>
+  <text x="129" y="65" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#7d5310">uses ∈ {0, 1}</text>
+
+  <rect x="36" y="78" width="186" height="36" rx="6" fill="#fffdf8" stroke="#d9c698" stroke-width="1.1"/>
+  <text x="48" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">✓ 0 uses  (Drop runs)</text>
+
+  <rect x="36" y="122" width="186" height="36" rx="6" fill="#fffdf8" stroke="#d9c698" stroke-width="1.1"/>
+  <text x="48" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">✓ 1 use   (moved once)</text>
+
+  <rect x="36" y="166" width="186" height="36" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.1"/>
+  <text x="48" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#9c3f21">✗ 2 uses  (E0382 move)</text>
+
+  <!-- Column 2: Apollo 1 -->
+  <rect x="253" y="22" width="214" height="204" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="360" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Apollo 1 (Linear)</text>
+  <text x="360" y="65" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">uses = 1 exactly</text>
+
+  <rect x="267" y="78" width="186" height="36" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.1"/>
+  <text x="279" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#9c3f21">✗ 0 uses  (used 0 ≠ 1)</text>
+
+  <rect x="267" y="122" width="186" height="36" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.3"/>
+  <text x="279" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">✓ 1 use   (exact move)</text>
+
+  <rect x="267" y="166" width="186" height="36" rx="6" fill="#fbeae3" stroke="#c25533" stroke-width="1.1"/>
+  <text x="279" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#9c3f21">✗ 2 uses  (used ω ≠ 1)</text>
+
+  <!-- Column 3: Apollo omega -->
+  <rect x="484" y="22" width="214" height="204" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="591" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Apollo ω (Many)</text>
+  <text x="591" y="65" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#264b68">uses ∈ {0, 1, 2, ...}</text>
+
+  <rect x="498" y="78" width="186" height="36" rx="6" fill="#fffdf8" stroke="#9ab8cf" stroke-width="1.1"/>
+  <text x="510" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#264b68">✓ 0 uses  (_x dropped)</text>
+
+  <rect x="498" y="122" width="186" height="36" rx="6" fill="#fffdf8" stroke="#9ab8cf" stroke-width="1.1"/>
+  <text x="510" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#264b68">✓ 1 use   (moved, no Clone)</text>
+
+  <rect x="498" y="166" width="186" height="36" rx="6" fill="#fffdf8" stroke="#36668a" stroke-width="1.3"/>
+  <text x="510" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">✓ 2 uses  (x.clone(), x)</text>
+</svg>

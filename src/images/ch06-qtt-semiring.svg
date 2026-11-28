@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" aria-labelledby="title desc">
+  <title id="title">The Quantitative Type Theory semiring of 0, 1, and omega</title>
+  <desc id="desc">Top row shows three cards for 0 (Erased), 1 (Linear), and omega (Unrestricted). Bottom row shows the addition table, multiplication table, and the sub-usage partial order where 0 and 1 are both below omega but incomparable with each other.</desc>
+
+  <rect x="4" y="4" width="712" height="302" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Top 3 cards -->
+  <rect x="22" y="20" width="214" height="106" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
+  <text x="129" y="47" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#9c3f21">0 · Erased</text>
+  <text x="129" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#24201b">0 runtime uses</text>
+  <text x="129" y="90" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Types, indices, proofs.</text>
+  <text x="129" y="108" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#9c3f21">Vanishes in Rust (0 bytes).</text>
+
+  <rect x="253" y="20" width="214" height="106" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="360" y="47" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#2c593e">1 · Linear</text>
+  <text x="360" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#24201b">Exactly 1 runtime use</text>
+  <text x="360" y="90" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">No drop, no duplicate.</text>
+  <text x="360" y="108" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2c593e">Zero-clone Rust move.</text>
+
+  <rect x="484" y="20" width="214" height="106" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="591" y="47" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#264b68">ω · Many</text>
+  <text x="591" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#24201b">0, 1, or more uses</text>
+  <text x="591" y="90" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Freely dropped or copied.</text>
+  <text x="591" y="108" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#264b68">Adds Clone only if needed.</text>
+
+  <!-- Bottom left: Addition -->
+  <rect x="22" y="144" width="214" height="146" rx="9" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.4"/>
+  <text x="129" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#24201b">Addition (combining uses)</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">
+    <text x="64" y="192" font-weight="700" fill="#6b6257">+</text>
+    <text x="104" y="192" font-weight="700" fill="#9c3f21">0</text>
+    <text x="144" y="192" font-weight="700" fill="#2c593e">1</text>
+    <text x="184" y="192" font-weight="700" fill="#264b68">ω</text>
+    <line x1="44" y1="200" x2="208" y2="200" stroke="#dfd6c5" stroke-width="1"/>
+    <text x="64" y="220" font-weight="700" fill="#9c3f21">0</text>
+    <text x="104" y="220" fill="#24201b">0</text>
+    <text x="144" y="220" fill="#24201b">1</text>
+    <text x="184" y="220" fill="#24201b">ω</text>
+    <text x="64" y="246" font-weight="700" fill="#2c593e">1</text>
+    <text x="104" y="246" fill="#24201b">1</text>
+    <text x="144" y="246" font-weight="700" fill="#9c3f21">ω</text>
+    <text x="184" y="246" fill="#24201b">ω</text>
+    <text x="64" y="272" font-weight="700" fill="#264b68">ω</text>
+    <text x="104" y="272" fill="#24201b">ω</text>
+    <text x="144" y="272" fill="#24201b">ω</text>
+    <text x="184" y="272" fill="#24201b">ω</text>
+  </g>
+
+  <!-- Bottom center: Multiplication -->
+  <rect x="253" y="144" width="214" height="146" rx="9" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.4"/>
+  <text x="360" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#24201b">Multiplication (scaling)</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">
+    <text x="295" y="192" font-weight="700" fill="#6b6257">×</text>
+    <text x="335" y="192" font-weight="700" fill="#9c3f21">0</text>
+    <text x="375" y="192" font-weight="700" fill="#2c593e">1</text>
+    <text x="415" y="192" font-weight="700" fill="#264b68">ω</text>
+    <line x1="275" y1="200" x2="439" y2="200" stroke="#dfd6c5" stroke-width="1"/>
+    <text x="295" y="220" font-weight="700" fill="#9c3f21">0</text>
+    <text x="335" y="220" font-weight="700" fill="#9c3f21">0</text>
+    <text x="375" y="220" font-weight="700" fill="#9c3f21">0</text>
+    <text x="415" y="220" font-weight="700" fill="#9c3f21">0</text>
+    <text x="295" y="246" font-weight="700" fill="#2c593e">1</text>
+    <text x="335" y="246" fill="#24201b">0</text>
+    <text x="375" y="246" fill="#24201b">1</text>
+    <text x="415" y="246" fill="#24201b">ω</text>
+    <text x="295" y="272" font-weight="700" fill="#264b68">ω</text>
+    <text x="335" y="272" fill="#24201b">0</text>
+    <text x="375" y="272" fill="#24201b">ω</text>
+    <text x="415" y="272" fill="#24201b">ω</text>
+  </g>
+
+  <!-- Bottom right: Sub-usage lattice -->
+  <rect x="484" y="144" width="214" height="146" rx="9" fill="#fffdf8" stroke="#dfd6c5" stroke-width="1.4"/>
+  <text x="591" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#24201b">Sub-usage (fits in)</text>
+  <circle cx="591" cy="197" r="16" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="591" y="202" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#264b68">ω</text>
+
+  <line x1="578" y1="209" x2="546" y2="239" stroke="#6b6257" stroke-width="1.6"/>
+  <line x1="604" y1="209" x2="636" y2="239" stroke="#6b6257" stroke-width="1.6"/>
+
+  <circle cx="536" cy="252" r="16" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
+  <text x="536" y="257" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#9c3f21">0</text>
+
+  <circle cx="646" cy="252" r="16" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="646" y="257" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#2c593e">1</text>
+
+  <text x="591" y="256" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#9c3f21">0 ≰ 1</text>
+  <text x="591" y="282" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#6b6257">0 and 1 never silently convert</text>
+</svg>

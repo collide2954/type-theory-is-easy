@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" role="img" aria-labelledby="title desc">
+  <title id="title">The one-way firewall between runtime values and erased proofs</title>
+  <desc id="desc">Left box represents runtime code (multiplicity 1 and omega) and right box represents proof and type positions (multiplicity 0). A green arrow allows runtime bindings to be mentioned freely inside types and proofs because 0 times 1 equals 0. A blocked terracotta arrow shows that erased 0-multiplicity values cannot escape back into runtime expressions.</desc>
+  <defs>
+    <marker id="arr-ok6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-no6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="228" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Runtime Box -->
+  <rect x="22" y="24" width="238" height="188" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="141" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Runtime World (1, ω)</text>
+  <text x="141" y="68" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2c593e">Survives into extracted Rust</text>
+  <rect x="38" y="84" width="206" height="50" rx="6" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.2"/>
+  <text x="141" y="105" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">1 n: Nat</text>
+  <text x="141" y="123" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#24201b">1 xs: List(A)</text>
+  <text x="141" y="166" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Lives in CPU registers</text>
+  <text x="141" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">and heap structs.</text>
+
+  <!-- Proof Box -->
+  <rect x="460" y="24" width="238" height="188" rx="9" fill="#fbeae3" stroke="#c25533" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="579" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Erased World (0)</text>
+  <text x="579" y="68" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#9c3f21">Deleted before Rust codegen</text>
+  <rect x="476" y="84" width="206" height="50" rx="6" fill="#fffdf8" stroke="#d99a84" stroke-width="1.2"/>
+  <text x="579" y="105" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#9c3f21">0 A: Type 0</text>
+  <text x="579" y="123" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#9c3f21">0 ok: Path(..., n, n)</text>
+  <text x="579" y="166" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">Checked by kernel,</text>
+  <text x="579" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#24201b">zero bytes at runtime.</text>
+
+  <!-- Allowed Arrow (Left -> Right) -->
+  <path d="M 268 92 L 450 92" fill="none" stroke="#3f7856" stroke-width="2.2" marker-end="url(#arr-ok6)"/>
+  <rect x="292" y="60" width="136" height="24" rx="12" fill="#edf7f0" stroke="#3f7856" stroke-width="1.1"/>
+  <text x="360" y="76" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">0 × 1 = 0  (free!)</text>
+  <text x="360" y="111" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#2c593e">mention n in types &amp; proofs</text>
+
+  <!-- Blocked Arrow (Right -> Left) -->
+  <path d="M 452 162 L 378 162" fill="none" stroke="#c25533" stroke-width="2.2"/>
+  <path d="M 342 162 L 270 162" fill="none" stroke="#c25533" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arr-no6)"/>
+  <circle cx="360" cy="162" r="14" fill="#fbeae3" stroke="#c25533" stroke-width="1.8"/>
+  <line x1="353" y1="155" x2="367" y2="169" stroke="#9c3f21" stroke-width="2.2"/>
+  <line x1="367" y1="155" x2="353" y2="169" stroke="#9c3f21" stroke-width="2.2"/>
+  <text x="360" y="192" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c3f21">used 1, expected 0</text>
+  <text x="360" y="208" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#6b6257">erased data cannot leak out</text>
+</svg>

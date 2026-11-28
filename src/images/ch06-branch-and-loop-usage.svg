@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" role="img" aria-labelledby="title desc">
+  <title id="title">How match branches join usage and recursive arms scale outer captures</title>
+  <desc id="desc">Left panel shows a non-recursive match combining branch usage with least upper bound join: 1 join 1 equals 1 (valid linear), while 1 join 0 equals omega (rejected for linear x). Right panel shows a recursive List Cons branch scaling outer captured variable v by omega so Apollo infers A: Clone and emits v.clone() in Rust.</desc>
+
+  <rect x="4" y="4" width="712" height="240" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Left panel: Branch Join -->
+  <rect x="22" y="22" width="328" height="204" rx="9" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
+  <text x="186" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Branch Join (Non-Recursive match)</text>
+  <text x="186" y="64" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Only one arm runs — take least upper bound (⊔)</text>
+
+  <rect x="38" y="78" width="296" height="60" rx="7" fill="#edf7f0" stroke="#8ab89c" stroke-width="1.2"/>
+  <text x="50" y="99" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">true  =&gt; x        // uses x: 1</text>
+  <text x="50" y="117" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">false =&gt; f(x)     // uses x: 1</text>
+  <text x="322" y="109" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">1 ⊔ 1 = 1 ✓</text>
+
+  <rect x="38" y="148" width="296" height="62" rx="7" fill="#fbeae3" stroke="#d99a84" stroke-width="1.2"/>
+  <text x="50" y="169" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">true  =&gt; x        // uses x: 1</text>
+  <text x="50" y="187" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">false =&gt; default  // uses x: 0</text>
+  <text x="322" y="179" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">1 ⊔ 0 = ω ✗</text>
+  <text x="186" y="203" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.5" fill="#9c3f21">Needs ω x: A (cannot drop x in one arm)</text>
+
+  <!-- Right panel: Recursive Scaling -->
+  <rect x="370" y="22" width="328" height="204" rx="9" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="534" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">Recursive Scaling (Nat / List / Tree)</text>
+  <text x="534" y="64" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">A recursive arm can execute 0, 1, or N times</text>
+
+  <rect x="386" y="78" width="296" height="66" rx="7" fill="#fffdf8" stroke="#9ab8cf" stroke-width="1.2"/>
+  <text x="398" y="99" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">List::Cons(_, _, ih) =&gt;</text>
+  <text x="398" y="117" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#264b68">    List::Cons(v, ih)   // outer v</text>
+  <text x="398" y="135" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9c3f21">outer usage × ω  ⇒  v must be ω</text>
+
+  <rect x="386" y="154" width="296" height="56" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.2"/>
+  <text x="398" y="175" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">Extracted Rust:</text>
+  <text x="398" y="195" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">fn list_fill&lt;A: Clone&gt;(xs, v) { ... v.clone() }</text>
+</svg>
