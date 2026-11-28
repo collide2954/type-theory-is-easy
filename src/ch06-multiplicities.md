@@ -173,7 +173,7 @@ fn unwrap_or(0 A: Type 0, 1 o: Option(A), ω d: A) -> A {
 
 `d` is used once in the `None` arm and not at all in the `Some` arm. The join is `1 ⊔ 0 = ω`, which fits `ω d: A`. And since `d` is never used more than once on any single path, the extracted `unwrap_or<A>(o: Option<A>, d: A) -> A` has no `Clone` bound.
 
-The second rule is for **recursive matches** (`Nat`, `List`, `Tree`). A recursive arm (`succ(_, ih)`, `List::Cons(h, t, ih)`) can run zero times, once, or ten million times depending on the input. Any outer variable used inside a recursive arm gets its count **scaled by `ω`**.
+The second rule is for **recursive matches** (`Nat`, `List`, `Tree`). A recursive arm that uses its induction hypothesis (`succ(_, ih)`, `List::Cons(h, t, ih)`) can run zero times, once, or ten million times depending on the input. Any outer variable used inside such an arm gets its count **scaled by `ω`**. An arm that never touches `ih` runs at most once, so Apollo leaves its counts alone.
 
 Here it is in `list_fill`, which replaces every element of a list with `v`:
 
