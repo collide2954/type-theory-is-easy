@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 242" role="img" aria-labelledby="title desc">
+  <title id="title">An equality proof as a continuous path from the interval I into a type A</title>
+  <desc id="desc">Top shows the abstract interval I with endpoints 0 and 1. Bottom shows a path p mapping 0 to a and 1 to b inside type A, alongside refl (i => a) as a constant path that stays on point a.</desc>
+  <defs>
+    <marker id="arr-s7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-t7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="234" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Left panel: Path p -->
+  <rect x="22" y="20" width="430" height="202" rx="9" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
+  <text x="237" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">p : Path(_ =&gt; A, a, b)</text>
+
+  <!-- Interval I -->
+  <text x="58" y="81" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#264b68">I :</text>
+  <line x1="100" y1="77" x2="390" y2="77" stroke="#36668a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="100" cy="77" r="6" fill="#eef5fa" stroke="#36668a" stroke-width="2"/>
+  <circle cx="390" cy="77" r="6" fill="#eef5fa" stroke="#36668a" stroke-width="2"/>
+  <circle cx="245" cy="77" r="4.5" fill="#c25533"/>
+  <text x="100" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">0</text>
+  <text x="245" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#9c3f21">i</text>
+  <text x="390" y="64" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#264b68">1</text>
+
+  <!-- Mapping arrows down -->
+  <line x1="100" y1="88" x2="100" y2="146" stroke="#36668a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-s7a)"/>
+  <line x1="245" y1="88" x2="245" y2="132" stroke="#c25533" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-t7a)"/>
+  <line x1="390" y1="88" x2="390" y2="146" stroke="#36668a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-s7a)"/>
+
+  <!-- Space A -->
+  <rect x="44" y="128" width="386" height="80" rx="18" fill="#eef5fa" stroke="#9ab8cf" stroke-width="1.4"/>
+  <text x="64" y="148" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#264b68">Type A</text>
+  <path d="M 100 162 C 175 136, 300 186, 390 162" fill="none" stroke="#c25533" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="100" cy="162" r="6" fill="#2c593e"/>
+  <circle cx="245" cy="160" r="5" fill="#c25533"/>
+  <circle cx="390" cy="162" r="6" fill="#2c593e"/>
+  <text x="100" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">p @ 0 = a</text>
+  <text x="245" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">p @ i</text>
+  <text x="390" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">p @ 1 = b</text>
+
+  <!-- Right panel: refl -->
+  <rect x="468" y="20" width="230" height="202" rx="9" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="583" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">refl = &lt;i&gt; a</text>
+  <text x="583" y="64" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2c593e">The constant path</text>
+
+  <rect x="492" y="84" width="182" height="82" rx="14" fill="#fffdf8" stroke="#8ab89c" stroke-width="1.3"/>
+  <line x1="522" y1="126" x2="644" y2="126" stroke="#3f7856" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="522" cy="126" r="6" fill="#3f7856"/>
+  <circle cx="644" cy="126" r="6" fill="#3f7856"/>
+  <text x="522" y="149" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">a</text>
+  <text x="583" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">ignores i</text>
+  <text x="644" y="149" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#2c593e">a</text>
+
+  <text x="583" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">(&lt;i&gt; a) @ 0 = a</text>
+  <text x="583" y="207" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#2c593e">(&lt;i&gt; a) @ 1 = a</text>
+</svg>

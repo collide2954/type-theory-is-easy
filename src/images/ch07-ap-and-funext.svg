@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" role="img" aria-labelledby="title desc">
+  <title id="title">Congruence (ap) and function extensionality (funext) as one-line path operations</title>
+  <desc id="desc">Left panel shows ap applying a function f point-by-point along a path p to produce a path from f(a) to f(b). Right panel shows funext transposing a grid indexed by x and i so pointwise paths h(x) @ i become a single path of functions.</desc>
+  <defs>
+    <marker id="arr-s7b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#36668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-g7b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3f7856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="240" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Left panel: ap -->
+  <rect x="22" y="20" width="328" height="208" rx="9" fill="#fffdf8" stroke="#36668a" stroke-width="1.6"/>
+  <text x="186" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">ap = &lt;i&gt; f(p @ i)</text>
+  <text x="186" y="63" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Apply f to every point along p</text>
+
+  <rect x="44" y="78" width="284" height="44" rx="10" fill="#eef5fa" stroke="#9ab8cf" stroke-width="1.2"/>
+  <line x1="90" y1="100" x2="282" y2="100" stroke="#36668a" stroke-width="2.6"/>
+  <circle cx="90" cy="100" r="5" fill="#36668a"/>
+  <circle cx="186" cy="100" r="4.5" fill="#c25533"/>
+  <circle cx="282" cy="100" r="5" fill="#36668a"/>
+  <text x="64" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">a</text>
+  <text x="186" y="92" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#9c3f21">p @ i</text>
+  <text x="304" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">b</text>
+
+  <line x1="186" y1="126" x2="186" y2="152" stroke="#36668a" stroke-width="1.8" marker-end="url(#arr-s7b)"/>
+  <text x="200" y="143" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">f</text>
+
+  <rect x="44" y="158" width="284" height="52" rx="10" fill="#edf7f0" stroke="#8ab89c" stroke-width="1.2"/>
+  <line x1="90" y1="182" x2="282" y2="182" stroke="#3f7856" stroke-width="2.6"/>
+  <circle cx="90" cy="182" r="5" fill="#3f7856"/>
+  <circle cx="186" cy="182" r="4.5" fill="#c25533"/>
+  <circle cx="282" cy="182" r="5" fill="#3f7856"/>
+  <text x="90" y="201" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">f(a)</text>
+  <text x="186" y="174" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#9c3f21">f(p @ i)</text>
+  <text x="282" y="201" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#2c593e">f(b)</text>
+
+  <!-- Right panel: funext -->
+  <rect x="370" y="20" width="328" height="208" rx="9" fill="#fdf6e3" stroke="#b87d1e" stroke-width="1.6"/>
+  <text x="534" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#24201b">funext = &lt;i&gt; |x| h(x) @ i</text>
+  <text x="534" y="63" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#7d5310">Just flip the order of x and i!</text>
+
+  <rect x="394" y="80" width="280" height="52" rx="7" fill="#fffdf8" stroke="#d9c698" stroke-width="1.2"/>
+  <text x="534" y="101" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#264b68">Input h : (x: A) -&gt; Path(B, f(x), g(x))</text>
+  <text x="534" y="121" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#6b6257">Pick x first, then walk along i</text>
+
+  <line x1="534" y1="136" x2="534" y2="156" stroke="#3f7856" stroke-width="2" marker-end="url(#arr-g7b)"/>
+
+  <rect x="394" y="160" width="280" height="54" rx="7" fill="#edf7f0" stroke="#3f7856" stroke-width="1.3"/>
+  <text x="534" y="181" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2c593e">Output : Path((A -&gt; B), f, g)</text>
+  <text x="534" y="201" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#2c593e">Walk along i first, then apply to x</text>
+</svg>
