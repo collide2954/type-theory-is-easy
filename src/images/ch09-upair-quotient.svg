@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" role="img" aria-labelledby="title desc">
+  <title id="title">Unordered pair quotient UPair enforces symmetry on every match</title>
+  <desc id="desc">Top shows UPair::Pair(a, b) and UPair::Pair(b, a) glued by the path constructor UPair::Swap(a, b, i). Bottom left shows sum_upair accepted because add(a, b) equals add(b, a) via add_comm. Bottom right shows bad_fst rejected because a does not equal b.</desc>
+  <defs>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="256" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Top quotient diagram -->
+  <rect x="92" y="26" width="166" height="44" rx="10" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="175" y="53" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#264b68">UPair::Pair(a, b)</text>
+
+  <rect x="462" y="26" width="166" height="44" rx="10" fill="#eef5fa" stroke="#36668a" stroke-width="1.6"/>
+  <text x="545" y="53" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#264b68">UPair::Pair(b, a)</text>
+
+  <path d="M 264 48 C 320 24, 400 24, 454 48" fill="none" stroke="#c25533" stroke-width="2.6" marker-end="url(#arr-up)"/>
+  <text x="360" y="24" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">UPair::Swap(a, b, i)</text>
+  <text x="360" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="#6b6257">i = 0 reduces left · i = 1 reduces right</text>
+
+  <!-- Bottom left: accepted symmetric match -->
+  <rect x="28" y="96" width="318" height="142" rx="10" fill="#edf7f0" stroke="#3f7856" stroke-width="1.6"/>
+  <text x="187" y="120" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2c593e">ALLOWED: sum_upair</text>
+  <text x="44" y="148" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">Pair(a, b)    =&gt; add(a, b)</text>
+  <text x="44" y="168" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">Swap(a, b, i) =&gt; add_comm(a, b) @ i</text>
+  <line x1="44" y1="184" x2="330" y2="184" stroke="#b9d6c2" stroke-width="1"/>
+  <text x="187" y="204" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">i = 0: add(a, b)  ==  Pair(a, b) arm</text>
+  <text x="187" y="222" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#2c593e">i = 1: add(b, a)  ==  Pair(b, a) arm</text>
+
+  <!-- Bottom right: rejected asymmetric match -->
+  <rect x="374" y="96" width="318" height="142" rx="10" fill="#fbeae3" stroke="#c25533" stroke-width="1.6"/>
+  <text x="533" y="120" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#9c3f21">REJECTED: bad_fst</text>
+  <text x="390" y="148" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">Pair(a, b)    =&gt; a</text>
+  <text x="390" y="168" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#24201b">Swap(a, b, i) =&gt; a</text>
+  <line x1="390" y1="184" x2="676" y2="184" stroke="#e5b8a8" stroke-width="1"/>
+  <text x="533" y="204" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#9c3f21">i = 0: a == a  (ok)</text>
+  <text x="533" y="222" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c3f21">i = 1: a != b  (HitBoundaryMismatch!)</text>
+</svg>

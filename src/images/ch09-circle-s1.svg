@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" role="img" aria-labelledby="title desc">
+  <title id="title">Comparing an ordinary enum with a Higher Inductive Type: Unit versus the Circle S1</title>
+  <desc id="desc">Left panel shows Unit with a single point constructor () and no path constructors. Right panel shows the Circle S1 with one point constructor S1::Base and one path constructor S1::Loop(i) looping from Base at i = 0 back to Base at i = 1.</desc>
+  <defs>
+    <marker id="arr-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#c25533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="242" rx="12" fill="#fdfaf3" stroke="#dfd6c5" stroke-width="1.5"/>
+
+  <!-- Left panel: ordinary enum -->
+  <rect x="24" y="24" width="300" height="202" rx="10" fill="#ffffff" stroke="#d5cab8" stroke-width="1.4"/>
+  <text x="174" y="48" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#264b68">Ordinary enum: Unit</text>
+  <circle cx="174" cy="126" r="9" fill="#36668a"/>
+  <text x="174" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#24201b">()</text>
+  <text x="174" y="188" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6b6257">One point constructor.</text>
+  <text x="174" y="206" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6b6257">Only path is constant refl.</text>
+
+  <!-- Right panel: HIT Circle S1 -->
+  <rect x="348" y="24" width="348" height="202" rx="10" fill="#ffffff" stroke="#c25533" stroke-width="1.6"/>
+  <text x="522" y="48" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#9c3f21">Higher Inductive Type: S1</text>
+
+  <!-- Circle loop -->
+  <path d="M 514 166 A 54 54 0 1 1 530 166" fill="none" stroke="#c25533" stroke-width="3" marker-end="url(#arr-s1)"/>
+  <circle cx="522" cy="168" r="8" fill="#3f7856"/>
+  <text x="522" y="190" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#2c593e">S1::Base</text>
+
+  <!-- Endpoint annotations -->
+  <text x="450" y="168" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">i = 0</text>
+  <text x="594" y="168" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6b6257">i = 1</text>
+  <rect x="466" y="70" width="112" height="24" rx="12" fill="#fbeae3" stroke="#c25533" stroke-width="1.2"/>
+  <text x="522" y="86" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9c3f21">S1::Loop(i)</text>
+
+  <text x="522" y="212" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="#6b6257">Loop(0) = Base, Loop(1) = Base, but Loop != refl</text>
+</svg>
