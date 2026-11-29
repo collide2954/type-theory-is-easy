@@ -17,3 +17,10 @@
 - [Cubes, Kan Filling, and Univalence](ch08-cubical.md)
 - [Higher Inductive Types](ch09-hits.md)
 - [From Apollo Proofs to Sound Rust](ch10-extracting-rust.md)
+
+# Programming and Proving in Practice
+
+- [Types That Remember Their Shape](ch11-indexed-families.md)
+- [Matching More Than One Level at a Time](ch12-nested-patterns.md)
+- [Letting Apollo Do the Boring Proofs](ch13-auto.md)
+- [Writing Proofs a Hole at a Time](ch14-holes.md)
