@@ -334,3 +334,29 @@ Open the [univalence preset](https://collide2954.github.io/apollo/?example=univa
 3. **A bad corner.** Change `<i> vin(i, true, false)` to `<i> vin(i, true, true)` and watch Apollo report the mismatch at dimension `0`.
 
 So far every inductive type we've seen (`Bool`, `Nat`, `enum`, `struct`) has only **point constructors**: values like `true`, `zero`, or `Some(x)`. Chapter 9 asks what happens when a data type can also have **path constructors**, which glue two of its values together by definition. That's how you get a circle, a quotient, or an unordered pair.
+
+## Exercises
+
+1. Transport `true` along the constant line `i => Bool`. What does it compute to? Prove it.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   theorem coe_const() -> Path(_ => Bool, coe(i => Bool, 0, 1, true), true) {
+       <i> true
+   }
+   ```
+
+   Transport along a line that doesn't move is the identity, and the kernel computes it, so `<i> true` works.
+
+   </details>
+
+2. In your own words, why does `flip_via_univalence` extract to a plain `if`?
+
+   <details>
+   <summary>Solution</summary>
+
+   The path `bool_flip` is built from a V-type, and `coe` along a V-type line computes by applying the forward map of the equivalence, `not`. After computation there's no cubical structure left, only `not(b)`, and that's what Rust gets.
+
+   </details>

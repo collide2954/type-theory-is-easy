@@ -149,3 +149,48 @@ fn modus_tollens(
 </figure>
 
 Everything in this chapter (products, sums, `Void`, plain functions) already exists in the simply typed lambda calculus. That's a surprisingly capable system, but it can't state anything like "for *every* natural number `n`, `n + 0 == n`", because that statement mentions the value `n`. For that we need functions whose return type depends on the value passed in, which is Chapter 3.
+
+## Exercises
+
+1. Prove "if A, then (if B, then A)". As a type that's a function taking an `A` and a `B` and returning the `A`.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn keep_first(0 A: Type 0, 0 B: Type 0, 1 a: A, ω b: B) -> A {
+       a
+   }
+   ```
+
+   `b` is `ω` because the proof throws it away, and Chapter 6 explains why dropping a value needs `ω`.
+
+   </details>
+
+2. Prove "A and B implies B and A" with a `Sigma` pair.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn and_swap(0 A: Type 0, 0 B: Type 0, ω p: Sigma(1 _: A, B)) -> Sigma(1 _: B, A) {
+       (p.1, p.0)
+   }
+   ```
+
+   </details>
+
+3. Prove "A implies not-not-A", where "not X" is a function from `X` to `Void`. Can you go the other way, from not-not-A back to A?
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn double_negation(0 A: Type 0, ω a: A, ω k: (ω _: A) -> Void) -> Void {
+       k(a)
+   }
+   ```
+
+   The other direction needs excluded middle, which a constructive system doesn't give you for free (see "Why You Can't Prove Excluded Middle for Free" above).
+
+   </details>

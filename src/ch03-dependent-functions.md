@@ -181,3 +181,44 @@ Pi types let you state universal properties: for *every* input, this output or p
 The other direction comes up just as often. You want to say "there *exists* a value `x`, together with proof that it satisfies `P(x)`". Systems code is full of these: a buffer together with proof that it isn't empty, a parsed index together with proof that it's in bounds. And you want the proof half to disappear before Rust allocates a byte for it.
 
 That's what dependent pairs, `Sigma`, are for. They're Chapter 4.
+
+## Exercises
+
+1. Write a generic `compose` that takes `g`, `f`, and `x` and returns `g(f(x))`.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn compose(0 A: Type 0, 0 B: Type 0, 0 C: Type 0,
+              ω g: (ω _: B) -> C, ω f: (ω _: A) -> B, ω x: A) -> C {
+       g(f(x))
+   }
+   ```
+
+   </details>
+
+2. Write a function whose *return type* depends on a `Bool`: `true` gives a `Nat`, `false` gives a `Bool`.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   theorem pick(ω b: Bool) -> Type 0 {
+       match b as |_| Type 0 {
+           true => Nat,
+           false => Bool,
+       }
+   }
+
+   fn default_of(ω b: Bool) -> pick(b) {
+       match b as |x| pick(x) {
+           true => zero,
+           false => true,
+       }
+   }
+   ```
+
+   The motive `|x| pick(x)` says the result type follows the scrutinee. Rust can't write this type at all without an enum around the result.
+
+   </details>

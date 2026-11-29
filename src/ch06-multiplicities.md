@@ -201,3 +201,38 @@ fn list_fill(0 A: Type 0, 1 xs: List(A), ω v: A) -> List(A) {
 One more rule for recursive matches: inside `List::Cons(h, t, ih)`, the tail `t` and its induction hypothesis `ih` **share** the multiplicity of the `tail` field (`used(t) + used(ih) ≤ mult(tail)`). If `tail` is linear, you can return `t` untouched or recurse through `ih`, but not both. That's the same thing Rust's move rules enforce for a `Box<List<A>>`.
 
 That's how Apollo counts uses and erases proofs. Chapter 7 looks at the proofs themselves, and at why Apollo writes equality as `Path(_ => Nat, a, b)` and `<i> n` rather than as an `Eq` type.
+
+## Exercises
+
+1. Fix `bad_dup` from this chapter by changing one multiplicity, and predict the Rust signature.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn good_dup(0 A: Type 0, ω x: A) -> Sigma(1 _: A, A) {
+       (x, x)
+   }
+   ```
+
+   Apollo extracts `pub fn good_dup<A: Clone>(x: A) -> (A, A)`: using `x` twice needs `Clone`.
+
+   </details>
+
+2. Write `choose(b, x, y)`, which returns `x` if `b` is `true` and `y` otherwise. Which multiplicities can `x` and `y` have?
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn choose(0 A: Type 0, 1 b: Bool, ω x: A, ω y: A) -> A {
+       match b {
+           true => x,
+           false => y,
+       }
+   }
+   ```
+
+   Each of `x` and `y` is used once in one arm and not at all in the other, so the join is `1 ⊔ 0 = ω`. Neither can be `1`.
+
+   </details>

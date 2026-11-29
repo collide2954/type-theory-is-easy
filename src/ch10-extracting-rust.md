@@ -183,8 +183,28 @@ You started Chapter 1 knowing how to argue with the borrow checker. By now you c
 - cubical paths, Kan filling, and univalence (`Path`, `coe`, `hcom`, `V`, `vin`, `vproj`, `ua`), so equivalent types really are interchangeable and the result still computes;
 - Higher Inductive Types (`S1`, `UPair`, `Trunc`), so a quotient's invariant is enforced by the checker and the runtime type is a plain Rust enum.
 
-There's also more help on the way than when the book started. Apollo 0.12 has `auto`, which proves equalities from congruence and linear arithmetic on `Nat`; the [`auto` preset](https://collide2954.github.io/apollo/?example=auto#playground) shows what it can do, and `docs/proof-automation.md` in the Apollo repository describes how it works and what it can't do yet. Write proofs by hand until the pieces feel familiar, then let `auto` take the dull ones.
+That's the core of the language. The next four chapters are about using it day to day: types that remember their shape (Chapter 11), patterns that look inside more than one level (Chapter 12), letting `auto` take the dull proofs (Chapter 13), and writing programs and proofs one hole at a time (Chapter 14).
 
 Type theory isn't a wall of Greek letters reserved for people with chalk on their sleeves. It's the instinct you already use when you design a Rust type so that bad states can't be represented, followed all the way through.
 
 Open the [playground](https://collide2954.github.io/apollo/#playground), pick a preset, break a proof on purpose, fix it, click **Build Rust**, and see what you can prove next.
+
+## Exercises
+
+1. Build `examples/data.ap` and find `mk_verified`. Where did the field `ok` go, and why is that safe?
+
+   <details>
+   <summary>Solution</summary>
+
+   The extracted `VerifiedNat` has only `val`. The field `ok` has multiplicity `0`, so it is a proof, and Chapter 6 showed that nothing at runtime can depend on a `0` value. Deleting it can't change what the program does.
+
+   </details>
+
+2. Which Apollo multiplicity becomes a `Clone` bound in Rust, and when?
+
+   <details>
+   <summary>Solution</summary>
+
+   `ω`, but only when the value is actually used more than once on some path. An `ω` parameter that is used once, or dropped, gets no `Clone` bound.
+
+   </details>

@@ -135,7 +135,7 @@ Here's what Apollo checks inside `match p`:
   - at `i = 1`, `add_comm(a, b) @ 1` reduces to `add(b, a)`, which matches the `Pair(b, a)` arm.
   - QTT is doing its job here too. The `Swap` arm is only there to check coherence, so it's checked at multiplicity `0`, and calling the erased theorem `add_comm` from a runtime `fn` is allowed.
 
-I've skipped the proof of `add_comm`. You can write it by induction, using `sym` and `trans` from Chapter 8, and the HIT preset in the playground has a version. Since Apollo 0.12 you can also write `auto` as its body, and the tactic will find the proof; the kernel then checks that proof like any other. The [`auto` preset](https://collide2954.github.io/apollo/?example=auto#playground) has a version of `sum_upair` that does exactly that, using the built-in `+`.
+I've skipped the proof of `add_comm`. You can write it by induction, using `sym` and `trans` from Chapter 8, and the HIT preset in the playground has a version. You can also write `auto` as its body, and the tactic will find the proof; the kernel then checks that proof like any other. Chapter 13 explains how. The [`auto` preset](https://collide2954.github.io/apollo/?example=auto#playground) has a version of `sum_upair` that does exactly that, using the built-in `+`.
 
 ### Breaking It on Purpose
 
@@ -252,3 +252,51 @@ In the [HIT preset](https://collide2954.github.io/apollo/?example=hits#playgroun
 3. **Use `Trunc`.** Copy `Trunc` and `trunc_rec` into the playground and check that `Trunc<A>` extracts without `alloc`.
 
 That covers everything Apollo's type theory offers: dependent types, universes, multiplicities, paths, Kan filling, univalence, and HITs. Chapter 10 looks at the last stage of the pipeline, how `apollo-codegen` turns all of it into Rust you'd be happy to read, and how to use that Rust in a real Cargo project.
+
+## Exercises
+
+1. Write `fn s1_to_unit(1 x: S1) -> Unit`. What does the `Loop` arm have to satisfy?
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   enum S1 {
+       Base,
+       Loop(<i>) = S1::Base .. S1::Base,
+   }
+
+   fn s1_to_unit(1 x: S1) -> Unit {
+       match x {
+           S1::Base => (),
+           S1::Loop(i) => (),
+       }
+   }
+   ```
+
+   At `i = 0` and `i = 1` the `Loop` arm must agree with the `Base` arm. Both are `()`, so it does.
+
+   </details>
+
+2. Write `count(p: UPair(Nat)) -> Nat`, which always returns 2. Why is the `Swap` arm easy here?
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   enum UPair(0 A: Type 0) {
+       Pair(ω a: A, ω b: A),
+       Swap(ω a: A, ω b: A, <i>) = UPair::Pair(a, b) .. UPair::Pair(b, a),
+   }
+
+   fn count(1 p: UPair(Nat)) -> Nat {
+       match p {
+           UPair::Pair(a, b) => succ(succ(zero)),
+           UPair::Swap(a, b, i) => succ(succ(zero)),
+       }
+   }
+   ```
+
+   The result doesn't depend on the order of `a` and `b`, so both endpoints of the `Swap` arm are the same constant, and no proof is needed. The fields are `ω` here because `count` ignores the elements, and a linear field must be used.
+
+   </details>

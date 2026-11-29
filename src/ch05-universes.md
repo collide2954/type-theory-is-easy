@@ -151,3 +151,43 @@ pub struct BoxedType {
 </figure>
 
 That's the end of Part I: functions, pairs, `Void`, `Unit`, `Bool`, `Nat`, your own data types, and the universes that hold them. Part II covers the two features that make Apollo different from a textbook dependent type theory, starting with multiplicities in Chapter 6.
+
+## Exercises
+
+1. This struct is rejected. Add a universe annotation so that it checks.
+
+   ```text
+   struct Boxed {
+       0 T: Type 0,
+       1 n: Nat,
+   }
+   ```
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   struct Boxed : Type 1 {
+       0 T: Type 0,
+       1 n: Nat,
+   }
+   ```
+
+   A field of type `Type 0` lives in `Type 1`, so the struct must too.
+
+   </details>
+
+2. Does `theorem nat_up() -> Type 1 { Nat }` check? Why?
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   theorem nat_up() -> Type 1 {
+       Nat
+   }
+   ```
+
+   Yes. `Nat : Type 0`, and cumulativity lets anything in `Type 0` also count as a `Type 1`.
+
+   </details>

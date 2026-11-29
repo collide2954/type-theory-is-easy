@@ -197,3 +197,29 @@ Three shapes are going on:
 One rule keeps this erasure safe. If a pair marks its first field `0`, as in `Sigma(0 x: A, B)`, Apollo won't let you project `p.0` into runtime code. You can mention `p.0` in types and proofs, at multiplicity `0`, where it vanishes anyway. Try to return it from a runtime `fn` and you get an erased-projection error. After `apollo build` that field doesn't exist, so the kernel makes sure nothing ever asks for it.
 
 We've now used `Type 0` for two chapters without explaining the `0`. It matters: if `Type` were allowed to have type `Type`, the logic would fall apart. Chapter 5 shows how, and what Apollo does about it.
+
+## Exercises
+
+1. Write a function that returns a `Nat` together with a receipt proving it equals the input.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn with_receipt(ω n: Nat) -> Sigma(1 m: Nat, Path(_ => Nat, m, n)) {
+       (n, <i> n)
+   }
+   ```
+
+   Build it and look at the Rust: the receipt is gone, and the function returns a plain `u128`.
+
+   </details>
+
+2. Why can't you write `(succ(n), <i> n)` for the same type?
+
+   <details>
+   <summary>Solution</summary>
+
+   The second component would need type `Path(_ => Nat, succ(n), n)`, but `<i> n` has type `Path(_ => Nat, n, n)`. A path only connects equal things, so the receipt makes it impossible to return the wrong number.
+
+   </details>

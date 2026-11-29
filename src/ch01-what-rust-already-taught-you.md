@@ -129,3 +129,38 @@ pub fn id<A>(x: A) -> A {
 </figure>
 
 The rest of the book builds on these pieces: why proofs are just programs that finish, how dependent functions (`Pi`) and dependent pairs (`Sigma`) work, why `Type` needs a ladder of universe levels, and how cubical paths let you reason about equality without fighting the prover every step of the way.
+
+## Exercises
+
+1. Write `fn from_void(0 A: Type 0, 1 v: Void) -> A`. Why does a function out of `Void` never need a single arm?
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn from_void(0 A: Type 0, 1 v: Void) -> A {
+       match v {}
+   }
+   ```
+
+   A `match` needs one arm per constructor, and `Void` has none. The function can never be called, because nobody can hand it a `Void`.
+
+   </details>
+
+2. How many different total functions from `Bool` to `Bool` are there? Write the one that swaps.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   fn not(1 b: Bool) -> Bool {
+       match b {
+           true => false,
+           false => true,
+       }
+   }
+   ```
+
+   There are four: the identity, `not`, always `true`, and always `false`. Each one picks an output for each of the two inputs, so 2 × 2.
+
+   </details>

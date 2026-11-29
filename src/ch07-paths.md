@@ -150,7 +150,7 @@ In the `succ` arm, `ih` has type `Path(_ => Nat, add(k, zero), k)`. Wrapping it 
 
 [Try it in the playground](https://collide2954.github.io/apollo/?example=arithmetic#playground), and then try breaking it: change `zero => <i> zero` to `zero => <i> succ(zero)`. The kernel catches the bad endpoint straight away (`error: in 'add_zero_right': path boundary mismatch`).
 
-A side note for later: since 0.12, Apollo can also find simple equalities like this one on its own. Writing `auto` as the whole body of `add_zero_right` works, and the kernel checks the proof `auto` builds just as it checks one you wrote by hand. It's still worth writing this one yourself once, because `auto` is assembling the same `<i>`, `@`, and induction pieces you just used.
+A side note for later: Apollo can also find simple equalities like this one on its own (Chapter 13 shows how). Writing `auto` as the whole body of `add_zero_right` works, and the kernel checks the proof `auto` builds just as it checks one you wrote by hand. It's still worth writing this one yourself once, because `auto` is assembling the same `<i>`, `@`, and induction pieces you just used.
 
 When you click **Build Rust**, `add_zero_right` vanishes. `Path` proofs are checked in erased mode, so no interval variable, path lambda, or equality witness survives into the `#![no_std]` output.
 
@@ -160,3 +160,35 @@ When you click **Build Rust**, `add_zero_right` vanishes. `Path` proofs are chec
 </figure>
 
 We've used `coe` to move values along a path of types, which leaves an obvious question: how do you build an interesting path between two types in the first place? That's the subject of Chapter 8, along with reversing and composing paths, which turn out to need a second dimension.
+
+## Exercises
+
+1. Prove that functions respect paths: from `p : Path(_ => A, x, y)`, build a path from `f(x)` to `f(y)`.
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   theorem ap(0 A: Type 0, 0 B: Type 0, 0 f: (ω _: A) -> B,
+               0 x: A, 0 y: A, 0 p: Path(_ => A, x, y))
+       -> Path(_ => B, f(x), f(y)) {
+       <i> f(p @ i)
+   }
+   ```
+
+   </details>
+
+2. Prove `zero + n = n`. Why is this one so much easier than `n + zero = n`?
+
+   <details>
+   <summary>Solution</summary>
+
+   ```apollo
+   theorem zero_add(0 n: Nat) -> Path(_ => Nat, zero + n, n) {
+       <i> n
+   }
+   ```
+
+   `+` recurses on its first argument, so `zero + n` computes to `n` and both sides are the same. `n + zero` is stuck on the variable `n` and needs induction.
+
+   </details>
